@@ -34,13 +34,12 @@ nav#menu a{display:block;padding:14px 20px;text-decoration:none;font-weight:600}
 .drawer.buka{transform:none}
 .dr-x{align-self:flex-end;width:46px;height:46px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:1.7rem;display:grid;place-items:center;cursor:pointer}
 .dr-h{letter-spacing:.16em;font-weight:700;font-size:.85rem;color:rgba(255,255,255,.65);padding:26px 18px 16px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px}
-.dr-a{display:flex;align-items:center;gap:14px;padding:19px 18px;border-radius:18px;color:#fff;text-decoration:none;font-size:1.12rem;font-weight:500}
-.dr-a:hover,.dr-a:focus-visible{background:rgba(255,255,255,.08)}
-.dr-a.on{background:rgba(255,255,255,.15)}
-.dr-cta,.dr-out{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:99px;text-decoration:none;font-weight:700;font-size:1.08rem;color:#fff}
-.dr-cta{margin-top:16px;background:#9a7a1c}.dr-cta:hover{filter:brightness(1.12)}
-.dr-out{margin-top:6px;border:1px solid rgba(255,255,255,.28);border-radius:20px;justify-content:flex-start;padding:0 20px;font-weight:600}
-.dr-out:hover{background:rgba(255,255,255,.08)}
+.dr-s{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:18px;color:#fff;text-decoration:none}
+.dr-s:hover,.dr-s:focus-visible{background:rgba(255,255,255,.09)}
+.dr-i{width:48px;height:48px;flex:none;border-radius:14px;background:rgba(240,194,60,.16);color:#f0c23c;display:grid;place-items:center;font-size:1.4rem}
+.dr-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.dr-t b{font-size:1.05rem;font-weight:600}.dr-t small{font-size:.84rem;color:rgba(255,255,255,.62);margin-top:2px}
+.dr-s>.i:last-child{flex:none;opacity:.5;font-size:1.05rem}
 @media(prefers-reduced-motion:reduce){.drawer,.dr-bg{transition:none}}
 @media(min-width:760px){.burger,.drawer,.dr-bg{display:none}nav#menu,nav#menu.buka{display:flex}nav#menu a{border:0;padding:8px 12px;border-radius:8px}nav#menu a:hover{background:var(--lencana)}}
 
@@ -112,6 +111,33 @@ dialog::backdrop{background:rgba(52,128,84,.42);-webkit-backdrop-filter:blur(7px
 .it ul{margin:6px 0 10px;padding-left:20px;font-size:.9rem}
 .it .tb{background:var(--hj);color:#fff;padding:8px 18px;min-height:40px;font-size:.88rem}
 .opsi .dh{display:none}.opsi .db{padding:0}
+.kl{padding:14px 14px 18px}
+.kl-nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.kl-nav>button{width:44px;height:44px;flex:none;border:2px solid var(--garis);border-radius:12px;background:var(--kartu);color:var(--hj);font:inherit;font-size:1.4rem;font-weight:800;cursor:pointer}
+.kl-jud{flex:1;text-align:center;line-height:1.25}.kl-jud b{display:block;font-size:1.1rem}.kl-jud small{color:var(--redup);font-weight:600}
+.kl-det{background:var(--lencana);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.kl-d1{font-weight:800;font-size:1.15rem}.kl-d2{font-weight:600}.kl-d3{color:var(--hj);font-weight:800}
+.kl-det.libur .kl-d1{color:#c0392b}
+.kl-ts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kl-t{background:var(--kartu);border:1px solid var(--garis);border-radius:99px;padding:3px 10px;font-size:.82rem;font-weight:600}
+.kl-t.l{background:#c0392b;border-color:#c0392b;color:#fff}
+.kl-aksi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.kl-aksi button,.kl-aksi select{font:inherit;font-size:.88rem;font-weight:700;color:var(--hj);background:var(--kartu);border:2px solid var(--garis);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.kl-aksi label{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--redup);font-weight:600}
+.kl-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.kl-w{text-align:center;font-size:.78rem;font-weight:800;color:var(--redup);padding:4px 0}.kl-w:first-child{color:#c0392b}
+.kl-k{min-height:56px}
+.kl-c{font:inherit;color:var(--teks);background:var(--kartu);border:1px solid var(--garis);border-radius:10px;min-height:56px;padding:3px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;cursor:pointer;position:relative}
+.kl-c b{font-size:1rem}.kl-c .h{font-size:.68rem;color:var(--hj);font-weight:700}.kl-c i{font-style:normal;font-size:.6rem;color:var(--redup)}
+.kl-c.libur b{color:#c0392b}
+.kl-c.ada::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--hj)}
+.kl-c.ini{border-color:var(--emas);box-shadow:inset 0 0 0 1px var(--emas)}
+.kl-c.pil{background:var(--hj);border-color:var(--hj)}.kl-c.pil b,.kl-c.pil .h,.kl-c.pil i{color:var(--kartu)}
+.kl-list{margin:14px 0 0;padding:0;list-style:none}
+.kl-list li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--garis);font-size:.9rem}
+.kl-list b{min-width:1.6rem;color:var(--hj)}.kl-list small{margin-left:auto;color:var(--redup);white-space:nowrap}
+.kl-cat{font-size:.8rem;color:var(--redup);margin:14px 0 0}
+:root[data-tema="gelap"] .kl-det.libur .kl-d1,:root[data-tema="gelap"] .kl-c.libur b,:root[data-tema="gelap"] .kl-w:first-child{color:#ff8f87}
 .oh{display:flex;align-items:center;gap:14px;padding:18px;background:var(--lencana);border-radius:24px 24px 0 0}
 .oh .ot{width:56px;height:56px;flex:none;border-radius:16px;background:var(--hj);color:var(--kartu);display:grid;place-items:center}
 .oh .ot .i{width:28px;height:28px}
@@ -178,15 +204,12 @@ dialog::backdrop{background:rgba(52,128,84,.42);-webkit-backdrop-filter:blur(7px
 footer{margin-top:40px;background:var(--hj2);color:#fff;padding:24px 0 calc(90px + env(safe-area-inset-bottom,0));font-size:.85rem;border-top:4px solid var(--emas)}
 footer p{margin:2px 0;opacity:.85}
 footer .fn{font-size:1rem;opacity:1}
-.fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0}
-.fl a{color:#fff;text-decoration:none;font-weight:600;opacity:.9;padding:4px 0}
-.fl a:hover{text-decoration:underline;color:var(--emas)}
+.fs{margin-top:14px!important;font-size:.82rem;line-height:1.5}.fs a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}.fs a:hover{color:var(--emas)}
 .fc{margin-top:14px!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);opacity:.7!important}
 
 .fab{position:fixed;right:16px;display:grid;gap:12px;bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:25}
 .fab button,.fab a{width:56px;height:56px;border-radius:50%;border:0;background:var(--hj2);color:#fff;font-size:1.5rem;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);text-decoration:none}
-.fab a{background:var(--hj)}
-.panel{display:none;position:fixed;right:16px;bottom:calc(160px + env(safe-area-inset-bottom,0));z-index:26;background:var(--kartu);border:1px solid var(--garis);border-radius:18px;padding:14px;width:230px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.panel{display:none;position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0));z-index:26;background:var(--kartu);border:1px solid var(--garis);border-radius:18px;padding:14px;width:230px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .panel.buka{display:block}.panel b{display:block;margin-bottom:6px;font-size:.9rem}
 .panel .brs{display:flex;gap:6px;margin-bottom:10px}
 .panel button{flex:1;border:1px solid var(--garis);background:var(--bg);border-radius:10px;padding:8px;cursor:pointer;min-height:40px}
@@ -213,13 +236,21 @@ ol.req li::before{content:counter(r) ".";color:var(--hj);font-weight:800}
 ol.req .w{display:inline-block;background:rgba(211,47,47,.12);color:#d32f2f;font-weight:700;font-size:.78rem;padding:2px 10px;border-radius:99px;margin-left:6px}
 ol.req em{color:var(--redup);margin-left:4px}
 ol.req .cat{display:block;color:var(--hj);font-weight:700;margin-top:6px}
+.ps{margin:0 0 18px}.ps>b{display:block;margin-bottom:8px}
+.pls{display:flex;flex-wrap:wrap;gap:8px}
+.pil{font:inherit;color:var(--teks);background:var(--kartu);border:2px solid var(--garis);border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.pil.on{background:var(--lencana);border-color:var(--hj);color:var(--hj);font-weight:800}
+.nk-ring{background:var(--lencana);border-radius:14px;padding:12px 16px;margin:4px 0 14px;font-size:.92rem}
+.nk-kosong{color:var(--redup);margin:6px 0 0}
+.nk-sub{font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:var(--redup);font-weight:800;margin:20px 0 0}
 .kembali{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;color:var(--hj);background:var(--kartu,#fff);border:2px solid var(--hj);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer;margin:0 0 12px}
 .tutupd{z-index:3;position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;display:grid;place-items:center}
 .dtop{position:relative}
 .dbody .tb{background:var(--hj);color:#fff;margin-top:22px}
 .tb-peta{background:var(--hj);color:#fff;margin-top:10px;padding:9px 18px;min-height:42px;font-size:.9rem}
-.out{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--redup)}.out svg{color:var(--hj);font-size:1.2rem}.out b{color:var(--teks)}
+.out{display:flex;align-items:center;gap:14px;margin-top:18px;padding:16px 18px;border:1px solid var(--garis);background:var(--lencana);border-radius:16px;color:var(--teks);font-weight:600;line-height:1.35}.out svg{color:var(--hj);font-size:1.35rem;flex:none}.out b{font-weight:inherit;color:inherit}
 .sim{background:var(--lencana);border-radius:16px;padding:16px 18px;margin-top:18px}.sim b{display:block;margin-bottom:4px}.sim p{margin:0 0 10px;font-size:.92rem}
+.sim ol{list-style:none;counter-reset:t;margin:0;padding:0;display:grid;gap:10px;font-size:.92rem}.sim ol li{counter-increment:t;display:flex;gap:10px;align-items:flex-start}.sim ol li::before{content:counter(t);flex:none;width:24px;height:24px;border-radius:50%;background:var(--hj);color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center}
 .sim ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}.sim li{display:flex;gap:10px;align-items:flex-start}.sim li svg{color:var(--hj);font-size:1.2rem;margin-top:2px}
 .hjh .ot{background:#c9a22e;color:#fff}.hjh b{text-transform:none;font-size:1.3rem}
 .hjb{padding:20px 18px 22px}
@@ -238,6 +269,12 @@ ol.req .cat{display:block;color:var(--hj);font-weight:700;margin-top:6px}
 .gj .i{width:18px;height:18px}
 .lk .gj{background:#e3effb;color:#2b6cb0}.pr .gj{background:#fbe6f0;color:#b8326f}
 [data-tema="gelap"] .lk .gj{background:#1c3047;color:#8bbcf0}[data-tema="gelap"] .pr .gj{background:#47202f;color:#f19bc0}
+
+/* alat bantu (kalkulator waris dan zakat): tampilan penuh di dalam portal */
+.alat{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:var(--bg,#eef3ef);padding-bottom:env(safe-area-inset-bottom,0px)}
+.alat[hidden]{display:none}
+.alat::before{content:"";flex:none;height:env(safe-area-inset-top,0px);background:var(--hj2,#0f3a23)}
+.alat iframe{flex:1;width:100%;min-height:0;border:0;background:transparent}
 </style>
 </head>
 <body>
@@ -260,6 +297,9 @@ ol.req .cat{display:block;color:var(--hj);font-weight:700;margin-top:6px}
 <symbol id="s-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 20l1-4.300A8 8 0 1 1 21 12zM8.500 10h7M8.500 14h4"/></symbol>
 <symbol id="s-aks" viewBox="0 0 24 24"><circle cx="12" cy="4.500" r="2"/><path d="M5 8l7 1.500L19 8M12 9.500V14M9 21l3-7 3 7"/></symbol>
 <symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="s-wa" viewBox="0 0 24 24"><path d="M3 21l1.650-3.800a9 9 0 1 1 3.400 2.900L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
+<symbol id="s-berkas" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M9.500 13h6M9.500 17h6"/></symbol>
+<symbol id="s-hitung" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8v3H8zM8.500 14h.01M12 14h.01M15.500 14h.01M8.500 17.500h.01M12 17.500h.01M15.500 17.500h.01"/></symbol>
 <symbol id="s-alat" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
 <symbol id="s-luar" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 <symbol id="s-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
@@ -274,6 +314,7 @@ ol.req .cat{display:block;color:var(--hj);font-weight:700;margin-top:6px}
 <symbol id="s-uang" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="s-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
 <symbol id="s-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="s-kalender" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.500h.01M12 17.500h.01"/></symbol>
 <symbol id="s-turun" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
 <symbol id="s-cek" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
 <symbol id="s-cari" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.500-4.500"/></symbol>
@@ -291,12 +332,8 @@ ol.req .cat{display:block;color:var(--hj);font-weight:700;margin-top:6px}
 <div class="dr-bg" id="drBg"></div>
 <aside class="drawer" id="drawer" aria-label="Menu" inert>
   <button class="dr-x" id="drX" aria-label="Tutup menu"><svg class="i"><use href="#s-x"/></svg></button>
-  <div class="dr-h">MENU</div>
-  <a class="dr-a on" href="#atas" data-s="atas">Beranda</a>
-  <a class="dr-a" href="#layanan" data-s="layanan">Layanan</a>
-  <a class="dr-a" href="#kontak" data-s="kontak">Kontak</a>
-  <a class="dr-cta" href="https://simkah4.kemenag.go.id/" target="_blank" rel="noopener"><svg class="i"><use href="#s-heart"/></svg>Daftar Nikah (SIMKAH)</a>
-  <a class="dr-out" id="drWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#s-chat"/></svg>Tanya via WhatsApp</a>
+  <div class="dr-h" id="drJudul">LAYANAN LAINNYA</div>
+  <div id="drList"></div>
 </aside>
 
 <div class="pbar" id="pbar">
@@ -356,7 +393,7 @@ ol.req .cat{display:block;color:var(--hj);font-weight:700;margin-top:6px}
 <footer><div class="wrap">
   <p class="fn"><b id="ftNama"></b></p>
   <p>Kantor Kementerian Agama Kabupaten Jember, Jawa Timur</p>
-  <nav class="fl" aria-label="Pintasan"><a href="#atas">Beranda</a><a href="#layanan">Layanan</a><a href="#kontak">Kontak</a></nav>
+  <p class="fs">Layanan resmi lainnya: <a href="https://bersinar.kemenagjember.id/index.php" target="_blank" rel="noopener">BERSINAR Kemenag Jember</a>.</p>
   <p class="fc">© <span id="thn"></span> KUA Wuluhan</p>
 </div></footer>
 
@@ -373,9 +410,771 @@ ol.req .cat{display:block;color:var(--hj);font-weight:700;margin-top:6px}
 </div>
 <div class="fab">
   <button id="aks" aria-label="Aksesibilitas" aria-expanded="false"><svg class="i"><use href="#s-aks"/></svg></button>
-  <a id="waFab" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg class="i"><use href="#s-chat"/></svg></a>
 </div>
 
+<div id="waris" class="alat" hidden role="dialog" aria-modal="true" aria-label="Kalkulator Waris">
+  <iframe id="warisF" title="Kalkulator Waris" allow="clipboard-write"></iframe>
+</div>
+<div id="zakat" class="alat" hidden role="dialog" aria-modal="true" aria-label="Kalkulator Zakat">
+  <iframe id="zakatF" title="Kalkulator Zakat"></iframe>
+</div>
+<script type="text/html" id="tplWaris"><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kalkulator Waris</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3f5f4;--card:#fff;--fg:#14201c;--mut:#617069;--acc:#14614a;--accfg:#fff;--bd:#e1e6e3;--gold:#a8832f;--warn:#b45309;--hd:#0b3d2e;--hdfg:#f3f7f5;--sh:0 1px 2px rgba(16,32,26,.05),0 8px 22px rgba(16,32,26,.07);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1511;--card:#12201a;--fg:#e8efeb;--mut:#92a69c;--acc:#5fd0a2;--accfg:#06241a;--bd:#223529;--gold:#d6b366;--warn:#fb923c;--hd:#071e16;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{--bg:#0a1511;--card:#12201a;--fg:#e8efeb;--mut:#92a69c;--acc:#5fd0a2;--accfg:#06241a;--bd:#223529;--gold:#d6b366;--warn:#fb923c;--hd:#071e16;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.3)}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hd)}
+[hidden]{display:none!important}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hd);color:var(--hdfg);display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:3px solid var(--gold)}
+.bar h1{font:800 1.2rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;margin:0;flex:1}
+.ib{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,247,245,.28);background:rgba(255,255,255,.08);color:var(--hdfg);display:grid;place-items:center;cursor:pointer;padding:0}
+.ib:hover{background:rgba(255,255,255,.18)}
+.ib svg{width:20px;height:20px}
+.ib:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.w{max-width:720px;margin:0 auto}
+main{padding:14px 14px 100px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rc{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg);font:500 .95rem "Plus Jakarta Sans",sans-serif;cursor:pointer;text-align:left}
+.rc[aria-checked="true"]{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--acc);font-weight:600;padding:13px}
+.rd{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--mut)}
+.rc[aria-checked="true"] .rd{border:6px solid var(--acc)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:.85rem;color:var(--mut)}
+.sg{display:grid;grid-template-columns:1fr 1fr;background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:10px;padding:3px;min-width:200px}
+.sg button{border:0;border-radius:8px;padding:8px 10px;font:600 .85rem "Plus Jakarta Sans",sans-serif;background:transparent;color:var(--acc);cursor:pointer}
+.sg button[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
+.band{margin:14px -14px 0;padding:10px;text-align:center;font-weight:600;font-size:.9rem;background:color-mix(in srgb,var(--fg) 8%,var(--bg))}
+.tabs{display:flex;margin:0 -14px;background:var(--card);border-bottom:1px solid var(--bd)}
+.tabs button{flex:1;padding:14px 4px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:500 .95rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-color:var(--acc)}
+.hr{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--bd)}
+.cb{flex:none;width:26px;height:26px;border:2px solid var(--mut);border-radius:6px;background:transparent;display:grid;place-items:center;padding:0;cursor:pointer}
+.hr.on .cb{background:var(--acc);border-color:var(--acc)}
+.hr.on .cb::after{content:"";width:6px;height:12px;border:solid var(--accfg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.nm{flex:1;font-weight:500;cursor:pointer}
+.ar{display:block;font:400 1.05rem/1.6 "Noto Naskh Arabic",serif;color:var(--mut);direction:rtl;text-align:left}
+.st{display:flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:999px;padding:3px}
+.st button{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--acc);font-size:1.2rem;line-height:1;cursor:pointer;padding:0}
+.st b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+.err{color:var(--warn);font-size:.88rem;text-align:center;margin:0 0 8px}
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 12px);background:var(--bg);border-top:1px solid var(--bd)}
+.fb .w{display:block}
+.hit{width:100%;padding:15px;border:0;border-radius:14px;background:var(--acc);color:var(--accfg);font:600 1.05rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);padding:16px;margin-top:14px}
+label{display:block;font-size:.82rem;font-weight:500;color:var(--mut);margin:0 0 4px}
+input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+input[type=text]:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent);outline:none}
+.big{font:600 1.45rem/1.3 "Plus Jakarta Sans",sans-serif!important;border:2px solid var(--acc)!important;border-radius:12px!important;font-variant-numeric:tabular-nums}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--fg)!important;font-size:.9rem!important}
+.chk input{accent-color:var(--acc);width:18px;height:18px}
+details{margin-top:14px;font-size:.85rem;color:var(--mut)}
+summary{cursor:pointer;color:var(--fg);font-weight:600}
+li{margin:4px 0}
+.net{margin:8px 0 0;font-size:.9rem;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sc{border:1px solid var(--bd);border-radius:10px;padding:10px 4px;text-align:center;background:var(--card)}
+.sc span{display:block;font-size:.8rem;color:var(--mut)}
+.sc b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+h2{font:800 1.1rem/1.25 "Plus Jakarta Sans",system-ui,sans-serif;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--gold)}
+.am{margin:0 0 10px;padding:10px 12px;border-radius:6px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font-weight:600}
+.sc2{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:.85rem}
+.tb th,.tb td{border:1px solid var(--bd);padding:9px 6px;vertical-align:middle}
+.tb th{background:color-mix(in srgb,var(--fg) 6%,transparent);text-align:left;font-weight:600}
+.tb .c{text-align:center;font-variant-numeric:tabular-nums}
+.tb small{display:block;color:var(--mut);font-size:.74rem}
+.tb .ar{font-size:.9rem;line-height:1.4}
+.tb .mj td{color:var(--mut)}
+.tb .tot td{font-weight:700;background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.msg{border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent);border-radius:0 8px 8px 0;padding:8px 10px;margin:10px 0 0;font-size:.88rem;color:var(--warn)}
+.pw{display:flex;align-items:center;gap:18px}
+.pw svg{flex:none;width:128px;height:128px}
+.lg{display:flex;flex-direction:column;gap:8px;font-size:.82rem}
+.d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.ex p{margin:0 0 8px;font-size:.9rem}
+.hr{flex-wrap:wrap}.nmi{flex:1 0 100%;margin:-4px 0 0 38px;width:calc(100% - 38px)!important;padding:8px 10px!important;font-size:.85rem!important}
+.row2{display:flex!important;gap:10px}.row2 .hit{flex:1}.hit.o{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+textarea{width:100%;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:.82rem/1.5 ui-monospace,Menlo,monospace;padding:10px}
+#sheet{display:none}
+body.shw #v1,body.shw #v2{display:none}
+body.shw #sheet{display:block}
+.hint{margin:12px 14px 0;font-size:.85rem;color:var(--mut)}
+.paper{max-width:800px;margin:14px auto 40px;background:#fff;color:#111;padding:26px 28px;font:13.5px/1.55 "Times New Roman",Times,serif;box-shadow:var(--sh);overflow-x:auto}
+.paper .kop{text-align:center;border-bottom:3px double #111;padding-bottom:8px;margin-bottom:12px}
+.paper .k1{font-weight:700;font-size:1.15em;letter-spacing:.02em}
+.paper h3{text-align:center;margin:10px 0 12px;font-size:1.1em;text-decoration:underline}
+.paper table{width:100%;border-collapse:collapse;margin:8px 0}
+.paper th,.paper td{border:1px solid #333;padding:5px 6px;vertical-align:top;text-align:left}
+.paper th{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper .r{text-align:right}.paper .c{text-align:center}
+.paper table.id td{border:0;padding:2px 6px 2px 0}
+.paper table.id td:first-child{width:34%}
+.paper .ttd{display:flex;justify-content:space-between;gap:20px;margin-top:22px;break-inside:avoid}
+.paper .ttd div{width:46%;text-align:center}
+.paper .sp{height:64px}
+.paper small{color:#444}
+.paper ul{margin:4px 0 4px 18px;padding:0}
+.row2 .hit{font-size:.9rem;padding:14px 6px}
+@media print{
+ @page{size:A4;margin:14mm}
+ :root{padding:0!important}
+ body{background:#fff!important}
+ body::before{display:none!important}
+ #v1,#v2,.bar,.fb,.hint{display:none!important}
+ #sheet{display:block!important}
+ .paper{margin:0;padding:0;max-width:none;box-shadow:none;overflow:visible}
+}
+/* selaras dengan tema portal KUA */
+:root{--bg:#eef3ef;--card:#fff;--fg:#14281c;--mut:#5a6c61;--acc:#1d5c3a;--accfg:#fff;--bd:#dfe8e1;--gold:#f0c23c;--hd:#0f3a23;--hdfg:#fff;--sh:0 2px 8px rgba(15,58,35,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1710;--card:#13241a;--fg:#e8efe9;--mut:#9bb0a2;--acc:#58b886;--accfg:#06241a;--bd:#25382c;--hd:#0f3a23;--hdfg:#fff}}
+:root[data-theme="dark"]{--bg:#0b1710;--card:#13241a;--fg:#e8efe9;--mut:#9bb0a2;--acc:#58b886;--accfg:#06241a;--bd:#25382c;--hd:#0f3a23;--hdfg:#fff}
+.ib:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar .ib:focus-visible{outline-color:var(--gold)}
+.sec{border-radius:22px}
+.rc{border-radius:18px}
+input[type=text]{border-radius:14px}
+.sg,.sg button{border-radius:99px}
+.hit{border-radius:99px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="v1">
+<header class="bar"><div class="w" style="display:flex;align-items:center;gap:10px;width:100%">
+<button type="button" class="ib" aria-label="Kembali ke portal" onclick="keluar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+<h1>Kalkulator Waris</h1><button type="button" class="ib tm" aria-label="Ganti tema"></button></div></header>
+<main class="w">
+<div class="mt" role="radiogroup" aria-label="Mayit"><button type="button" class="rc" id="mL" role="radio" aria-checked="true" onclick="setMay('L')">Mayit Laki-laki<i class="rd"></i></button><button type="button" class="rc" id="mP" role="radio" aria-checked="false" onclick="setMay('P')">Mayit Perempuan<i class="rd"></i></button></div>
+<div class="dh"><span>Dasar hukum</span><div class="sg" role="group" aria-label="Dasar hukum"><button type="button" id="m-syafii" aria-pressed="true" onclick="setMode('syafii')">Mazhab Syafi’i</button><button type="button" id="m-khi" aria-pressed="false" onclick="setMode('khi')">KHI</button></div></div>
+<div class="g2"><div><label for="npw">Nama pewaris (opsional)</label><input id="npw" type="text" placeholder="Nama"></div><div><label for="kasus">Keterangan kasus (opsional)</label><input id="kasus" type="text" placeholder="Nomor berkas, dll."></div></div>
+<div class="band">Pilih Ahli Waris</div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="list"></div>
+<details><summary>Dasar hitungan dan batasan</summary><ul>
+<li>Mode Syafi’i: faraidh klasik. Radd tidak diberikan kepada suami atau istri, ayah mendapat 1/6 ditambah sisa, dan saudari menjadi ashabah bersama anak perempuan.</li>
+<li>Mode KHI: ayah 1/3 tanpa anak dan 1/6 dengan anak (Ps. 177), saudara terhalang oleh anak atau ayah (Ps. 181-182), radd boleh ke suami atau istri (Ps. 193), dan cucu dari anak yang wafat lebih dulu menggantikan orang tuanya (Ps. 185), maksimal satu garis anak laki-laki dan satu garis anak perempuan.</li>
+<li>Kakek bersama saudara dihitung dengan muqasamah (pilihan lain: kakek menghalangi saudara, di layar hasil). Bila ada keturunan, kakek menghalangi saudara. Kasus musytarakah dan akdariyah dihitung otomatis. Nenek dari ayah terhalang ayah dan ibu, nenek dari ibu terhalang ibu.</li>
+<li>Ashabah jauh (keponakan, paman, anak paman, tuan yang memerdekakan) hanya menerima bila tidak ada ahli waris yang lebih dekat. Dzawil arham belum dihitung. Wasiat wajibah (KHI Pasal 209) dihitung maksimal 1/3, besarnya ditetapkan hakim.</li>
+<li>Alat bantu hitung. Penetapan resmi oleh Pengadilan Agama atau pejabat berwenang.</li></ul></details>
+</main>
+<div class="fb"><div class="w"><p class="err" id="err"></p><button type="button" class="hit" onclick="hitung()">Hitung</button></div></div>
+</div>
+
+<div id="v2" hidden>
+<header class="bar"><div class="w" style="display:flex;align-items:center;gap:10px;width:100%">
+<button type="button" class="ib" aria-label="Kembali" onclick="go(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+<h1>Hasil</h1><button type="button" class="ib tm" aria-label="Ganti tema"></button></div></header>
+<main class="w">
+<label for="harta">Jumlah Harta Waris (Rp)</label>
+<input id="harta" class="big" type="text" inputmode="numeric" placeholder="0">
+<details><summary>Harta bersama, biaya jenazah, hutang, wasiat</summary>
+<div class="g2"><div><label for="biaya">Biaya jenazah (Rp)</label><input id="biaya" type="text" inputmode="numeric" placeholder="0"></div><div><label for="hutang">Hutang (Rp)</label><input id="hutang" type="text" inputmode="numeric" placeholder="0"></div><div><label for="wasiat">Wasiat (Rp, maks 1/3)</label><input id="wasiat" type="text" inputmode="numeric" placeholder="0"></div><div><label for="wajibah">Wasiat wajibah anak/orang tua angkat (Rp, maks 1/3)</label><input id="wajibah" type="text" inputmode="numeric" placeholder="0"></div></div>
+<label class="chk"><input type="checkbox" id="gono"> Ada harta bersama (gono-gini): separuh milik pasangan yang hidup</label></details>
+<p class="net" id="ident"></p><p class="net" id="net"></p>
+<div id="msgs"></div>
+<div class="stats" style="margin-top:14px"><div class="sc"><span>Radd/Aul</span><b id="s1">-</b></div><div class="sc"><span>Inkisar</span><b id="s2">-</b></div><div class="sc"><span>AM Awal</span><b id="s3">-</b></div></div>
+<div class="dh" id="kkw" hidden><span>Kakek bersama saudara</span><div class="sg" role="group" aria-label="Kakek bersama saudara"><button type="button" id="k-muq" aria-pressed="true" onclick="setKk('muq')">Muqasamah</button><button type="button" id="k-hal" aria-pressed="false" onclick="setKk('hal')">Kakek menghalangi</button></div></div>
+<div class="sec"><h2>Pembagian Harta Waris</h2><p class="am" id="am"></p>
+<div class="sc2"><table class="tb"><thead><tr><th>Ahli Waris</th><th class="c">Furudh</th><th class="c">Siham</th><th class="c">Hasil Pembagian</th></tr></thead><tbody id="res"></tbody></table></div></div>
+<div class="sec"><h2>Diagram</h2><div class="pw"><svg id="pie" viewBox="0 0 128 128" role="img" aria-label="Diagram lingkaran pembagian waris"></svg><div class="lg" id="lg"></div></div></div>
+<div class="sec" id="cps" hidden><label for="cp">Salin manual: tekan lama pada teks, lalu pilih Salin</label><textarea id="cp" readonly rows="10"></textarea></div>
+<div class="sec ex" id="pen" hidden><h2>Penjelasan</h2><div id="exp"></div></div>
+</main>
+<div class="fb"><div class="w row2"><button type="button" class="hit o" id="cpb" onclick="salin()">Salin</button><button type="button" class="hit o" onclick="pen()">Penjelasan</button><button type="button" class="hit" onclick="lembar()">Lembar Hasil</button></div></div>
+</div>
+
+<div id="sheet"><header class="bar"><div class="w" style="display:flex;align-items:center;gap:10px;width:100%"><button type="button" class="ib" aria-label="Kembali" onclick="tutup()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h1>Lembar Hasil</h1></div></header>
+<p class="hint w">Untuk menyimpan sebagai PDF, pakai menu Export → PDF pada halaman ini. Bila file HTML dibuka langsung di browser, pakai menu Cetak (Ctrl+P). Yang tercetak hanya lembar di bawah ini.</p>
+<div class="paper" id="paper"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const F=(n,d=1)=>{const g=gcd(n,d)||1;return{n:n/g,d:d/g}};
+const add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d);
+const sub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d);
+const mul=(a,b)=>F(a.n*b.n,a.d*b.d);
+const val=a=>a.n/a.d;
+const fs=a=>a.n===0?'0':a.d===1?String(a.n):a.n+'/'+a.d;
+const nf=n=>Math.round(n).toLocaleString('id-ID');
+const rp=n=>'Rp '+nf(n);
+const PS='Pengganti (KHI Pasal 185)';
+const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const AY={sua:'QS. An-Nisa: 12',ist:'QS. An-Nisa: 12',ibu:'QS. An-Nisa: 11',ayh:'QS. An-Nisa: 11',ank:'QS. An-Nisa: 11',anp:'QS. An-Nisa: 11',cuL:'QS. An-Nisa: 11 dan ijmak',cuP:'QS. An-Nisa: 11 dan ijmak',ciL:'QS. An-Nisa: 11 dan ijmak',kek:'Ijtihad sahabat (Zaid bin Tsabit) dan ijmak',nnA:'Hadis (HR. Abu Dawud dan Tirmidzi)',nnI:'Hadis (HR. Abu Dawud dan Tirmidzi)',skL:'QS. An-Nisa: 176',skP:'QS. An-Nisa: 176',syL:'QS. An-Nisa: 176',syP:'QS. An-Nisa: 176',sbL:'QS. An-Nisa: 12',sbP:'QS. An-Nisa: 12',pg:''};
+['kkL','kyL','pmK','pmY','apK','apY','mtq','mtqh'].forEach(k=>AY[k]='Hadis ashabah (HR. Bukhari dan Muslim)');
+const KH={sua:'Pasal 179',ist:'Pasal 180',ibu:'Pasal 178',ayh:'Pasal 177',ank:'Pasal 176',anp:'Pasal 176',sbL:'Pasal 181',sbP:'Pasal 181',skL:'Pasal 182',skP:'Pasal 182',syL:'Pasal 182',syP:'Pasal 182',pg:'Pasal 185'};
+const dasar=id=>[AY[id],isK()&&KH[id]?'KHI '+KH[id]:''].filter(Boolean).join('; ');
+
+const TL=[['sua','Suami','الزوج',1,'mP'],['ank','Anak lelaki','الابن',20],['cuL','Cucu lelaki dari anak laki-laki','ابن الابن',20,'s'],['ciL','Cicit laki-laki dari jalur laki-laki','ابن ابن ابن',20],['ayh','Ayah','الأب',1],['kek','Kakek dari ayah','الجد',1],['skL','Saudara laki-laki sekandung','الأخ الشقيق',20],['syL','Saudara laki-laki seayah','الأخ لأب',20],['sbL','Saudara laki-laki seibu','الأخ لأم',20],['kkL','Anak lelaki dari saudara laki-laki yang sekandung','ابن الأخ الشقيق',20],['kyL','Anak lelaki dari saudara laki-laki yang seayah','ابن الأخ لأب',20],['pmK','Paman (saudara laki-lakinya ayah) yang sekandung','العم الشقيق',20],['pmY','Paman (saudara laki-lakinya ayah) yang seayah','العم لأب',20],['apK','Anak lelaki dari paman yang sekandung','ابن العم الشقيق',20],['apY','Anak lelaki dari paman yang seayah','ابن العم لأب',20],['mtq','Tuan yang memerdekakan','المعتق',1]];
+const TP=[['ist','Istri','الزوجة',4,'mL'],['anp','Anak perempuan','البنت',20],['cuP','Cucu perempuan dari anak laki-laki','بنت الابن',20,'s'],['ibu','Ibu','الأم',1],['nnA','Nenek dari ayah','الجدة من الأب',1],['nnI','Nenek dari ibu','الجدة من الأم',1],['skP','Saudara perempuan sekandung','الأخت لأبوين',20],['syP','Saudara perempuan seayah','الأخت لأب',20],['sbP','Saudara perempuan seibu','الأخت لأم',20],['mtqh','Tuan perempuan yang memerdekakan','المعتقة',1]];
+const TK=[['pdS','Anak laki-laki yang wafat lebih dulu','',1,'k'],['cdSL','Cucu laki-laki dari anak laki-laki wafat','',20,'k'],['cdSP','Cucu perempuan dari anak laki-laki wafat','',20,'k'],['pdD','Anak perempuan yang wafat lebih dulu','',1,'k'],['cdDL','Cucu laki-laki dari anak perempuan wafat','',20,'k'],['cdDP','Cucu perempuan dari anak perempuan wafat','',20,'k']];
+const ALL=[...TL,...TP,...TK],c={};ALL.forEach(h=>c[h[0]]=0);
+const COL=['#d6b366','#7fd4b0','#9ec5f4','#f2a7a7','#c4a8f0','#f5c77e','#8fe0e0','#b8c4bd'];
+let may='L',mode='syafii',tab=0,kk='muq',last=null;const nmI={};
+const isK=()=>mode=='khi';
+const vis=h=>!((h[4]=='mP'&&may!='P')||(h[4]=='mL'&&may!='L')||(h[4]=='s'&&isK())||(h[4]=='k'&&!isK()));
+
+function calc(c0,K,kk){
+ const c={...c0};let sS=0,sD=0;
+ if(K){sS=(c.pdS&&c.cdSL+c.cdSP>0)?1:0;sD=(c.pdD&&c.cdDL+c.cdDP>0)?1:0;c.ank=(c.ank||0)+sS;c.anp=(c.anp||0)+sD}
+ const g=k=>c[k]||0,ok=k=>g(k)>0,S={},B={},grp=[];
+ const LAB={},notes=[];let over=null;
+ const hasD=g('ank')+g('anp')+g('cuL')+g('cuP')+g('ciL')>0,maleD=g('ank')+g('cuL')+g('ciL')>0;
+ const ayh=ok('ayh'),kek=ok('kek')&&!ayh,fa=ayh||kek;
+ const sib=['skL','skP','syL','syP','sbL','sbP'].reduce((a,k)=>a+g(k),0);
+ const muq=kk!='hal'&&kek&&!hasD&&['skL','skP','syL','syP'].some(k=>ok(k));
+ if(ok('kek')&&ayh)B.kek='terhalang ayah';
+ if(ok('sua'))S.sua=hasD?F(1,4):F(1,2);
+ if(ok('ist'))S.ist=hasD?F(1,8):F(1,4);
+ const gh=!hasD&&ayh&&ok('ibu')&&(ok('sua')||ok('ist'))&&!ok('kek')&&!ok('nnA')&&!ok('nnI')&&sib===0;
+ if(ok('ibu'))S.ibu=gh?mul(F(1,3),sub(F(1),S.sua||S.ist)):(hasD||sib>=2)?F(1,6):F(1,3);
+ const nI=ok('nnI')&&!ok('ibu'),nA=ok('nnA')&&!ok('ibu')&&!ayh;
+ if(ok('nnI')&&ok('ibu'))B.nnI='terhalang ibu';
+ if(ok('nnA')&&(ok('ibu')||ayh))B.nnA='terhalang '+(ok('ibu')?'ibu':'ayah');
+ if(nI||nA){const t=(nI?g('nnI'):0)+(nA?g('nnA'):0);if(nI)S.nnI=F(g('nnI'),6*t);if(nA)S.nnA=F(g('nnA'),6*t)}
+ const musy=!hasD&&!fa&&ok('sua')&&(ok('ibu')||nI||nA)&&(g('sbL')+g('sbP'))>=2&&ok('skL');
+ if(fa&&!muq){const k=ayh?'ayh':'kek';if(K&&ayh)S.ayh=hasD?F(1,6):F(1,3);else{if(hasD)S[k]=F(1,6);if(!maleD)grp.push({[k]:1})}}
+ if(ok('ank'))grp.push({ank:2,anp:1});
+ else if(ok('anp'))S.anp=g('anp')==1?F(1,2):F(2,3);
+ if(ok('ank')){['cuL','cuP','ciL'].forEach(k=>{if(ok(k))B[k]='terhalang anak laki-laki'})}
+ else{
+  if(ok('cuL'))grp.push({cuL:2,cuP:1});
+  else if(ok('cuP')){
+   if(g('anp')>=2)B.cuP='terhalang 2 anak perempuan atau lebih';
+   else if(g('anp')==1)S.cuP=F(1,6);
+   else S.cuP=g('cuP')==1?F(1,2):F(2,3);
+  }
+  if(ok('ciL')){if(ok('cuL'))B.ciL='terhalang cucu laki-laki';else grp.push({ciL:1})}
+ }
+
+ function muqs(){
+  if(ok('sua')&&ok('ibu')&&g('skP')+g('syP')==1&&g('skL')+g('syL')==0){
+   S.sua=F(9,27);S.ibu=F(6,27);S.kek=F(8,27);S[g('skP')?'skP':'syP']=F(4,27);
+   over={am0:6,aul:true,base:9};LAB.kek=LAB.skP=LAB.syP='Akdariyah';
+   notes.push('Kasus akdariyah: suami 1/2, ibu 1/3, kakek 1/6, saudari 1/2 (total 9/6, aul menjadi 9). Bagian kakek dan saudari digabung lalu dibagi 2 : 1.');return}
+  let sO=F(0);['sua','ist','ibu','nnI','nnA'].forEach(k=>{if(S[k])sO=add(sO,S[k])});
+  const Rm=sub(F(1),sO);
+  if(Rm.n<=0){S.kek=F(1,6);['skL','skP','syL','syP'].forEach(k=>{if(ok(k))B[k]='ashabah, tidak mendapat sisa karena harta habis oleh furudh'});return}
+  const wf=2*g('skL')+g('skP'),wy=2*g('syL')+g('syP');
+  let kv=mul(Rm,F(2,2+wf+wy)),lb='Muqasamah';
+  if(val(mul(Rm,F(1,3)))>val(kv)){kv=mul(Rm,F(1,3));lb='1/3 sisa'}
+  if(1/6>val(kv)){kv=F(1,6);lb='1/6 dari seluruh harta'}
+  if(val(kv)>val(Rm)){kv=Rm;lb='Sisa'}
+  S.kek=kv;LAB.kek=lb;
+  const sl=lb=='Muqasamah'?lb:'Sisa',Rs=sub(Rm,kv);
+  const give=(k1,k2,amt)=>{const w=2*g(k1)+g(k2);if(amt.n<=0||!w)return;if(g(k1)){S[k1]=mul(amt,F(2*g(k1),w));LAB[k1]=sl}if(g(k2)){S[k2]=mul(amt,F(g(k2),w));LAB[k2]=sl}};
+  const sisters=(k,amt,nxt)=>{const cap=g(k)==1?F(1,2):F(2,3),tk=val(amt)>val(cap)?cap:amt;if(tk.n>0){S[k]=tk;LAB[k]=sl}const left=sub(amt,tk);if(left.n>0){if(nxt&&wy>0)give('syL','syP',left);else S.kek=add(S.kek,left)}};
+  if(wf>0){
+   if(g('skL'))give('skL','skP',Rs);else sisters('skP',Rs,true);
+   ['syL','syP'].forEach(k=>{if(ok(k)&&!S[k])B[k]='terhalang saudara kandung'});
+  }else{
+   if(g('syL'))give('syL','syP',Rs);else sisters('syP',Rs,false);
+  }
+  notes.push('Kakek bersama saudara: kakek memilih bagian terbaik di antara muqasamah, 1/3 sisa, dan 1/6 harta ('+lb+').');
+ }
+ const sibBl=K?(hasD||fa):(maleD||fa);
+ const why=K&&hasD?'anak':maleD?'anak/cucu laki-laki':(ayh?'ayah':'kakek');
+ if(muq)muqs();else if(sibBl){['skL','skP','syL','syP'].forEach(k=>{if(ok(k))B[k]='terhalang '+why})}
+ else{
+  const femD=ok('anp')||ok('cuP');let skAsb=false;
+  if(musy){}else if(ok('skL'))grp.push({skL:2,skP:1});
+  else if(ok('skP')){if(femD){grp.push({skP:1});skAsb=true}else S.skP=g('skP')==1?F(1,2):F(2,3)}
+  if(ok('skL')){['syL','syP'].forEach(k=>{if(ok(k))B[k]='terhalang saudara laki-laki kandung'})}
+  else if(skAsb){['syL','syP'].forEach(k=>{if(ok(k))B[k]='terhalang saudari kandung (ashabah bersama anak perempuan)'})}
+  else if(ok('syL'))grp.push({syL:2,syP:1});
+  else if(ok('syP')){
+   if(g('skP')>=2)B.syP='terhalang 2 saudari kandung atau lebih';
+   else if(g('skP')==1)S.syP=F(1,6);
+   else if(femD)grp.push({syP:1});
+   else S.syP=g('syP')==1?F(1,2):F(2,3);
+  }
+ }
+ ['kkL','kyL','pmK','pmY','apK','apY','mtq','mtqh'].forEach(k=>{if(ok(k))grp.push({[k]:1})});
+ const sb=g('sbL')+g('sbP');
+ if(sb){
+  if(hasD||fa){['sbL','sbP'].forEach(k=>{if(ok(k))B[k]='terhalang '+(hasD?'keturunan':'ayah/kakek')})}
+  else if(musy){const tc=sb+g('skL')+g('skP');['sbL','sbP','skL','skP'].forEach(k=>{if(ok(k)){S[k]=F(g(k),3*tc);LAB[k]='Musytarakah (berserikat dalam 1/3)'}});notes.push('Kasus musytarakah: furudh sudah habis, sehingga saudara kandung bergabung dengan saudara seibu membagi 1/3 secara merata.')}
+  else{const t=sb==1?F(1,6):F(1,3);['sbL','sbP'].forEach(k=>{if(ok(k))S[k]=mul(t,F(g(k),sb))})}
+ }
+ let sum=F(0);for(const k in S)sum=add(sum,S[k]);
+ const T={};let aul=false,radd=false,sisa=F(0),gp=null,noRem=false;
+ if(val(sum)>1){aul=true;noRem=true;for(const k in S)T[k]=mul(S[k],F(sum.d,sum.n))}
+ else{
+  for(const k in S)T[k]=S[k];
+  const rem=sub(F(1),sum);
+  if(rem.n===0)noRem=true;
+  if(rem.n>0){
+   gp=grp.find(o=>Object.keys(o).some(ok));
+   if(gp){
+    let tw=0;for(const k in gp)tw+=gp[k]*g(k);
+    for(const k in gp)if(ok(k))T[k]=add(T[k]||F(0),mul(rem,F(gp[k]*g(k),tw)));
+   }else{
+    const ks=Object.keys(S).filter(k=>K||(k!=='sua'&&k!=='ist'));let s2=F(0);ks.forEach(k=>s2=add(s2,S[k]));
+    if(ks.length){radd=true;ks.forEach(k=>T[k]=add(T[k],mul(rem,mul(S[k],F(s2.d,s2.n)))))}
+    else sisa=rem;
+   }
+  }
+ }
+ const skip=['pdS','cdSL','cdSP','pdD','cdDL','cdDP'],inG=k=>grp.some(o=>k in o);
+ Object.keys(c0).forEach(k=>{if(skip.includes(k)||c0[k]<=0||T[k]||B[k])return;B[k]=(noRem&&inG(k))?'ashabah, tidak mendapat sisa karena harta habis oleh furudh':'terhalang ahli waris yang lebih dekat'});
+ return{S,T,B,aul,radd,sisa,gp,cc:c,sS,sD,LAB,notes,over};
+}
+
+/* ---------- layar pilih ahli waris ---------- */
+function setMay(m){may=m;$('mL').setAttribute('aria-checked',m=='L');$('mP').setAttribute('aria-checked',m=='P');pilih()}
+function setMode(m){mode=m;['syafii','khi'].forEach(x=>$('m-'+x).setAttribute('aria-pressed',x==m));pilih()}
+function setTab(i){tab=i;pilih()}
+function tg(k){c[k]=c[k]>0?0:1;pilih()}
+function chg(k,d){const m=ALL.find(h=>h[0]==k)[3];c[k]=Math.max(1,Math.min(m,c[k]+d));pilih()}
+function pilih(){
+ ALL.forEach(h=>{if(!vis(h))c[h[0]]=0});
+ if(!isK()&&tab==2)tab=0;
+ const sm=T=>T.filter(vis).reduce((a,h)=>a+c[h[0]],0);
+ const tl=[['Laki-laki ('+sm(TL)+')'],['Perempuan ('+sm(TP)+')']];if(isK())tl.push(['Pengganti ('+sm(TK)+')']);
+ $('tabs').innerHTML=tl.map((t,i)=>'<button type="button" role="tab" aria-selected="'+(i==tab)+'" onclick="setTab('+i+')">'+t[0]+'</button>').join('');
+ $('list').innerHTML=[TL,TP,TK][tab].filter(vis).map(h=>{const n=c[h[0]],on=n>0;
+  return '<div class="hr'+(on?' on':'')+'"><button type="button" class="cb" role="checkbox" aria-checked="'+on+'" aria-label="'+h[1]+'" onclick="tg(\''+h[0]+'\')"></button><div class="nm" onclick="tg(\''+h[0]+'\')">'+h[1]+(h[2]?'<span class="ar" lang="ar">'+h[2]+'</span>':'')+'</div>'+(on&&h[3]>1?'<span class="st"><button type="button" aria-label="Kurangi" onclick="chg(\''+h[0]+'\',-1)">−</button><b>'+n+'</b><button type="button" aria-label="Tambah" onclick="chg(\''+h[0]+'\',1)">+</button></span>':'')+(on&&h[4]!='k'?'<input type="text" class="nmi" aria-label="Nama '+h[1]+'" placeholder="Nama (opsional, pisahkan dengan koma)" value="'+esc(nmI[h[0]]||'')+'" oninput="nmI[\''+h[0]+'\']=this.value">':'')+'</div>'}).join('');
+ $('err').textContent='';
+}
+function go(v){$('v1').hidden=v!=1;$('v2').hidden=v!=2;if(v==2)hasil();window.scrollTo(0,0)}
+function hitung(){if(!ALL.some(h=>vis(h)&&c[h[0]]>0)){$('err').textContent='Pilih minimal satu ahli waris.';return}go(2)}
+function lembar(){document.body.classList.add('shw');window.scrollTo(0,0)}
+function tutup(){document.body.classList.remove('shw');window.scrollTo(0,0)}
+function sheet(){
+ const L=last,P=$('paper');
+ if(!L){P.innerHTML='<p>Belum ada hasil perhitungan.</p>';return}
+ const np=$('npw').value.trim(),ks=$('kasus').value.trim(),tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ const ded=[];if(L.bers)ded.push(['Bagian pasangan dari harta bersama (1/2)',L.bers]);if(L.biaya)ded.push(['Biaya pengurusan jenazah',L.biaya]);if(L.hutang)ded.push(['Hutang pewaris',L.hutang]);if(L.w)ded.push(['Wasiat',L.w]);if(L.wj)ded.push(['Wasiat wajibah (KHI Pasal 209)',L.wj]);
+ let h='<div class="kop"><div class="k1">KANTOR URUSAN AGAMA KECAMATAN WULUHAN</div><div>Kabupaten Jember</div></div><h3>LEMBAR PERHITUNGAN WARIS</h3>';
+ h+='<table class="id"><tr><td>Nama pewaris</td><td>: '+(np?esc(np):'................................')+'</td></tr><tr><td>Jenis kelamin pewaris</td><td>: '+(L.may=='L'?'Laki-laki':'Perempuan')+'</td></tr>'+(ks?'<tr><td>Keterangan</td><td>: '+esc(ks)+'</td></tr>':'')+'<tr><td>Dasar hukum</td><td>: '+(L.K?'Kompilasi Hukum Islam (KHI)':'Fikih faraidh mazhab Syafi’i')+'</td></tr></table>';
+ h+='<table><tr><th colspan="2">Harta</th></tr><tr><td>Total harta peninggalan</td><td class="r">'+rp(L.total)+'</td></tr>'+ded.map(d=>'<tr><td>Dikurangi: '+d[0]+'</td><td class="r">'+rp(d[1])+'</td></tr>').join('')+'<tr><td><b>Harta yang dibagi kepada ahli waris</b></td><td class="r"><b>'+rp(L.tirkah)+'</b></td></tr></table>';
+ h+='<p style="margin:10px 0 2px"><b>Pembagian</b> (Radd/Aul: '+L.stat[0]+', Inkisar: '+L.stat[1]+', AM Awal: '+L.am0+', AM Akhir: '+L.am+')</p><table><tr><th class="c">No</th><th>Ahli waris</th><th class="c">Jml</th><th class="c">Furudh</th><th class="c">Siham</th><th class="r">Bagian (Rp)</th><th class="r">Per orang (Rp)</th></tr>';
+ L.out.forEach((o,i)=>{h+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(o.nm)+(o.nms?'<br><small>'+esc(o.nms)+'</small>':'')+'</td><td class="c">'+o.n+'</td><td class="c">'+esc(o.fur)+'</td><td class="c">'+o.s+'/'+L.am+'</td><td class="r">'+nf(o.a)+'</td><td class="r">'+(o.n>1?nf(o.a/o.n):'-')+'</td></tr>'});
+ h+='<tr><th colspan="5" class="r">Jumlah</th><th class="r">'+nf(L.tirkah)+'</th><th></th></tr></table>';
+ if(L.blk.length)h+='<p style="margin:8px 0 0"><b>Tidak mendapat bagian (mahjub):</b></p><ul>'+L.blk.map(b=>'<li>'+b.n+' '+esc(b.nm)+': '+esc(b.why)+'</li>').join('')+'</ul>';
+ if(L.notes.length)h+='<p style="margin:8px 0 0"><b>Catatan:</b></p><ul>'+L.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+ h+='<p style="margin:10px 0 0"><small>Lembar ini dihasilkan oleh alat bantu hitung dan bukan penetapan ahli waris. Penetapan resmi oleh Pengadilan Agama atau pejabat berwenang.</small></p>';
+ h+='<div class="ttd"><div>Mengetahui,<br>Kepala KUA Kecamatan Wuluhan<div class="sp"></div>(................................)</div><div>Wuluhan, '+tgl+'<br>Petugas<div class="sp"></div>(................................)</div></div>';
+ P.innerHTML=h;
+}
+function setKk(v){kk=v;hasil()}
+function salin(){
+ if(!last)return;const L=last,ln=[],np=$('npw').value.trim(),ks=$('kasus').value.trim();
+ ln.push('KALKULATOR WARIS - KUA Kecamatan Wuluhan');
+ ln.push('Pewaris: '+(np?np+' (':'(')+(L.may=='L'?'laki-laki':'perempuan')+')');
+ if(ks)ln.push('Keterangan: '+ks);
+ ln.push('Dasar hukum: '+(L.K?'KHI':'Mazhab Syafi’i'));
+ ln.push('Harta yang dibagi: '+rp(L.tirkah)+(L.dd.length?' (setelah dikurangi '+L.dd.join(', ')+')':''));
+ ln.push('Radd/Aul: '+L.stat[0]+' | Inkisar: '+L.stat[1]+' | AM Awal: '+L.am0+' | AM Akhir: '+L.am,'');
+ L.out.forEach(o=>ln.push('- '+o.n+' '+o.nm+(o.nms?' ('+o.nms+')':'')+': furudh '+o.fur+', siham '+o.s+'/'+L.am+', '+rp(o.a)+(o.n>1?' ('+rp(o.a/o.n)+' per orang)':'')));
+ L.blk.forEach(b=>ln.push('- '+b.n+' '+b.nm+': mahjub ('+b.why+')'));
+ L.notes.forEach(t=>ln.push(t));
+ ln.push('','Alat bantu hitung. Penetapan resmi oleh Pengadilan Agama atau pejabat berwenang.');
+ const t=ln.join('\n'),b=$('cpb'),done=()=>{b.textContent='Tersalin ✓';setTimeout(()=>{b.textContent='Salin'},2000)};
+ const man=()=>{$('cps').hidden=false;$('cp').value=t;$('cp').focus();$('cp').select();$('cps').scrollIntoView({behavior:'smooth'})};
+ try{navigator.clipboard.writeText(t).then(done,man)}catch(e){man()}
+}
+function pen(){const p=$('pen');p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:'smooth'})}
+
+/* ---------- layar hasil ---------- */
+const num=id=>parseInt(($(id).value||'').replace(/\D/g,''))||0;
+const fmt=e=>{e.value=e.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+function hasil(){
+ const K=isK(),r=calc(c,K,kk),msgs=[],cc=r.cc;
+ const kkOn=c.kek>0&&!c.ayh&&['skL','skP','syL','syP'].some(k=>c[k]>0);$('kkw').hidden=!kkOn;['muq','hal'].forEach(x=>$('k-'+x).setAttribute('aria-pressed',x==kk));
+ const idt=[];if($('npw').value.trim())idt.push('Pewaris: '+$('npw').value.trim());if($('kasus').value.trim())idt.push($('kasus').value.trim());$('ident').textContent=idt.join(' | ');
+ const total=num('harta'),sp=(c.sua||c.ist)>0,gn=$('gono').checked;
+ const bers=gn&&sp?total/2:0,biaya=num('biaya'),hutang=num('hutang');
+ const s1=Math.max(0,total-bers-biaya-hutang);let w=num('wasiat');
+ if(w>s1/3){w=Math.floor(s1/3);msgs.push('Wasiat melebihi 1/3 sisa harta, dihitung maksimal '+rp(w)+' kecuali seluruh ahli waris setuju.')}
+ let wj=num('wajibah');if(wj>s1/3){wj=Math.floor(s1/3);msgs.push('Wasiat wajibah dibatasi maksimal 1/3 harta (KHI Pasal 209), dihitung '+rp(wj)+'. Besarnya ditetapkan hakim.')}
+ const tirkah=Math.max(0,s1-w-wj);
+ if(total-bers-biaya-hutang<0)msgs.push('Biaya dan hutang melebihi harta. Tidak ada harta yang dibagi.');
+ if(gn&&!sp)msgs.push('Harta bersama hanya dihitung bila ada suami atau istri.');
+ if(K&&((c.pdS&&c.cdSL+c.cdSP==0)||(c.pdD&&c.cdDL+c.cdDP==0)))msgs.push('Anak yang wafat lebih dulu tanpa anak tidak dihitung sebagai pengganti.');
+ const dd=[];if(bers)dd.push('bagian pasangan dari harta bersama '+rp(bers));if(biaya)dd.push('biaya jenazah '+rp(biaya));if(hutang)dd.push('hutang '+rp(hutang));if(w)dd.push('wasiat '+rp(w));if(wj)dd.push('wasiat wajibah '+rp(wj));
+ $('net').textContent=total?'Harta yang dibagi: '+rp(tirkah)+(dd.length?' (setelah dikurangi '+dd.join(', ')+')':''):'Isi jumlah harta untuk melihat nominal.';
+ $('msgs').innerHTML=msgs.map(m=>'<p class="msg">'+m+'</p>').join('');
+ const out=[],blk=[];
+ ALL.forEach(h=>{
+  const id=h[0];if(h[4]=='k'||!vis(h))return;
+  const n=c[id],sl=id=='ank'?r.sS:id=='anp'?r.sD:0;
+  if(!n&&!sl)return;
+  if(r.B[id]){blk.push({nm:h[1],ar:h[2],n,why:r.B[id]});return}
+  const t=r.T[id];if(!t)return;
+  const gw=r.gp&&r.gp[id],fard=r.S[id]?fs(r.S[id]):'';
+  const furu=m=>(fard?fard+(gw?' + ':''):'')+(gw?'Sisa ('+(gw*m)+' Bagian)':'');
+  if(sl){
+   const f1=F(t.n,t.d*cc[id]),p=id=='ank'?'S':'D',ln=id=='ank'?'laki-laki':'perempuan';
+   if(n)out.push({id,nms:nmI[id]||'',nm:h[1],ar:h[2],n,t:mul(f1,F(n)),fur:furu(n)});
+   const L=c['cd'+p+'L'],P=c['cd'+p+'P'],wt=2*L+P;
+   if(L)out.push({id:'pg',nm:'Cucu laki-laki pengganti (anak '+ln+' wafat)',ar:'',n:L,t:mul(f1,F(2*L,wt)),fur:PS});
+   if(P)out.push({id:'pg',nm:'Cucu perempuan pengganti (anak '+ln+' wafat)',ar:'',n:P,t:mul(f1,F(P,wt)),fur:PS});
+  }else out.push({id,nms:nmI[id]||'',nm:h[1],ar:h[2],n,t,fur:r.LAB[id]||furu(n),sp:id=='sua'||id=='ist'});
+ });
+ out.sort((x,y)=>(y.sp?1:0)-(x.sp?1:0));
+ if(r.sisa.n>0)out.push({nm:'Sisa (Baitul Mal / pertimbangan hakim)',ar:'',n:1,t:r.sisa,fur:'Sisa'});
+ let am=1;out.forEach(o=>{am=lcm(am,F(o.t.n,o.t.d*o.n).d)});
+ let am0=1;const sk=Object.keys(r.S);sk.forEach(k=>am0=lcm(am0,r.S[k].d));
+ if(!sk.length&&r.gp){let tw=0;for(const q in r.gp)tw+=r.gp[q]*(cc[q]||0);am0=tw||1}
+ let base=am0;
+ if(r.aul){base=0;sk.forEach(k=>base+=r.S[k].n*(am0/r.S[k].d))}
+ else if(r.radd){base=1;for(const k in r.T)base=lcm(base,r.T[k].d)}
+ if(r.over){am0=r.over.am0;base=r.over.base}
+ const ink=am!==base;
+ $('s1').textContent=(r.aul||r.over)?'Aul':r.radd?'Radd':'Tidak Ada';$('s2').textContent=ink?'Ada':'Tidak Ada';$('s3').textContent=am0;
+ $('am').textContent='Asal Masalah (AM) Akhir: '+am;
+ let rows='',sh=0;
+ out.forEach(o=>{const s=o.t.n*(am/o.t.d);sh+=s;const a=tirkah*val(o.t);o.s=s;o.a=a;
+  rows+='<tr><td>'+o.n+' '+o.nm+(o.nms?'<small>'+esc(o.nms)+'</small>':'')+(o.ar?'<span class="ar" lang="ar">'+o.ar+'</span>':'')+'</td><td class="c">'+o.fur+'</td><td class="c">'+s+'</td><td class="c">'+nf(a)+(o.n>1?'<small>'+nf(a/o.n)+' per orang</small>':'')+'</td></tr>'});
+ blk.forEach(b=>{rows+='<tr class="mj"><td>'+b.n+' '+b.nm+(b.ar?'<span class="ar" lang="ar">'+b.ar+'</span>':'')+'</td><td class="c" colspan="3">Mahjub: '+b.why+'</td></tr>'});
+ if(out.length)rows+='<tr class="tot"><td>Total</td><td class="c">1</td><td class="c">'+sh+'</td><td class="c">'+nf(tirkah)+'</td></tr>';
+ if(bers&&sp)rows='<tr><td>'+(c.sua?'Suami':'Istri')+'<small>Harta bersama</small></td><td class="c">1/2</td><td class="c">-</td><td class="c">'+nf(bers)+'</td></tr>'+rows;
+ if(wj)rows='<tr><td>Anak/orang tua angkat<small>Wasiat wajibah (KHI Pasal 209)</small></td><td class="c">maks 1/3</td><td class="c">-</td><td class="c">'+nf(wj)+'</td></tr>'+rows;
+ $('res').innerHTML=rows;
+ last={K,may,tirkah,dd,am0,am,stat:[$('s1').textContent,$('s2').textContent],out,blk,notes:r.notes,total,bers,biaya,hutang,w,wj};
+ sheet();
+ /* diagram lingkaran */
+ let a0=-Math.PI/2,pie='<circle cx="64" cy="64" r="60" fill="rgba(128,128,128,.15)"/>';
+ const pc=out.map((o,i)=>({o,col:COL[i%COL.length]}));
+ if(pc.length==1&&val(pc[0].o.t)>=1)pie+='<circle cx="64" cy="64" r="60" fill="'+pc[0].col+'"/>';
+ else pc.forEach(x=>{const f=val(x.o.t),b=a0+f*2*Math.PI;pie+='<path d="M64 64L'+(64+60*Math.cos(a0))+' '+(64+60*Math.sin(a0))+'A60 60 0 '+(f>.5?1:0)+' 1 '+(64+60*Math.cos(b))+' '+(64+60*Math.sin(b))+'Z" fill="'+x.col+'" stroke="var(--card)" stroke-width="2"/>';a0=b});
+ $('pie').innerHTML=pie;
+ $('lg').innerHTML=pc.map(x=>'<span><i class="d" style="background:'+x.col+'"></i>'+x.o.nm+' <b>'+String(Math.round(val(x.o.t)*1000)/10).replace('.',',')+'%</b></span>').join('');
+ /* penjelasan */
+ const ex=['Dasar hukum: '+(K?'Kompilasi Hukum Islam (KHI)':'mazhab Syafi’i')+'. Pewaris: '+(may=='L'?'laki-laki':'perempuan')+'.'];
+ ex.push('Asal masalah awal (AM Awal) '+am0+' diperoleh dari KPK penyebut bagian tetap (furudh) '+(sk.length?sk.map(k=>fs(r.S[k])).join(', '):'(tidak ada furudh, dihitung dari jumlah bagian ashabah)')+'.');
+ if(r.aul)ex.push('Jumlah siham furudh melebihi asal masalah, sehingga asal masalah dinaikkan menjadi '+base+' (aul).');
+ if(r.radd)ex.push('Masih ada sisa dan tidak ada ashabah, sehingga sisa dikembalikan kepada ahli waris furudh sesuai bagiannya (radd'+(K?', termasuk suami atau istri':', selain suami atau istri')+').');
+ if(r.gp&&!r.aul)ex.push('Sisa harta setelah furudh dibagikan kepada ashabah, laki-laki mendapat dua kali bagian perempuan.');
+ if(ink)ex.push('Siham tidak habis dibagi rata kepada seluruh ahli waris (inkisar), sehingga asal masalah dikalikan hingga menjadi '+am+' (AM Akhir).');
+ ex.push('Hasil pembagian = siham ÷ '+am+' × '+rp(tirkah)+'.');
+ r.notes.forEach(t=>ex.push(t));
+ out.forEach(o=>{const d=dasar(o.id);if(o.id&&d)ex.push(o.n+' '+o.nm+': '+o.fur+'. Dasar: '+d+'.')});
+ blk.forEach(b=>ex.push(b.nm+' tidak mendapat bagian ('+b.why+').'));
+ $('exp').innerHTML=ex.map(t=>'<p>'+t+'</p>').join('');
+}
+['harta','biaya','hutang','wasiat','wajibah'].forEach(id=>$(id).addEventListener('input',e=>{fmt(e.target);hasil()}));
+$('gono').addEventListener('change',hasil);['npw','kasus'].forEach(id=>$(id).addEventListener('input',hasil));
+
+/* tema */
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme=='dark':mq.matches;
+function paintTheme(){const d=isDark(),t=d?'Ganti ke tema terang':'Ganti ke tema gelap';document.querySelectorAll('.tm').forEach(b=>{b.innerHTML=d?SUN:MOON;b.title=t;b.setAttribute('aria-label',t)})}
+document.querySelectorAll('.tm').forEach(b=>b.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.theme=n;try{parent.postMessage({alat:'tema',gelap:n=='dark'},'*')}catch(e){}paintTheme()}));
+mq.addEventListener('change',paintTheme);
+function keluar(){try{parent.postMessage({alat:'tutup'},'*')}catch(e){}}
+addEventListener('message',function(e){var d=e.data;if(d&&d.alat==='selaras'){root.dataset.theme=d.tema;if(d.fs)root.style.fontSize=d.fs;paintTheme()}});
+paintTheme();pilih();
+<\/script>
+</body>
+</html>
+</script>
+<script type="text/html" id="tplZakat"><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kalkulator Zakat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#049688;--bg:#fff;--bg2:#f2f4f7;--tx:#111;--mut:#667;--bd:#c9ccd1;--warn:#fff6ec;--warntx:#9a6444;--ok:#e0faf0;--okbg:#e0faf0;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--bg2:#1b1e21;--tx:#eceff1;--mut:#9aa3ab;--bd:#3a4047;--warn:#2b2219;--warntx:#e2b48f;--okbg:#0f3a35;--card:#1b1e21}}
+:root[data-theme="dark"]{--bg:#121416;--bg2:#1b1e21;--tx:#eceff1;--mut:#9aa3ab;--bd:#3a4047;--warn:#2b2219;--warntx:#e2b48f;--okbg:#0f3a35;--card:#1b1e21}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri);z-index:10}
+header{background:var(--pri);color:#fff;display:flex;align-items:center;gap:14px;padding:16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+header h1{font-size:1.1875rem;font-weight:500;margin:0}
+header button{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;padding:0 4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:20px 14px}
+.card{background:var(--card);border:0;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:12px;min-height:118px;text-align:left;font:600 14px/1.35 inherit;color:var(--tx);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.card .ic{font-size:1.875rem;align-self:flex-end}
+.card.off{opacity:.5;cursor:default}.card small{font-weight:400;color:var(--mut);font-size:0.6875rem}
+.nis{background:var(--warn);color:var(--warntx);border-radius:12px;margin:16px;padding:14px 16px}
+.nis small{display:block;font-size:0.8125rem}.nis b{font-size:1.5rem}
+.sec{padding:16px;border-top:8px solid var(--bg2)}
+.sec h2{font-size:1.0625rem;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--warntx)}
+label{display:block;color:var(--mut);font-size:0.875rem;margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:1.0625rem;padding:14px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.chips{display:flex;gap:8px}.chip{padding:10px 16px;border-radius:20px;background:var(--bg2);border:1.5px solid transparent;color:var(--tx);font:inherit;cursor:pointer}
+.chip.on{background:var(--okbg);border-color:var(--pri)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;border:1.5px solid var(--bd);border-radius:12px;margin-top:10px;cursor:pointer}
+.opt.on{background:var(--okbg);border-color:var(--pri)}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);flex:none}.opt.on .dot{border:6px solid var(--pri)}
+.note{font-size:0.875rem;line-height:1.5;color:var(--mut)}
+.res{position:sticky;bottom:0;background:var(--bg);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 14px rgba(0,0,0,.08)}
+.res>div{font-size:0.875rem;margin-bottom:8px}
+.row{display:flex;gap:10px}.amt{flex:1;background:var(--okbg);color:var(--pri);font-weight:700;font-size:1.4375rem;padding:12px 16px;border-radius:12px}
+.rst{background:var(--pri);color:#fff;border:0;border-radius:12px;width:58px;font-size:1.375rem;cursor:pointer}
+.stat{font-size:0.8125rem;margin-top:8px;color:var(--mut)}
+.inf{background:none;border:0;color:var(--warntx);font-size:1.0625rem;cursor:pointer;padding:0 6px;vertical-align:middle}
+.infn{background:var(--warn);color:var(--warntx);font-size:0.8125rem;line-height:1.45;padding:10px 12px;border-radius:10px;margin:-2px 0 8px}
+.hid{display:none}
+/* selaras dengan tema portal KUA */
+:root{--pri:#1d5c3a;--bg:#eef3ef;--bg2:#dfe8e1;--tx:#14281c;--mut:#5a6c61;--bd:#dfe8e1;--warn:#fbf0c8;--warntx:#6b5200;--okbg:#e4f0e8;--card:#fff;--gold:#f0c23c;--hd:#0f3a23;--accfg:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#58b886;--bg:#0b1710;--bg2:#13241a;--tx:#e8efe9;--mut:#9bb0a2;--bd:#25382c;--warn:#2d2812;--warntx:#f0c23c;--okbg:#1d3626;--card:#13241a;--accfg:#06241a}}
+:root[data-theme="dark"]{--pri:#58b886;--bg:#0b1710;--bg2:#13241a;--tx:#e8efe9;--mut:#9bb0a2;--bd:#25382c;--warn:#2d2812;--warntx:#f0c23c;--okbg:#1d3626;--card:#13241a;--accfg:#06241a}
+html{background:var(--bg)}
+body::before{background:var(--hd)}
+header{background:var(--hd);border-bottom:3px solid var(--gold);padding:10px max(14px,calc((100% - 560px)/2 + 14px))}
+header h1{flex:1;font:800 1.2rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif}
+header button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;font-size:1.3rem;padding:0;cursor:pointer}
+header button:hover{background:rgba(255,255,255,.18)}
+header button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+main{max-width:560px;margin-inline:auto}
+.grid{gap:12px;padding:18px 14px}
+.card{font:600 .95rem/1.35 "Plus Jakarta Sans",system-ui,sans-serif;align-items:center;justify-content:flex-start;text-align:center;gap:12px;border:1px solid var(--bd);border-radius:22px;box-shadow:0 2px 8px rgba(15,58,35,.05);padding:20px 10px;min-height:150px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .ic{order:-1;align-self:auto;width:56px;height:56px;border-radius:50%;background:var(--okbg);display:grid;place-items:center;font-size:1.6rem}
+.nis{border-radius:18px}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:22px;margin:14px;padding:16px}
+.sec h2{border-left-color:var(--gold);font-size:1.05rem;font-weight:800}
+input,select{background:var(--card);border-radius:14px;font-family:inherit}
+.opt{border-radius:16px;background:var(--card)}
+.chip{font-family:inherit;font-weight:600}
+.res{border-top:1px solid var(--bd);box-shadow:0 -6px 14px rgba(15,58,35,.07)}
+.amt{border-radius:16px}
+.rst{background:var(--pri);color:var(--accfg);border-radius:16px}
+</style>
+</head>
+<body>
+<header><button id="back" aria-label="Kembali">←</button><h1 id="ttl">Kalkulator Zakat</h1><button id="tm" class="tm" type="button" aria-label="Ganti tema"></button></header>
+
+<main id="home" class="grid"></main>
+
+<main id="pertanian" class="hid">
+ <div class="nis"><small>Nisab <span id="pNm">Beras Putih</span></small><b id="pNis"></b></div>
+ <div class="sec"><h2>Komponen yang Dihitung</h2>
+  <p class="note">Lengkapi seluruh isian berikut untuk menampilkan hasil zakat</p>
+  <label>Jenis Hasil Pertanian yang Dihitung</label><select id="pJenis"></select>
+  <label>Satuan Berat</label><div class="chips" id="pSat"></div>
+  <label id="pLbl">Jumlah Beras Putih yang Dipanen</label><input id="pJml" inputmode="decimal" placeholder="0">
+  <label>Jenis Pengairan</label>
+  <div class="opt on" data-r="0.05"><span>Irigasi berbayar</span><i class="dot"></i></div>
+  <div class="opt" data-r="0.1"><span>Irigasi tadah hujan atau berasal dari saluran irigasi tidak berbayar</span><i class="dot"></i></div>
+  <label>Harga per kg (opsional, untuk nilai Rupiah)</label><input id="pHarga" inputmode="numeric" placeholder="Rp">
+ </div>
+ <div class="sec"><h2>Besaran Zakat</h2><p class="note"><b id="pRumusT">Irigasi Berbayar</b><br><span id="pRumus">Hasil Panen x 5%</span></p></div>
+ <div class="res"><div>Jumlah Zakat yang Wajib Dibayarkan</div><div class="row"><div class="amt" id="pOut">-</div><button class="rst" data-reset="p" aria-label="Hapus">🗑</button></div><div class="stat" id="pStat"></div></div>
+</main>
+
+<main id="profesi" class="hid">
+ <div class="nis"><small>Nisab Emas <span id="fGr">77,5</span> gram</small><b id="fNis"></b></div>
+ <div class="sec"><h2>Akumulasi Gaji</h2>
+  <label>Nilai Akhir Gaji Bulanan dan Terkumpul dalam 1 tahun</label><input id="fGaji" inputmode="numeric" placeholder="Rp">
+  <p class="note">Maksud dari nilai akhir gaji bulanan ini adalah gaji bulanan yang masih tersisa dalam tabungan dan telah mencapai 1 tahun perjalanan karier atau profesi.</p>
+  <label>Harga emas per gram (ubah sesuai harga terbaru)</label><input id="fEmas" inputmode="numeric" placeholder="Rp">
+ </div>
+ <div class="sec"><h2>Besaran Zakat</h2><p class="note">Total Nilai Akumulasi Gaji / pendapatan yang terkumpul dalam 1 tahun karier dan masih tersimpan dalam tabungan x 2,5%</p></div>
+ <div class="res"><div>Jumlah Zakat yang Wajib Dibayarkan</div><div class="row"><div class="amt" id="fOut">-</div><button class="rst" data-reset="f" aria-label="Hapus">🗑</button></div><div class="stat" id="fStat"></div></div>
+</main>
+
+<main id="emasperak" class="hid">
+ <div style="display:flex;gap:10px;padding:16px">
+  <div class="nis" style="margin:0;flex:1"><small>Nisab Emas 77,5 gr</small><b id="eNE" style="font-size:18px"></b></div>
+  <div class="nis" style="margin:0;flex:1"><small>Nisab Perak 543,35 gr</small><b id="eNP" style="font-size:18px"></b></div>
+ </div>
+ <div class="sec"><h2>Harga Logam (ubah sesuai harga terbaru)</h2>
+  <label>Harga emas per gram</label><input id="eHE" inputmode="numeric" placeholder="Rp">
+  <label>Harga perak per gram</label><input id="eHP" inputmode="numeric" placeholder="Rp"></div>
+ <div class="sec"><h2>Emas Batangan</h2><label>Jumlah Emas yang Tersimpan (gram)</label><input id="eEmas" inputmode="decimal" placeholder="0"><label>Zakat yang Wajib Dibayarkan</label><b id="oEmas">Rp-</b></div>
+ <div class="sec"><h2>Perak Batangan</h2><label>Jumlah Perak yang Tersimpan (gram)</label><input id="ePerak" inputmode="decimal" placeholder="0"><label>Zakat yang Wajib Dibayarkan</label><b id="oPerak">Rp-</b></div>
+ <div class="sec"><h2>Perhiasan Emas</h2><label>Nilai Perhiasan Emas yang Tersimpan</label><input id="eHiE" inputmode="numeric" placeholder="Rp"><label>Zakat yang Wajib Dibayarkan</label><b id="oHiE">Rp-</b></div>
+ <div class="sec"><h2>Perhiasan Perak</h2><label>Nilai Perhiasan Perak yang Tersimpan</label><input id="eHiP" inputmode="numeric" placeholder="Rp"><label>Zakat yang Wajib Dibayarkan</label><b id="oHiP">Rp-</b></div>
+ <div class="sec"><h2>Besaran Zakat</h2><p class="note"><b>Emas Batangan</b><br>Jumlah emas yang tersimpan selama 1 tahun x 2,5%<br><br><b>Perak Batangan</b><br>Jumlah perak yang tersimpan selama 1 tahun x 2,5%<br><br><b>Perhiasan Emas</b><br>Nilai perhiasan emas yang tersimpan selama 1 tahun x 2,5%<br><br><b>Perhiasan Perak</b><br>Nilai perhiasan perak yang tersimpan selama 1 tahun x 2,5%</p></div>
+ <div class="res"><div>Jumlah Zakat yang Wajib Dibayarkan</div><div class="row"><div class="amt" id="eOut">Rp-</div><button class="rst" id="eReset" aria-label="Hapus">🗑</button></div><div class="stat" id="eStat"></div></div>
+</main>
+
+<main id="produktif" class="hid">
+ <div class="nis"><small>Nisab Emas 77,5 gram</small><b id="tNis"></b></div>
+ <div class="sec"><h2>Komponen yang Dihitung</h2>
+  <p class="note">Lengkapi seluruh isian berikut untuk menampilkan hasil zakat</p>
+  <label>Harga emas per gram (ubah sesuai harga terbaru)</label><input id="tHE" inputmode="numeric" placeholder="Rp">
+  <label>Biaya Bibit</label><input id="tBibit" inputmode="numeric" placeholder="Rp">
+  <label>Simpanan (Nuqud)</label><input id="tSimp" inputmode="numeric" placeholder="Rp">
+  <label>Piutang Dagang (al-Duyun al-Marjuwwah)</label><input id="tPiu" inputmode="numeric" placeholder="Rp">
+  <label>Utang Tertanggung (Dain al-tajir li al-Tijarah)</label><input id="tUtang" inputmode="numeric" placeholder="Rp">
+ </div>
+ <div class="sec"><h2>Besaran Zakat</h2><p class="note">(Biaya Bibit + Simpanan + Piutang Dagang - Utang Tertanggung) x 2,5%</p></div>
+ <div class="res"><div>Jumlah Zakat yang Wajib Dibayarkan</div><div class="row"><div class="amt" id="tOut">Rp-</div><button class="rst" id="tReset" aria-label="Hapus">🗑</button></div><div class="stat" id="tStat"></div></div>
+</main>
+
+<script>
+// ====== KONFIGURASI (silakan sesuaikan) ======
+var NISAB_EMAS_GRAM = 77.5;
+var HARGA_EMAS_DEFAULT = 2629865;          // Rp per gram
+var TANI = [                                // nisab dalam kg
+ {n:"Beras Putih", nisab:815.758},
+ {n:"Padi Gagang (Bertangkai)", nisab:1631.516},
+ {n:"Padi Kretek (Gabah)", nisab:1481},
+ {n:"Kacang Hijau", nisab:815.758},
+ {n:"Kacang Tunggak", nisab:815.758}
+];
+// =============================================
+var cur="home";
+var $=function(i){return document.getElementById(i)};
+var fmtN=function(x,d){return x.toLocaleString("id-ID",{maximumFractionDigits:d===undefined?3:d})};
+var rp=function(x){return "Rp"+Math.round(x).toLocaleString("id-ID")};
+var num=function(s){s=String(s||"").replace(/\./g,"").replace(",",".");var v=parseFloat(s);return isNaN(v)?0:v};
+function money(el){el.addEventListener("input",function(){var d=el.value.replace(/\D/g,"");el.value=d?Number(d).toLocaleString("id-ID"):""})}
+
+var ITEMS=[["Zakat Pertanian Tanaman Pangan","🌾","pertanian"],["Zakat Perdagangan","🏪"],["Zakat Simpanan Emas, Perak, dan Perhiasan","🪙","emasperak"],["Zakat Tambak","🦐"],["Zakat Tanaman Produktif","🌶️"],["Zakat Peternakan","🐔"],["Zakat Perusahaan","💼"],["Zakat Properti","🏢"],["Zakat Profesi","🧑‍⚕️","profesi"]];
+ITEMS[4][2]="produktif";ITEMS[1][2]="perdagangan";ITEMS[5][2]="peternakan";ITEMS.filter(function(it){return it[2]}).forEach(function(it){var b=document.createElement("button");b.className="card"+(it[2]?"":" off");b.innerHTML="<span>"+it[0]+(it[2]?"":"<br><small>Segera</small>")+"</span><span class='ic'>"+it[1]+"</span>";if(it[2])b.onclick=function(){go(it[2])};$("home").appendChild(b)});
+
+var TITLES={home:"Kalkulator Zakat",pertanian:"Zakat Pertanian",profesi:"Zakat Profesi",emasperak:"Zakat Emas, Perak, Perhiasan",produktif:"Zakat Tanaman Produktif",perdagangan:"Zakat Perdagangan",peternakan:"Zakat Peternakan"};
+function go(v){["home","pertanian","profesi","emasperak","produktif","perdagangan","peternakan"].forEach(function(x){$(x).classList.toggle("hid",x!==v)});cur=v;$("ttl").textContent=TITLES[v];try{history.replaceState(null,"",v==="home"?location.pathname:"#"+v)}catch(e){}window.scrollTo(0,0)}
+$("back").onclick=function(){if(cur==="home")keluar();else go("home")};
+window.addEventListener("hashchange",route);
+function route(){var h=location.hash.slice(1);go(["pertanian","profesi","emasperak","produktif","perdagangan","peternakan"].indexOf(h)>=0?h:"home")}
+
+// ---- Pertanian ----
+var st={sat:"Kilogram",f:1,rate:0.05};
+TANI.forEach(function(t,i){var o=document.createElement("option");o.value=i;o.textContent=t.n;$("pJenis").appendChild(o)});
+[["Kilogram",1,"kg"],["Kuintal",100,"kuintal"],["Ton",1000,"ton"]].forEach(function(s,i){var b=document.createElement("button");b.className="chip"+(i?"":" on");b.textContent=s[0];b.onclick=function(){st.sat=s[2];st.f=s[1];[].forEach.call($("pSat").children,function(c){c.classList.remove("on")});b.classList.add("on");hitungP()};$("pSat").appendChild(b)});
+[].forEach.call(document.querySelectorAll(".opt"),function(o){o.onclick=function(){[].forEach.call(document.querySelectorAll(".opt"),function(x){x.classList.remove("on")});o.classList.add("on");st.rate=parseFloat(o.dataset.r);$("pRumusT").textContent=st.rate===0.05?"Irigasi Berbayar":"Irigasi Tadah Hujan / Tidak Berbayar";$("pRumus").textContent="Hasil Panen x "+(st.rate*100)+"%";hitungP()}});
+function hitungP(){
+ var t=TANI[$("pJenis").value];$("pNm").textContent=t.n;$("pNis").textContent=fmtN(t.nisab)+" kg";$("pLbl").textContent="Jumlah "+t.n+" yang Dipanen ("+st.sat+")";
+ var kg=num($("pJml").value)*st.f,h=num($("pHarga").value.replace(/\./g,""));
+ if(!kg){$("pOut").textContent="Rp-";$("pStat").textContent="";return}
+ if(kg<t.nisab){$("pOut").textContent="Rp-";$("pStat").textContent="Hasil panen "+fmtN(kg)+" kg belum mencapai nisab, belum wajib zakat.";return}
+ var z=kg*st.rate;
+ $("pOut").textContent=h?rp(z*h):fmtN(z)+" kg";
+ $("pStat").textContent="Zakat: "+fmtN(z)+" kg "+t.n+(h?" (nilai "+rp(z*h)+")":" — isi harga per kg untuk nilai Rupiah.");
+}
+$("pJenis").onchange=hitungP;$("pJml").oninput=hitungP;money($("pHarga"));$("pHarga").addEventListener("input",hitungP);
+
+// ---- Profesi ----
+function nisabF(){return NISAB_EMAS_GRAM*(num($("fEmas").value.replace(/\./g,""))||0)}
+function hitungF(){
+ var n=nisabF(),g=num($("fGaji").value.replace(/\./g,""));$("fNis").textContent=rp(n);
+ if(!g){$("fOut").textContent="Rp-";$("fStat").textContent="";return}
+ if(g<n){$("fOut").textContent="Rp-";$("fStat").textContent="Akumulasi gaji belum mencapai nisab, belum wajib zakat."}
+ else{$("fOut").textContent=rp(g*0.025);$("fStat").textContent="2,5% dari "+rp(g)}
+}
+money($("fGaji"));money($("fEmas"));$("fEmas").value=HARGA_EMAS_DEFAULT.toLocaleString("id-ID");
+$("fGaji").addEventListener("input",hitungF);$("fEmas").addEventListener("input",hitungF);
+
+[].forEach.call(document.querySelectorAll("[data-reset]"),function(b){b.onclick=function(){if(b.dataset.reset==="p"){$("pJml").value="";$("pHarga").value="";hitungP()}else{$("fGaji").value="";hitungF()}}});
+// ---- Emas, Perak, Perhiasan ----
+var NISAB_PERAK_GRAM=543.35,HARGA_PERAK_DEFAULT=43338;   // Rp per gram
+var eIds=["eHE","eHP","eHiE","eHiP"];eIds.forEach(function(i){money($(i))});
+$("eHE").value=HARGA_EMAS_DEFAULT.toLocaleString("id-ID");$("eHP").value=HARGA_PERAK_DEFAULT.toLocaleString("id-ID");
+function hitungE(){
+ var hE=num($("eHE").value),hP=num($("eHP").value),nE=NISAB_EMAS_GRAM*hE,nP=NISAB_PERAK_GRAM*hP,tot=0,belum=[];
+ $("eNE").textContent=rp(nE);$("eNP").textContent=rp(nP);
+ function bt(id,g,nis,h,nama){var o=$(id);if(!g){o.textContent="Rp-";return}if(g<nis){o.textContent="Rp-";belum.push(nama);return}var z=g*0.025;tot+=z*h;o.textContent=fmtN(z)+" gram ("+rp(z*h)+")"}
+ function hi(id,v,nis,nama){var o=$(id);if(!v){o.textContent="Rp-";return}if(v<nis){o.textContent="Rp-";belum.push(nama);return}tot+=v*0.025;o.textContent=rp(v*0.025)}
+ bt("oEmas",num($("eEmas").value),NISAB_EMAS_GRAM,hE,"emas batangan");
+ bt("oPerak",num($("ePerak").value),NISAB_PERAK_GRAM,hP,"perak batangan");
+ hi("oHiE",num($("eHiE").value),nE,"perhiasan emas");
+ hi("oHiP",num($("eHiP").value),nP,"perhiasan perak");
+ $("eOut").textContent=tot?rp(tot):"Rp-";
+ $("eStat").textContent=belum.length?"Belum mencapai nisab (belum wajib zakat): "+belum.join(", ")+".":"";
+}
+["eHE","eHP","eEmas","ePerak","eHiE","eHiP"].forEach(function(i){$(i).addEventListener("input",hitungE)});
+$("eReset").onclick=function(){["eEmas","ePerak","eHiE","eHiP"].forEach(function(i){$(i).value=""});hitungE()};
+// ---- Tanaman Produktif ----
+["tHE","tBibit","tSimp","tPiu","tUtang"].forEach(function(i){money($(i));$(i).addEventListener("input",hitungT)});
+$("tHE").value=HARGA_EMAS_DEFAULT.toLocaleString("id-ID");
+function hitungT(){
+ var n=NISAB_EMAS_GRAM*num($("tHE").value);$("tNis").textContent=rp(n);
+ var any=num($("tBibit").value)||num($("tSimp").value)||num($("tPiu").value)||num($("tUtang").value);
+ if(!any){$("tOut").textContent="Rp-";$("tStat").textContent="";return}
+ var net=num($("tBibit").value)+num($("tSimp").value)+num($("tPiu").value)-num($("tUtang").value);
+ if(net<n){$("tOut").textContent="Rp-";$("tStat").textContent="Total bersih "+rp(Math.max(net,0))+" belum mencapai nisab, belum wajib zakat."}
+ else{$("tOut").textContent=rp(net*0.025);$("tStat").textContent="2,5% dari "+rp(net)}
+}
+$("tReset").onclick=function(){["tBibit","tSimp","tPiu","tUtang"].forEach(function(i){$(i).value=""});hitungT()};
+// ---- Perdagangan & Peternakan (pola sama: a + b + c - d) x 2,5% ----
+function buatZ(id,f,rumus,catatan){
+ var m=document.createElement("main");m.id=id;m.className="hid";
+ var h='<div class="nis"><small>Nisab Emas 77,5 gram</small><b id="'+id+'Nis"></b></div><div class="sec"><h2>Komponen yang Dihitung</h2><p class="note">Lengkapi seluruh isian berikut untuk menampilkan hasil zakat</p><label>Harga emas per gram (ubah sesuai harga terbaru)</label><input id="'+id+'HE" inputmode="numeric" placeholder="Rp">';
+ f.forEach(function(n,i){h+='<label>'+n+'</label><input id="'+id+i+'" inputmode="numeric" placeholder="Rp">'});
+ h+='</div><div class="sec"><h2>Besaran Zakat</h2><p class="note">'+rumus+(catatan||"")+'</p></div><div class="res"><div>Jumlah Zakat yang Wajib Dibayarkan</div><div class="row"><div class="amt" id="'+id+'Out">Rp-</div><button class="rst" id="'+id+'Rst" aria-label="Hapus">🗑</button></div><div class="stat" id="'+id+'Stat"></div></div>';
+ m.innerHTML=h;document.body.insertBefore(m,document.querySelector("script"));
+ var ids=[0,1,2,3].map(function(i){return id+i});
+ function hit(){
+  var n=NISAB_EMAS_GRAM*num($(id+"HE").value);$(id+"Nis").textContent=rp(n);
+  var v=ids.map(function(i){return num($(i).value)});
+  if(!(v[0]||v[1]||v[2]||v[3])){$(id+"Out").textContent="Rp-";$(id+"Stat").textContent="";return}
+  var net=v[0]+v[1]+v[2]-v[3];
+  if(net<n){$(id+"Out").textContent="Rp-";$(id+"Stat").textContent="Total bersih "+rp(Math.max(net,0))+" belum mencapai nisab, belum wajib zakat."}
+  else{$(id+"Out").textContent=rp(net*0.025);$(id+"Stat").textContent="2,5% dari "+rp(net)}
+ }
+ ids.concat([id+"HE"]).forEach(function(i){money($(i));$(i).addEventListener("input",hit)});
+ $(id+"HE").value=HARGA_EMAS_DEFAULT.toLocaleString("id-ID");
+ $(id+"Rst").onclick=function(){ids.forEach(function(i){$(i).value=""});hit()};
+ hit();
+}
+buatZ("perdagangan",["Modal","Simpanan (Nuqud)","Piutang Dagang (al-Duyun al-Marjuwwah)","Utang Tertanggung (Dain al-tajir li al-Tijarah)"],
+ "(Modal + Simpanan + Piutang Dagang - Utang Tertanggung) x 2,5%",
+ "<br><br><b>Catatan:</b><br>Segala penambahan biaya yang dapat menyebabkan bertambahnya jumlah atau kuantitas barang dagangan dihitung sebagai modal.<br><br>Apabila toko menambah barang dengan sistem “bawa-laku-bayar”, maka utang yang harus dilunasi kepada toko tempat mengambil barang dihitung dua kali, yaitu (1) sebagai modal, dan (2) sebagai utang.<br><br>Maksud sistem “bawa-laku-bayar” adalah pihak toko membawa barang dulu dari tempat kulak, kemudian dijual, setelah laku baru dibayar.<br><br>Uang kas yang diambil untuk kebutuhan konsumtif tidak menjadi bagian yang dihitung sebagai zakat.");
+buatZ("peternakan",["Biaya Bibit","Simpanan (Nuqud)","Piutang Dagang (al-Duyun al-Marjuwwah)","Utang Tertanggung (Dain al-tajir li al-Tijarah)"],
+ "(Biaya Bibit + Simpanan + Piutang - Utang) x 2,5%");
+// ---- Harga emas/perak: satu nilai untuk semua halaman, diingat di browser ----
+var GOLD=["fEmas","eHE","tHE","perdaganganHE","peternakanHE"],K_E="zakat_harga_emas",K_P="zakat_harga_perak",busy=false;
+function simpan(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function muat(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sebar(dari,v){busy=true;GOLD.forEach(function(j){if(j!==dari){$(j).value=v;$(j).dispatchEvent(new Event("input"))}});busy=false}
+GOLD.forEach(function(i){$(i).addEventListener("input",function(){if(busy)return;var v=$(i).value;simpan(K_E,v);sebar(i,v)})});
+$("eHP").addEventListener("input",function(){simpan(K_P,$("eHP").value)});
+var sE=muat(K_E),sP=muat(K_P);
+if(sE){$(GOLD[0]).value=sE;sebar(GOLD[0],sE);$(GOLD[0]).dispatchEvent(new Event("input"))}
+if(sP){$("eHP").value=sP;$("eHP").dispatchEvent(new Event("input"))}
+
+// ---- Tombol info (i) pada tiap isian ----
+var INFO={
+"Harga emas":"Harga emas murni per gram saat ini. Dipakai untuk menghitung nisab 77,5 gram. Diisi sekali, berlaku di semua halaman dan diingat di browser ini.",
+"Harga perak":"Harga perak murni per gram saat ini. Dipakai untuk menghitung nisab perak 543,35 gram.",
+"Jenis Hasil Pertanian":"Nisab tiap hasil pertanian berbeda. Pilih jenis yang dipanen.",
+"Jenis Pengairan":"Irigasi berbayar (ada biaya pengairan) dizakati 5%. Tadah hujan atau irigasi tidak berbayar dizakati 10%.",
+"Nilai Akhir Gaji":"Gaji bulanan yang masih tersisa dalam tabungan dan telah mencapai 1 tahun perjalanan karier atau profesi.",
+"Jumlah Emas":"Emas batangan yang disimpan selama 1 tahun (haul), dalam gram.",
+"Jumlah Perak":"Perak batangan yang disimpan selama 1 tahun (haul), dalam gram.",
+"Nilai Perhiasan Emas":"Nilai perhiasan emas yang disimpan, bukan yang dipakai sehari-hari secara wajar.",
+"Nilai Perhiasan Perak":"Nilai perhiasan perak yang disimpan, bukan yang dipakai sehari-hari secara wajar.",
+"Biaya Bibit":"Biaya yang dikeluarkan untuk bibit atau modal awal usaha.",
+"Modal":"Nilai barang dagangan atau modal usaha, termasuk biaya tambahan yang menambah jumlah barang.",
+"Simpanan":"Uang tunai atau saldo tabungan (nuqud) yang dimiliki dan telah mencapai 1 tahun (haul).",
+"Piutang Dagang":"Piutang yang diharapkan dapat ditagih kembali (al-duyun al-marjuwwah).",
+"Utang Tertanggung":"Utang usaha yang harus segera dilunasi. Jumlahnya dikurangkan dari total."
+};
+[].forEach.call(document.querySelectorAll("label"),function(l){
+ for(var k in INFO){if(l.textContent.indexOf(k)===0){
+  var b=document.createElement("button");b.type="button";b.className="inf";b.textContent="ⓘ";b.setAttribute("aria-label","Info");
+  var n=document.createElement("div");n.className="infn hid";n.textContent=INFO[k];
+  b.onclick=function(nn){return function(){nn.classList.toggle("hid")}}(n);
+  l.appendChild(b);l.parentNode.insertBefore(n,l.nextSibling);break}}
+});
+// ---- Tema dan keluar (mengikuti portal KUA) ----
+var SUN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+var MOON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+function dk(){var t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function paintTheme(){var d=dk(),b=$("tm"),t=d?"Ganti ke tema terang":"Ganti ke tema gelap";b.innerHTML=d?SUN:MOON;b.title=t;b.setAttribute("aria-label",t)}
+$("tm").onclick=function(){var n=dk()?"light":"dark";document.documentElement.dataset.theme=n;try{parent.postMessage({alat:"tema",gelap:n==="dark"},"*")}catch(e){}paintTheme()};
+function keluar(){try{parent.postMessage({alat:"tutup"},"*")}catch(e){}}
+addEventListener("message",function(e){var d=e.data;if(d&&d.alat==="selaras"){document.documentElement.dataset.theme=d.tema;if(d.fs)document.documentElement.style.fontSize=d.fs;paintTheme()}});
+paintTheme();
+hitungP();hitungF();hitungE();hitungT();route();
+<\/script>
+</body>
+</html>
+</script>
 <script>
 /* ===== UBAH DATA DI SINI ===== */
 const CONFIG = {
@@ -454,9 +1253,9 @@ const CONFIG = {
 
 const KELOMPOK = [
   {nama:"Layanan Nikah", ikon:"heart", item:[
-    {nama:"Pendaftaran Nikah", info:"Pendaftaran kehendak nikah calon pengantin, bisa diawali daring lalu diverifikasi di kantor.",
+    {nama:"Pendaftaran Nikah", klas:true, info:"Pendaftaran kehendak nikah calon pengantin, bisa diawali daring lalu diverifikasi di kantor.",
      waktu:"1 Hari Kerja", biaya:"Gratis",
-     infoBiaya:"Ketentuan Biaya (PP No. 59/2014): • Di dalam Kantor KUA pada hari & jam kerja: Rp 0,- (GRATIS). • Di luar kantor KUA atau di luar jam kerja: Rp 600.000,- (Dibayar via Bank/Kode Billing, tidak tunai ke petugas).",
+     infoBiaya:"Ketentuan Biaya (PP No. 59/2014): • Di dalam Kantor KUA pada hari dan jam kerja: Rp0 (gratis). • Di luar kantor KUA atau di luar jam kerja: Rp600.000 (dibayarkan melalui bank dengan kode billing, tidak secara tunai kepada petugas).",
      dok:[
        ["Surat Pengantar Nikah dari Desa/Kelurahan tempat tinggal Calon Pengantin (Catin)",true,""],
        ["Fotokopi Akta Kelahiran",true,""],
@@ -478,9 +1277,29 @@ const KELOMPOK = [
      simkah:["Daftar kapan saja & di mana saja secara online","Pilih tanggal & KUA sesuai kebutuhan","Upload dokumen & pantau status langsung"],
      url:"https://simkah4.kemenag.go.id/", label:"Daftar Nikah via SIMKAH"},
     {nama:"Rekomendasi Nikah", info:"Surat rekomendasi bagi calon pengantin yang menikah di wilayah KUA lain.",
-     syarat:["Fotokopi KTP dan KK","Surat pengantar desa","Formulir pendaftaran dari KUA asal"], label:"Tanya petugas"},
+     waktu:"1 Hari Kerja", biaya:"Gratis",
+     dok:[
+       ["Surat Pengantar dari Desa (N1)",true,""],
+       ["Surat Keterangan Pindah Nikah dari Desa",true,""],
+       ["Fotokopi KTP Calon Suami, Ayah, dan Ibu",true,""],
+       ["Fotokopi KK Calon Suami",true,""],
+       ["Fotokopi KTP Calon Istri, Ayah, dan Ibu",true,""],
+       ["Fotokopi KK Calon Istri",true,""]
+     ], output:"Surat Rekomendasi Nikah", label:"Tanya petugas"},
     {nama:"Taukil Wali bil Kitabah", info:"Pelimpahan kewenangan wali nikah secara tertulis kepada wali hakim atau orang lain, bila wali tidak dapat hadir pada akad nikah.",
-     syarat:["Surat permohonan taukil wali dari wali nasab","Fotokopi KTP wali dan calon pengantin perempuan","Fotokopi KK calon pengantin perempuan","Surat pernyataan wali tidak dapat hadir beserta alasannya","Surat taukil bermeterai, ditandatangani wali dan disaksikan dua orang saksi"], label:"Tanya petugas"}]},
+     waktu:"1 Hari Kerja", biaya:"Gratis",
+     syarat:["Surat permohonan taukil wali dari wali nasab","Fotokopi KTP Wali dan Calon Pengantin Perempuan","Fotokopi KK calon pengantin perempuan","Surat pernyataan wali tidak dapat hadir beserta alasannya","Surat taukil bermeterai, ditandatangani wali dan disaksikan dua orang saksi"], label:"Tanya petugas"},
+    {nama:"Isbat Nikah", info:"Pengesahan nikah yang belum tercatat: surat pengantar dari KUA, sidang di Pengadilan Agama, lalu pencatatan di KUA.",
+     waktu:"1 Hari Kerja (di KUA)", biaya:"Gratis (di KUA)",
+     dok:[
+       ["Surat Pengantar dari Desa",true,""],
+       ["Fotokopi KTP",true,""],
+       ["Fotokopi KK",true,""],
+       ["Fotokopi KTP Wali",false,"Jika wali masih hidup"],
+       ["Fotokopi KTP Dua Saksi",true,""]
+     ], output:"Surat Pengantar Isbat Nikah dari KUA",
+     lanjut:{judul:"Tahap selanjutnya", langkah:["Bawa surat pengantar isbat nikah ke Pengadilan Agama untuk mengikuti sidang. Proses sidang memerlukan waktu kisaran 14 hari kerja dengan biaya kisaran Rp600.000.","Setelah ada putusan sidang, bawa hasil putusan ke KUA untuk dilakukan pencatatan."], output:"Buku Nikah"},
+     label:"Tanya petugas"}]},
   {nama:"Layanan Wakaf", ikon:"tangan", kontak:CONFIG.wakaf, item:[
     {nama:"Penerbitan Akta Ikrar Wakaf Baru", info:"Pembuatan Akta Ikrar Wakaf tanah. Kepala KUA bertindak sebagai Pejabat Pembuat Akta Ikrar Wakaf (PPAIW).",
      waktu:"7 Hari Kerja", biaya:"Gratis",
@@ -497,7 +1316,7 @@ const KELOMPOK = [
        ["Bukti SPPT PBB",false,""],
        ["Surat Keterangan Ahli Waris Wakif",false,"Bila Wakif sudah meninggal"],
        ["Surat Kuasa Wakif dari Ahli Waris",false,"Bila ahli waris lebih dari satu"],
-       ["Materai Rp10.000 (4 lembar)",true,""]
+       ["Meterai Rp10.000 (4 lembar)",true,""]
      ], output:"Akta Ikrar Wakaf", label:"Tanya petugas"},
     {nama:"Permohonan Pergantian Nadzir", info:"Permohonan rekomendasi penggantian nadzir wakaf, diteruskan KUA kepada Badan Wakaf Indonesia (BWI).",
      waktu:"3 Hari Kerja", biaya:"Gratis",
@@ -507,32 +1326,29 @@ const KELOMPOK = [
        ["Keputusan Rapat Penggantian Nazhir beserta Daftar Hadir",true,"Menyebutkan struktur nazhir: ketua, sekretaris, bendahara"],
        ["Alasan Penggantian Nazhir (checklist)",true,""],
        ["Surat Keterangan Meninggal Dunia dari Instansi Berwenang",false,"Jika alasan penggantian karena nazhir meninggal dunia"],
-       ["Surat Keterangan Berhalangan Tetap Bermaterai",false,"Jika alasan penggantian karena nazhir berhalangan tetap"],
-       ["Surat Pengunduran Diri Bermaterai",false,"Jika alasan penggantian karena nazhir mengundurkan diri"],
+       ["Surat Keterangan Berhalangan Tetap Bermeterai",false,"Jika alasan penggantian karena nazhir berhalangan tetap"],
+       ["Surat Pengunduran Diri Bermeterai",false,"Jika alasan penggantian karena nazhir mengundurkan diri"],
        ["Surat Keterangan Pembubaran Organisasi / Badan Hukum",false,"Jika alasan penggantian karena organisasi/badan hukum bubar"],
-       ["Surat Pernyataan Keberatan dari Wakif / Ahli Waris Bermaterai",false,"Jika alasan penggantian karena nazhir melanggar ketentuan"],
+       ["Surat Pernyataan Keberatan dari Wakif / Ahli Waris Bermeterai",false,"Jika alasan penggantian karena nazhir melanggar ketentuan"],
        ["Salinan Putusan Pengadilan yang Berkekuatan Hukum Tetap",false,"Jika alasan penggantian karena nazhir dijatuhi hukuman pidana"],
-       ["Fotocopy Akta Ikrar Wakaf (AIW) atau APAIW",true,""],
-       ["Fotocopy Sertifikat Wakaf",false,"Jika sudah bersertifikat"],
+       ["Fotokopi Akta Ikrar Wakaf (AIW) atau APAIW",true,""],
+       ["Fotokopi Sertifikat Wakaf",false,"Jika sudah bersertifikat"],
        ["Program Kerja Pengelolaan dan Pengembangan Wakaf",true,""],
-       ["Fotocopy Akta Notaris Pendirian Organisasi / Badan Hukum",false,"Khusus Nazhir Organisasi atau Badan Hukum"],
+       ["Fotokopi Akta Notaris Pendirian Organisasi / Badan Hukum",false,"Khusus Nazhir Organisasi atau Badan Hukum"],
        ["Daftar Susunan Pengurus",false,"Khusus Nazhir Organisasi atau Badan Hukum"],
-       ["Fotocopy Anggaran Rumah Tangga",false,"Khusus Nazhir Organisasi atau Badan Hukum"],
+       ["Fotokopi Anggaran Rumah Tangga",false,"Khusus Nazhir Organisasi atau Badan Hukum"],
        ["Daftar Kekayaan dari Harta Wakaf yang Terpisah dari Kekayaan Organisasi",false,"Khusus Nazhir Organisasi atau Badan Hukum"],
-       ["Surat Pernyataan Bersedia Diaudit Bermaterai",false,"Khusus Nazhir Organisasi atau Badan Hukum"]
+       ["Surat Pernyataan Bersedia Diaudit Bermeterai",false,"Khusus Nazhir Organisasi atau Badan Hukum"]
      ], output:"Surat Rekomendasi Pergantian Nadzir", label:"Tanya petugas"}]},
   {nama:"Piagam Majlis Taklim", ikon:"users", item:[
     {nama:"Penerbitan SK dan Piagam Majelis Taklim", info:"Penerbitan Surat Keputusan (SK) dan piagam bagi majelis taklim di wilayah Wuluhan.",
-     waktu:"3 Hari Kerja", biaya:"Gratis",
+     waktu:"7 Hari Kerja", biaya:"Gratis",
      dok:[
        ["Surat Permohonan",true,""],
-       ["Rekomendasi dari Kepala KUA Setempat",true,""],
-       ["Profil Majelis Taklim",true,""],
-       ["Susunan Pengurus",true,""],
+       ["SK Pengurus",true,""],
        ["Surat Keterangan Domisili",true,""],
-       ["Data Kegiatan Majelis Taklim",true,""],
        ["Data Anggota Majelis Taklim",true,""]
-     ], output:"Piagam dan SK Majelis Taklim", label:"Tanya petugas"}]},
+     ], output:"SK + Piagam Majelis Taklim", label:"Tanya petugas"}]},
   {nama:"Layanan Masjid/Musholla", ikon:"masjid", item:[
     {nama:"Penerbitan Piagam Arah Kiblat", info:"Penerbitan piagam arah kiblat bagi masjid dan musholla.",
      waktu:"1 Hari Kerja", biaya:"Gratis",
@@ -540,7 +1356,7 @@ const KELOMPOK = [
        ["Surat Permohonan Piagam Arah Kiblat",true,""],
        ["Profil Masjid/Mushola",true,""],
        ["Susunan Pengurus",true,""],
-       ["Surat keterangan domisili dari Desa/Kelurahan setempat",true,""]
+       ["Surat Keterangan Domisili dari Desa/Kelurahan setempat",true,""]
      ], output:"Piagam Arah Kiblat", label:"Tanya petugas"},
     {nama:"Penerbitan Piagam Masjid / Musholla", info:"Penerbitan piagam bagi masjid dan musholla yang telah terdata.",
      waktu:"3 Hari Kerja", biaya:"Gratis",
@@ -555,9 +1371,31 @@ const KELOMPOK = [
      ], output:"Piagam Masjid/Musholla", label:"Tanya petugas"}]},
   {nama:"Buku Nikah", ikon:"bukunikah", item:[
     {nama:"Duplikat Buku Nikah Hilang/Rusak", info:"Penerbitan duplikat buku nikah yang hilang atau rusak.",
-     syarat:["Fotokopi KTP suami dan istri","Fotokopi buku nikah bila masih ada (kondisi rusak)","Surat keterangan kehilangan dari kepolisian (kondisi hilang)","Pas foto suami istri"], label:"Tanya petugas"},
-    {nama:"Perubahan Identitas pada Buku Nikah", info:"Perbaikan atau perubahan data identitas pada buku nikah, misalnya nama atau tanggal lahir.",
-     syarat:["Fotokopi KTP dan KK","Buku nikah asli","Dokumen pendukung perubahan (akta kelahiran, ijazah, atau penetapan pengadilan)","Surat permohonan perubahan"], label:"Tanya petugas"}]},
+     dok:[
+       ["Buku Nikah Asli yang rusak",false,"Jika buku nikah rusak"],
+       ["Surat Keterangan Kehilangan dari Kepolisian",false,"Jika buku nikah hilang"],
+       ["Fotokopi KTP",true,""],
+       ["Fotokopi KK",true,""],
+       ["Pas foto formal latar belakang BIRU ukuran 2x3 (2 lembar)",true,""],
+       ["Formulir Permohonan Duplikat bermeterai Rp10.000",true,""]
+     ], label:"Tanya petugas"},
+    {nama:"Perubahan Identitas pada Buku Nikah", info:"Pembetulan data identitas pada buku nikah, baik perubahan nama maupun perubahan identitas selain nama, seperti tempat dan tanggal lahir.",
+     biaya:"Gratis di KUA",
+     varian:[
+       {nama:"Perubahan Nama", infoBiaya:"Biaya di KUA: gratis. Biaya perkara di Pengadilan Agama: kisaran Rp250.000.",
+        dok:[
+          ["Surat Keterangan Beda Identitas dari Desa/Kelurahan",true,""],
+          ["Fotokopi Kartu Tanda Penduduk (KTP)",true,""],
+          ["Fotokopi Kartu Keluarga (KK)",true,""],
+          ["Buku Nikah",true,""]
+        ], output:"Surat Keterangan Perubahan Nama dari KUA",
+        lanjut:{judul:"Tahap selanjutnya", langkah:["Pemohon membawa berkas beserta surat keterangan dari KUA ke Pengadilan Agama untuk mengikuti sidang. Biaya perkara di Pengadilan Agama berkisar Rp250.000.","Setelah putusan sidang diterbitkan, pemohon membawa hasil putusan ke KUA untuk dilakukan pembetulan nama pada buku nikah sesuai putusan tersebut."]}},
+       {nama:"Perubahan Identitas Selain Nama", infoBiaya:"Biaya di KUA: gratis.",
+        dok:[
+          ["Buku Nikah",true,""],
+          ["Akta Kelahiran",true,""]
+        ], output:"Pembetulan data identitas pada Buku Nikah (dilakukan langsung di KUA)"}
+     ], label:"Tanya petugas"}]},
   {nama:"Bimbingan Perkawinan", ikon:"users", item:[
     {nama:"Bimbingan Perkawinan", info:"Pembekalan calon pengantin tentang keluarga sakinah, kesehatan reproduksi, serta hak dan kewajiban suami istri.",
      syarat:["Fotokopi KTP calon pengantin","Mendaftar ke petugas untuk jadwal terdekat"], label:"Tanya jadwal"}]},
@@ -572,14 +1410,20 @@ const KELOMPOK = [
     {nama:"Informasi Haji dan Umrah", info:"Layanan haji kini dikelola Kantor Kementerian Haji dan Umrah (Kemenhaj) Kab. Jember. Hubungi petugas untuk pendaftaran, pelunasan, jadwal keberangkatan, dan informasi haji lainnya."}]},
   /* Layanan Lainnya: alat bantu buatan KUA Wuluhan. tautan:true = tiap item membuka alamat luar di tab baru. */
   {nama:"Layanan Lainnya", ikon:"alat", tautan:true, item:[
-    {nama:"EDIT_IN (Edit PDF & Gambar)", luar:true, label:"Buka EDIT_IN", url:"https://kuawuluhan.github.io/editin/",
+    {nama:"Edit_in (Edit PDF & Gambar)", ik:"berkas", pendek:"Edit_in", ringkas:"Edit PDF dan gambar", luar:true, label:"Buka Edit_in", url:"https://kuawuluhan.github.io/editin/",
      info:"Gabung, urutkan, dan putar halaman PDF, tempel tanda tangan, serta kompres PDF dan foto sesuai target ukuran. Diproses di browser Anda, tanpa unggah ke server."},
-    {nama:"SIPANIK (Pencarian Akta Nikah)", luar:true, label:"Buka SIPANIK", url:"https://kuawuluhan.github.io/sipanik/",
+    {nama:"Sipanik (Pencarian Akta Nikah)", ik:"cari", pendek:"Sipanik", ringkas:"Pencarian akta nikah", luar:true, label:"Buka Sipanik", url:"https://kuawuluhan.github.io/sipanik/",
      info:"Sistem pencarian data akta nikah. Isi data suami dan/atau istri yang Anda ingat, boleh satu kolom atau lebih."},
-    {nama:"Formulir Nikah (N1, N2, dan lain-lain)", luar:true, label:"Buka Formulir Nikah", url:"https://kuawuluhan.github.io/formulirnikah/",
+    {nama:"Formulir Nikah (N1, N2, dan lain-lain)", ik:"heart", pendek:"Formulir Nikah", ringkas:"N1, N2, dan lain-lain", luar:true, label:"Buka Formulir Nikah", url:"https://kuawuluhan.github.io/formulirnikah/",
      info:"Isi data secara daring, lalu simpan berkas pendaftaran nikah (N1, N2, dan lainnya) sebagai PDF atau Word. Data hanya diproses di browser Anda."},
-    {nama:"Formulir Permohonan Wali Hakim", luar:true, label:"Buka Formulir Wali Hakim", url:"https://kuawuluhan.github.io/walihakim/",
-     info:"Isi data, lalu unduh PDF ikrar permohonan agar Kepala KUA bertindak sebagai wali hakim. Data hanya diproses di browser Anda."}
+    {nama:"Formulir Permohonan Wali Hakim", ik:"users", pendek:"Formulir Wali Hakim", ringkas:"Permohonan wali hakim", luar:true, label:"Buka Formulir Wali Hakim", url:"https://kuawuluhan.github.io/walihakim/",
+     info:"Isi data, lalu unduh PDF ikrar permohonan agar Kepala KUA bertindak sebagai wali hakim. Data hanya diproses di browser Anda."},
+    {nama:"Kalkulator Waris (Faraidh)", ik:"hitung", pendek:"Kalkulator Waris", ringkas:"Hitung bagian faraidh", dalam:"#/waris", label:"Buka Kalkulator Waris",
+     info:"Hitung pembagian harta waris menurut mazhab Syafi’i atau KHI: asal masalah, aul, radd, dan bagian tiap ahli waris. Alat bantu hitung; penetapan resmi oleh Pengadilan Agama."},
+    {nama:"Kalkulator Zakat", ik:"uang", pendek:"Kalkulator Zakat", ringkas:"Hitung zakat dan nisab", dalam:"#/zakat", label:"Buka Kalkulator Zakat",
+     info:"Hitung zakat pertanian, perdagangan, emas dan perak, profesi, tanaman produktif, dan peternakan lengkap dengan nisabnya. Harga emas bisa disesuaikan dengan harga terbaru."},
+    {nama:"Kalender", ik:"kalender", pendek:"Kalender", ringkas:"Masehi, Hijriyah, dan pasaran", dalam:"#/kalender", label:"Buka Kalender",
+     info:"Kalender Masehi lengkap dengan tanggal Hijriyah, pasaran Jawa, hari besar Islam, dan hari libur nasional. Tanggal Hijriyah dapat dikoreksi satu hari bila berbeda dengan penetapan resmi."}
   ]}
 ];
 
@@ -613,7 +1457,6 @@ const baris = (href, ic, label, nilai, luar) => `<a class="krow" href="${esc(hre
 $("#peta").href = CONFIG.maps;
 const handle = u => { try { const h = new URL(u).pathname.split("/").filter(Boolean).pop() || ""; return h ? (h[0] === "@" ? h : "@" + h) : ""; } catch (e) { return ""; } };
 $("#sosmed").innerHTML = CONFIG.sosmed.map(x => baris(x.url, x.nama.toLowerCase(), x.nama, handle(x.url) || x.nama, true)).join("");
-$("#waFab").href = waUrl;
 
 /* waktu WIB */
 const wibNow = () => new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
@@ -688,7 +1531,7 @@ function hijriHariIni(){
 }
 function tulisTanggal(){
   const h = hijriHariIni();
-  const t = fMasehi.format(Date.now()) + " · " + h.d + " " + BLN_H[h.m - 1] + " " + h.y + " H";
+  const t = fMasehi.format(Date.now()) + " / " + h.d + " " + BLN_H[h.m - 1] + " " + h.y + " H";
   if ($("#tgl").textContent !== t) $("#tgl").textContent = t;
 }
 function tickSholat(){
@@ -783,7 +1626,72 @@ $("#grid").innerHTML = tautan + KELOMPOK.map((k,i) =>
 const dlg = $("#dlg");
 const itemHtml = l => `<div class="it"><h4>${esc(l.nama)}</h4><p>${esc(l.info)}</p>
   ${(l.waktu||l.biaya) ? `<div class="mini">${l.waktu?`<span>${esc(l.waktu)}</span>`:""}${l.biaya?`<span>${esc(l.biaya)}</span>`:""}</div>` : ""}
-  ${l.luar ? `<a class="tb" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Buka")}</a>` : `<a class="tb" href="#/d/${l.gi}-${l.ii}">Lihat persyaratan</a>`}</div>`;
+  ${l.dalam ? `<a class="tb" href="${esc(l.dalam)}">${esc(l.label || "Buka")}</a>` : l.luar ? `<a class="tb" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Buka")}</a>` : `<a class="tb" href="#/d/${l.gi}-${l.ii}">Lihat persyaratan</a>`}</div>`;
+const NK = {
+  tipe:[["L","Catin Laki-laki"],["P","Catin Perempuan"]],
+  status:{
+    L:[["b","Jejaka (belum pernah menikah)"],["ch","Duda cerai hidup"],["cm","Duda cerai mati"],["pg","Beristri (akan poligami)"]],
+    P:[["b","Perawan (belum pernah menikah)"],["ch","Janda cerai hidup"],["cm","Janda cerai mati"]]
+  },
+  usia:[["19","Di bawah 19 tahun"],["21","19 sampai 20 tahun"],["x","21 tahun ke atas"]],
+  mil:[["y","TNI/Polri"],["n","Bukan TNI/Polri"]],
+  dom:[["w","Wuluhan"],["l","Luar Wuluhan"]]
+};
+let nk = {};
+function nkDok(){
+  const d = [];
+  d.push(["Surat Pengantar Nikah dari Desa/Kelurahan domisili Calon Pengantin (Model N1)",true,""]);
+  if (nk.t === "P") d.push(["Surat Keterangan Wali Nikah dari Desa/Kelurahan Domisili Wali",true,""]);
+  d.push(["Fotokopi Akta Kelahiran",true,""]);
+  d.push(["Fotokopi Kartu Tanda Penduduk (KTP)",true,""]);
+  d.push(["Fotokopi Kartu Keluarga (KK)",true,""]);
+  d.push(["Surat Keterangan Sehat dari Fasilitas Kesehatan",true,""]);
+  d.push(["Persetujuan Calon Pengantin (Model N4)",true,""]);
+  d.push(["Pas foto formal latar belakang BIRU ukuran 2x3 (5 lembar)",true,""]);
+  d.push(["Fotokopi KTP Orang Tua/Wali",true,""]);
+  d.push(["Fotokopi KTP Dua Saksi",true,""]);
+  d.push(["Surat Keterangan Status bermeterai Rp10.000",true,""]);
+  if (nk.d === "l") d.push(["Surat Rekomendasi Nikah dari KUA Asal",true,"Wajib karena Catin berdomisili di luar Wuluhan: diterbitkan oleh KUA tempat tinggal asal Catin"]);
+  if (nk.u !== "x") d.push(["Izin Tertulis Orang Tua atau Wali",true,"Wajib karena Catin belum mencapai usia 21 (dua puluh satu) tahun"]);
+  if (nk.u === "19") d.push(["Surat Dispensasi dari Pengadilan",true,"Wajib karena Catin belum berusia 19 (sembilan belas) tahun pada tanggal pelaksanaan akad nikah"]);
+  if (nk.m === "y") d.push(["Surat Izin dari Atasan atau Kesatuan",true,"Wajib karena Catin berstatus anggota TNI atau Polri"]);
+  if (nk.s === "ch") d.push(["Akta Cerai Asli",true,"Wajib karena berstatus cerai hidup"]);
+  if (nk.s === "cm") d.push(["Akta Kematian Mantan " + (nk.t === "L" ? "Istri" : "Suami"),true,"Wajib karena berstatus " + (nk.t === "L" ? "duda" : "janda") + " ditinggal mati"]);
+  if (nk.s === "pg") d.push(["Penetapan izin poligami dari Pengadilan",true,"Wajib bagi suami yang hendak beristri lebih dari seorang"]);
+  return d;
+}
+const nkKondisi = [
+  ["Izin dari Wali/Keluarga yang Mengasuh atau Pengampu",false,"Diperlukan jika kedua orang tua atau wali meninggal dunia atau tidak mampu menyatakan kehendaknya"],
+  ["Izin dari Pengadilan",false,"Diperlukan jika orang tua, wali, dan pengampu tidak ada"]
+];
+let pv = null, curL = null;
+function pvHtml(l){
+  let h = `<div class="rh">${ikon("cek")}Jenis perubahan</div><p class="nk-kosong" style="margin-bottom:14px">Pilih jenis perubahan, lalu persyaratan akan menyesuaikan.</p><div class="ps"><div class="pls">${l.varian.map((v, i) => `<button type="button" class="pil${pv === i ? " on" : ""}" data-pv="${i}" aria-pressed="${pv === i}">${esc(v.nama)}</button>`).join("")}</div></div>`;
+  const v = pv !== null && l.varian[pv];
+  if (!v) return h;
+  h += `<div class="rh">${ikon("cek")}Persyaratan dokumen</div>` + reqHtml(v.dok);
+  if (v.infoBiaya) h += `<div class="nk-ring">${esc(v.infoBiaya)}</div>`;
+  if (v.output) h += `<div class="out">${ikon("berkas")}<span>Output: <b>${esc(v.output)}</b></span></div>`;
+  if (v.lanjut) h += `<div class="sim"><b>${esc(v.lanjut.judul)}</b><ol>${v.lanjut.langkah.map(t => `<li>${esc(t)}</li>`).join("")}</ol></div>`;
+  return h;
+}
+const reqHtml = dok => `<ol class="req">${dok.map(d => `<li><div>${esc(d[0])}${d[1] ? '<span class="w">wajib</span>' : '<em>(opsional)</em>'}${d[2] ? `<span class="cat">${esc(d[2])}</span>` : ""}</div></li>`).join("")}</ol>`;
+function nkHtml(){
+  const langkah = (jud, opsi, key) => `<div class="ps"><b>${esc(jud)}</b><div class="pls">${opsi.map(o => `<button type="button" class="pil${nk[key] === o[0] ? " on" : ""}" data-nk="${key}:${o[0]}" aria-pressed="${nk[key] === o[0]}">${esc(o[1])}</button>`).join("")}</div></div>`;
+  const nm = (arr, v) => (arr.find(o => o[0] === v) || [])[1];
+  let h = `<div class="rh">${ikon("cek")}Klasifikasi calon pengantin</div><p class="nk-kosong" style="margin-bottom:14px">Pilih klasifikasi Catin, lalu persyaratan akan menyesuaikan.</p>`;
+  h += langkah("1. Tipe calon pengantin", NK.tipe, "t");
+  if (nk.t) h += langkah("2. Status perkawinan", NK.status[nk.t], "s");
+  if (nk.s) h += langkah("3. Usia pada tanggal akad nikah", NK.usia, "u");
+  if (nk.u) h += langkah("4. Pekerjaan", NK.mil, "m");
+  if (nk.m) h += langkah("5. Domisili calon pengantin", NK.dom, "d");
+  if (nk.d) {
+    h += `<div class="nk-ring"><b>${esc(nm(NK.tipe, nk.t))}</b> · ${esc(nm(NK.status[nk.t], nk.s))} · ${esc(nm(NK.usia, nk.u))} · ${esc(nm(NK.mil, nk.m))} · Domisili ${esc(nm(NK.dom, nk.d))}</div>`
+      + `<div class="rh">${ikon("cek")}Persyaratan dokumen</div>` + reqHtml(nkDok())
+      + `<div class="nk-sub">Berlaku bila kondisi tertentu</div>` + reqHtml(nkKondisi);
+  }
+  return h;
+}
 const dokOf = l => l.dok || (l.syarat || []).map(s => [s, true, ""]);
 function buka(judul, html){ dlg.classList.remove("opsi"); $("#dlgJudul").textContent = judul; $("#dlgIsi").innerHTML = html; dlg.showModal(); dlg.scrollTop = 0; }
 function bukaHaji(){
@@ -802,7 +1710,7 @@ function bukaGrup(gi){
   if (k.tautan) {
     $("#dlgJudul").textContent = k.nama;
     $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon(k.ikon)}</span><div><b>${esc(k.nama)}</b><small>${k.item.length} alat tersedia</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
-      + k.item.map((l,ii) => `<a class="or" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="no">${ii+1}</span><span class="tx"><b>${esc(l.nama)}</b><span class="ds">${esc(l.info)}</span></span><span class="pj" aria-hidden="true">${ikon("luar")}</span></a>`).join("");
+      + k.item.map((l,ii) => `<a class="or" href="${esc(l.dalam || l.url)}"${l.dalam ? "" : ' target="_blank" rel="noopener"'}><span class="no">${ii+1}</span><span class="tx"><b>${esc(l.nama)}</b><span class="ds">${esc(l.info)}</span></span><span class="pj" aria-hidden="true">${l.dalam ? "›" : ikon("luar")}</span></a>`).join("");
     dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0; return;
   }
   if (k.item.length === 1) { location.hash = `#/d/${gi}-0`; return; }
@@ -829,9 +1737,132 @@ $("#tutup").onclick = () => dlg.close();
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
 
+/* alat bantu (kalkulator waris dan zakat): dibuka lewat #/waris dan #/zakat, dimuat sekali ke dalam iframe */
+const ALAT = {
+  "#/waris": {el:$("#waris"), f:$("#warisF"), tpl:$("#tplWaris")},
+  "#/zakat": {el:$("#zakat"), f:$("#zakatF"), tpl:$("#tplZakat")}
+};
+function selarasTema(f){
+  try {
+    const h = document.documentElement;
+    f.contentWindow.postMessage({alat:"selaras", tema: h.dataset.tema === "gelap" ? "dark" : "light", fs: getComputedStyle(h).fontSize}, "*");
+  } catch (e) {}
+}
+/* pesan dari kalkulator: tutup, atau ganti tema (hanya dari iframe milik portal ini) */
+addEventListener("message", e => {
+  const d = e.data;
+  if (!d || typeof d !== "object" || !Object.values(ALAT).some(a => a.f.contentWindow === e.source)) return;
+  if (d.alat === "tutup") location.hash = "#layanan";
+  else if (d.alat === "tema") $(d.gelap ? "#gelap" : "#terang").click();
+});
+function tampilAlat(hash){
+  for (const k in ALAT) {
+    const a = ALAT[k], o = k === hash;
+    if (o === !a.el.hidden) continue;
+    a.el.hidden = !o;
+    if (!o) continue;
+    if (!a.f.srcdoc) {
+      const h = document.documentElement, t = h.dataset.tema === "gelap" ? "dark" : "light";
+      a.f.addEventListener("load", () => selarasTema(a.f));
+      a.f.srcdoc = a.tpl.textContent.replace(/<\\\/script/g, "</script")
+        .replace('<html lang="id">', `<html lang="id" data-theme="${t}" style="font-size:${getComputedStyle(h).fontSize}">`);
+    } else selarasTema(a.f);
+    a.f.focus();
+  }
+  document.body.style.overflow = Object.values(ALAT).some(a => !a.el.hidden) ? "hidden" : "";
+}
+addEventListener("keydown", e => { if (e.key === "Escape" && ALAT[location.hash]) location.hash = "#layanan"; });
+
+/* kalender Hijriyah: dibuka lewat #/kalender di dalam dialog */
+const KL_HARI = ["Ahad","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],
+  KL_BLN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],
+  KL_HB = ["Muharram","Shafar","Rabiul Awal","Rabiul Akhir","Jumadil Ula","Jumadil Akhirah","Rajab","Sya’ban","Ramadhan","Syawal","Dzulqa’dah","Dzulhijjah"],
+  KL_HS = ["Muh","Sha","R.Awl","R.Akh","J.Ula","J.Akh","Raj","Sya","Ram","Syw","Dzq","Dzh"],
+  KL_PSR = ["Legi","Pahing","Pon","Wage","Kliwon"];
+/* hari libur nasional tetap (tanggal Masehi) dan hari besar Islam (tanggal Hijriyah); 1 = libur nasional */
+const KL_MAS = {"1-1":"Tahun Baru Masehi","5-1":"Hari Buruh Internasional","6-1":"Hari Lahir Pancasila","8-17":"Hari Kemerdekaan RI","12-25":"Hari Raya Natal"};
+const KL_HIJ = {"1-1":["Tahun Baru Islam",1],"1-10":["Hari Asyura",0],"3-12":["Maulid Nabi Muhammad SAW",1],"7-27":["Isra’ Mi’raj",1],"8-15":["Nisfu Sya’ban",0],"9-1":["Awal Ramadhan",0],"9-17":["Nuzulul Qur’an",0],"10-1":["Idul Fitri",1],"10-2":["Idul Fitri (hari kedua)",1],"12-9":["Hari Arafah",0],"12-10":["Idul Adha",1]};
+let klHij = null;
+try { klHij = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", {day:"numeric", month:"numeric", year:"numeric", timeZone:"UTC"}); } catch (e) {}
+const kl = {y:0, m:0, s:null, off:0};
+try { kl.off = Math.max(-1, Math.min(1, parseInt(localStorage.getItem("klOff"), 10) || 0)); } catch (e) {}
+function klInfo(y, m, d){
+  const t = Date.UTC(y, m, d), w = new Date(t).getUTCDay(), hr = Math.floor(t / 864e5);
+  const o = {y, m, d, w, psr: KL_PSR[(((hr + 3) % 5) + 5) % 5], h: null, ket: [], libur: w === 0, bidh: false};
+  if (klHij) { try { const p = {}; klHij.formatToParts(new Date(t + kl.off * 864e5 + 432e5)).forEach(x => { p[x.type] = x.value; }); o.h = {d:+p.day, m:+p.month, y:+p.year}; } catch (e) {} }
+  const mk = KL_MAS[(m + 1) + "-" + d]; if (mk) { o.ket.push(mk); o.libur = true; }
+  if (o.h) {
+    const hk = KL_HIJ[o.h.m + "-" + o.h.d]; if (hk) { o.ket.push(hk[0]); if (hk[1]) o.libur = true; }
+    o.bidh = o.h.d >= 13 && o.h.d <= 15 && o.h.m !== 9 && !(o.h.m === 12 && o.h.d === 13);
+  }
+  return o;
+}
+function klHtml(){
+  const y = kl.y, m = kl.m, jml = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), awal = new Date(Date.UTC(y, m, 1)).getUTCDay();
+  const a = klInfo(y, m, 1), z = klInfo(y, m, jml), n = new Date();
+  let rentang = "";
+  if (a.h && z.h) rentang = a.h.m === z.h.m ? `${KL_HB[a.h.m - 1]} ${a.h.y} H` : a.h.y === z.h.y ? `${KL_HB[a.h.m - 1]} – ${KL_HB[z.h.m - 1]} ${z.h.y} H` : `${KL_HB[a.h.m - 1]} ${a.h.y} – ${KL_HB[z.h.m - 1]} ${z.h.y} H`;
+  const sd = kl.s && kl.s.y === y && kl.s.m === m ? kl.s.d : 1, o = klInfo(y, m, sd);
+  const ts = o.ket.map(k => `<span class="kl-t l">${esc(k)}</span>`);
+  if (o.bidh) ts.push('<span class="kl-t">Puasa Ayyamul Bidh</span>');
+  if (o.h && (o.w === 1 || o.w === 4) && o.h.m !== 9 && !(o.h.m === 10 && o.h.d === 1) && !(o.h.m === 12 && o.h.d >= 10 && o.h.d <= 13)) ts.push('<span class="kl-t">Puasa sunnah Senin/Kamis</span>');
+  let h = `<div class="kl-nav"><button type="button" data-kl="prev" aria-label="Bulan sebelumnya">‹</button><div class="kl-jud"><b>${KL_BLN[m]} ${y}</b>${rentang ? `<small>${esc(rentang)}</small>` : ""}</div><button type="button" data-kl="next" aria-label="Bulan berikutnya">›</button></div>`
+    + `<div class="kl-det${o.libur ? " libur" : ""}"><div class="kl-d1">${KL_HARI[o.w]} ${o.psr}</div><div class="kl-d2">${sd} ${KL_BLN[m]} ${y} M</div>${o.h ? `<div class="kl-d3">${o.h.d} ${KL_HB[o.h.m - 1]} ${o.h.y} H</div>` : ""}${ts.length ? `<div class="kl-ts">${ts.join("")}</div>` : ""}</div>`
+    + `<div class="kl-aksi"><button type="button" data-kl="today">Hari ini</button>${klHij ? `<label>Koreksi Hijriyah <select id="klOff" aria-label="Koreksi tanggal Hijriyah">${[[-1, "−1 hari"], [0, "Tanpa koreksi"], [1, "+1 hari"]].map(v => `<option value="${v[0]}"${kl.off === v[0] ? " selected" : ""}>${v[1]}</option>`).join("")}</select></label>` : ""}</div>`
+    + `<div class="kl-g" role="group" aria-label="Tanggal ${KL_BLN[m]} ${y}">${KL_HARI.map(x => `<span class="kl-w">${x.slice(0, 3)}</span>`).join("")}${'<span class="kl-k"></span>'.repeat(awal)}`;
+  const daftar = [];
+  for (let d = 1; d <= jml; d++) {
+    const c = klInfo(y, m, d), ini = y === n.getFullYear() && m === n.getMonth() && d === n.getDate();
+    if (c.ket.length) daftar.push(`<li><b>${d}</b><span>${esc(c.ket.join(", "))}</span>${c.h ? `<small>${c.h.d} ${KL_HB[c.h.m - 1]}</small>` : ""}</li>`);
+    h += `<button type="button" class="kl-c${c.libur ? " libur" : ""}${c.ket.length || c.bidh ? " ada" : ""}${ini ? " ini" : ""}${d === sd ? " pil" : ""}" data-kd="${d}" aria-pressed="${d === sd}" aria-label="${KL_HARI[c.w]} ${c.psr}, ${d} ${KL_BLN[m]} ${y}${c.h ? `, ${c.h.d} ${KL_HB[c.h.m - 1]} ${c.h.y} H` : ""}${c.ket.length ? `, ${esc(c.ket.join(", "))}` : ""}"><b>${d}</b>${c.h ? `<span class="h">${c.h.d === 1 ? "1 " + KL_HS[c.h.m - 1] : c.h.d}</span>` : ""}<i>${c.psr}</i></button>`;
+  }
+  h += "</div>";
+  if (daftar.length) h += `<ul class="kl-list" aria-label="Hari penting bulan ini">${daftar.join("")}</ul>`;
+  h += '<p class="kl-cat">Tanggal Hijriyah dihitung otomatis. Penetapan resmi awal bulan, terutama Ramadhan, Syawal, dan Dzulhijjah, mengikuti sidang isbat Kemenag dan keputusan LF PBNU, sehingga dapat berbeda satu hari; gunakan koreksi bila perlu. Hari libur nasional yang berubah tiap tahun (Nyepi, Waisak, Imlek, Kenaikan Isa Almasih, dan Jumat Agung) belum dicantumkan.</p>';
+  return h;
+}
+function bukaKalender(){
+  const n = new Date(); kl.y = n.getFullYear(); kl.m = n.getMonth(); kl.s = {y:kl.y, m:kl.m, d:n.getDate()};
+  $("#dlgJudul").textContent = "Kalender";
+  $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("kalender")}</span><div><b>Kalender</b><small>Masehi, Hijriyah, dan pasaran</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div><div class="kl" id="klBox">${klHtml()}</div>`;
+  dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
+}
+$("#dlgIsi").addEventListener("click", e => {
+  if (!$("#klBox")) return;
+  const b = e.target.closest("[data-kl]"), c = e.target.closest("[data-kd]");
+  if (!b && !c) return;
+  const n = new Date();
+  if (c) kl.s = {y:kl.y, m:kl.m, d:+c.dataset.kd};
+  else if (b.dataset.kl === "today") { kl.y = n.getFullYear(); kl.m = n.getMonth(); kl.s = {y:kl.y, m:kl.m, d:n.getDate()}; }
+  else {
+    const t = new Date(Date.UTC(kl.y, kl.m + (b.dataset.kl === "next" ? 1 : -1), 1));
+    kl.y = t.getUTCFullYear(); kl.m = t.getUTCMonth();
+    kl.s = {y:kl.y, m:kl.m, d:(kl.y === n.getFullYear() && kl.m === n.getMonth()) ? n.getDate() : 1};
+  }
+  $("#klBox").innerHTML = klHtml();
+  const f = $(c ? `#klBox [data-kd="${c.dataset.kd}"]` : `#klBox [data-kl="${b.dataset.kl}"]`);
+  if (f) f.focus({preventScroll:true});
+});
+$("#dlgIsi").addEventListener("change", e => {
+  if (e.target.id !== "klOff" || !$("#klBox")) return;
+  kl.off = +e.target.value;
+  try { localStorage.setItem("klOff", String(kl.off)); } catch (x) {}
+  $("#klBox").innerHTML = klHtml();
+  const f = $("#klOff"); if (f) f.focus({preventScroll:true});
+});
+
 /* halaman detail layanan (gaya BERSINAR) */
 function route(){
+  if (ALAT[location.hash]) { if (dlg.open) dlg.close(); tampilAlat(location.hash); return; }
+  tampilAlat(null);
+  if (location.hash === "#/kalender") {
+    history.replaceState(null, "", location.pathname + location.search);
+    $("#detail").hidden = true; $("#atas").hidden = false; $("#pbar").hidden = false;
+    if (dlg.open) dlg.close();
+    bukaKalender(); return;
+  }
   const m = location.hash.match(/^#\/d\/(\d+)-(\d+)$/), k = m && KELOMPOK[+m[1]], l = k && k.item[+m[2]];
+  if (l && l.dalam) { location.hash = l.dalam; return; }
   if (l && k.haji) {
     history.replaceState(null, "", location.pathname + location.search);
     $("#detail").hidden = true; $("#atas").hidden = false; $("#pbar").hidden = false;
@@ -840,17 +1871,17 @@ function route(){
   }
   if (l) {
     if (dlg.open) dlg.close();
-    const dok = dokOf(l);
+    const dok = dokOf(l); if (l.klas) nk = {}; if (l.varian) { pv = null; curL = l; }
     $("#dIsi").innerHTML = `<button type="button" class="kembali" data-kembali>← Kembali</button><nav class="crumb" aria-label="Jejak halaman"><a href="#atas">Beranda</a><span class="sp">›</span><a href="#layanan">${esc(k.nama.replace(/^Layanan /,"Layanan ").toUpperCase())}</a><span class="sp">›</span><span>${esc(l.nama)}</span></nav>
     <article class="dcard"><div class="dtop"><button type="button" class="tutupd" data-kembali aria-label="Tutup">✕</button><small>${ikon(k.ikon)}${esc(k.nama)}</small><h1>${esc(l.nama)}</h1>
       ${(l.waktu||l.biaya) ? `<div class="chips">${l.waktu?`<span class="chip">${ikon("jam")}${esc(l.waktu)}</span>`:""}${l.biaya?`<span class="chip">${ikon("uang")}${esc(l.biaya)}</span>`:""}</div>` : ""}
       ${l.infoBiaya ? `<div class="info">${ikon("info")}<span>${esc(l.infoBiaya)}</span></div>` : ""}</div>
-    <div class="dbody">${dok.length ? `<div class="rh">${ikon("cek")}Persyaratan dokumen</div>
-      <ol class="req">${dok.map(d => `<li><div>${esc(d[0])}${d[1] ? '<span class="w">wajib</span>' : '<em>(opsional)</em>'}${d[2] ? `<span class="cat">${esc(d[2])}</span>` : ""}</div></li>`).join("")}</ol>` : ""}
-      ${l.output ? `<div class="out">${ikon("cek")}<span>Output: <b>${esc(l.output)}</b></span></div>` : ""}
+    <div class="dbody">${l.klas ? `<div id="nkBox">${nkHtml()}</div>` : l.varian ? `<div id="pvBox">${pvHtml(l)}</div>` : dok.length ? `<div class="rh">${ikon("cek")}Persyaratan dokumen</div>
+      ${reqHtml(dok)}` : ""}
+      ${l.output ? `<div class="out">${ikon("berkas")}<span>Output: <b>${esc(l.output)}</b></span></div>` : ""}
+      ${l.lanjut ? `<div class="sim"><b>${esc(l.lanjut.judul)}</b><ol>${l.lanjut.langkah.map(t => `<li>${esc(t)}</li>`).join("")}</ol></div>${l.lanjut.output ? `<div class="out">${ikon("berkas")}<span>Output: <b>${esc(l.lanjut.output)}</b></span></div>` : ""}` : ""}
       ${l.simkah ? `<div class="sim"><b>Pendaftaran dilayani melalui SIMKAH</b><p>Untuk mendaftar nikah, gunakan portal resmi SIMKAH Kemenag RI yang terintegrasi secara nasional.</p><ul>${l.simkah.map(s => `<li>${ikon("cek")}${esc(s)}</li>`).join("")}</ul></div>` : ""}
-      ${k.kontak ? `<div class="nh"><span class="kic kic-s">${ikon("telp")}</span><div class="nhi"><small>${esc(k.kontak.petugas)}</small><b>${esc(k.kontak.tampil)}</b></div><a class="nhb" href="tel:+${esc(k.kontak.wa)}" aria-label="Telepon ${esc(k.kontak.petugas)}">${ikon("telp")}</a><a class="nhb" href="https://wa.me/${esc(k.kontak.wa)}?text=${encodeURIComponent(k.kontak.pesan)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(k.kontak.petugas)}">${ikon("chat")}</a></div>` : ""}
-      <a class="tb" href="${esc(l.url || (k.kontak ? `https://wa.me/${k.kontak.wa}?text=${encodeURIComponent(k.kontak.pesan)}` : waUrl))}" target="_blank" rel="noopener">${esc(l.label)}</a></div></article>`;
+      <a class="tb" href="${esc(l.url || (k.kontak ? `https://wa.me/${k.kontak.wa}?text=${encodeURIComponent(k.kontak.pesan)}` : waUrl))}" target="_blank" rel="noopener">${l.url ? "" : ikon("wa")}${esc(l.label)}</a></div></article>`;
     $("#detail").hidden = false; $("#atas").hidden = true; $("#pbar").hidden = true;
     document.title = l.nama + " | " + CONFIG.nama; window.scrollTo({top:0,behavior:"instant"});
   } else {
@@ -861,23 +1892,30 @@ function route(){
   }
 }
 addEventListener("hashchange", route); route();
-$("#dIsi").addEventListener("click", e => { if (!e.target.closest("[data-kembali]")) return; location.hash = "#layanan"; });
+$("#dIsi").addEventListener("click", e => {
+  const q = e.target.closest("[data-pv]");
+  if (q) { pv = +q.dataset.pv; $("#pvBox").innerHTML = pvHtml(curL); return; }
+  const p = e.target.closest("[data-nk]");
+  if (p) {
+    const [k, v] = p.dataset.nk.split(":"), urut = ["t","s","u","m","d"];
+    nk[k] = v; urut.slice(urut.indexOf(k) + 1).forEach(x => delete nk[x]);
+    $("#nkBox").innerHTML = nkHtml();
+    return;
+  }
+  if (!e.target.closest("[data-kembali]")) return; location.hash = "#layanan";
+});
 
 /* menu dan aksesibilitas */
-$("#drWa").href = waUrl;
+const gAlat = KELOMPOK.find(k => k.tautan);
+if (gAlat) {
+  $("#drJudul").textContent = gAlat.nama.toUpperCase();
+  $("#drList").innerHTML = gAlat.item.map(l => `<a class="dr-s" href="${esc(l.dalam || l.url)}"${l.dalam ? "" : ' target="_blank" rel="noopener"'}><span class="dr-i">${ikon(l.ik || "alat")}</span><span class="dr-t"><b>${esc(l.pendek || l.nama)}</b><small>${esc(l.ringkas || "")}</small></span>${ikon(l.dalam ? "panah" : "luar")}</a>`).join("");
+}
 const drawer = $("#drawer"), drBg = $("#drBg");
 function menuDr(o){
-  let aktif = "atas";
-  if (o) { /* tentukan bagian aktif sebelum gulir dikunci */
-    const atas = id => { const e = document.getElementById(id); return e && e.getBoundingClientRect().top < 160; };
-    aktif = atas("kontak") ? "kontak" : atas("layanan") ? "layanan" : "atas";
-  }
   drawer.classList.toggle("buka", o); drBg.classList.toggle("buka", o); drawer.inert = !o;
   $("#burger").setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : "";
-  if (o) {
-    drawer.querySelectorAll(".dr-a").forEach(a => a.classList.toggle("on", a.dataset.s === aktif));
-    $("#drX").focus({preventScroll:true});
-  } else $("#burger").focus({preventScroll:true});
+  if (o) $("#drX").focus({preventScroll:true}); else $("#burger").focus({preventScroll:true});
 }
 $("#burger").onclick = () => menuDr(true);
 $("#drX").onclick = () => menuDr(false);
