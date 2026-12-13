@@ -330,6 +330,10 @@ ol.req .ur{display:block;color:var(--redup);font-size:.92rem;margin-top:4px}
 .bk-tabs{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--garis)}
 .bk-tabs button{flex:1;font:inherit;font-weight:700;padding:10px 8px;border-radius:12px;border:1px solid var(--garis);background:var(--kartu);color:var(--teks);cursor:pointer}
 .bk-tabs button[aria-selected="true"]{background:var(--hj);color:var(--kartu);border-color:var(--hj)}
+.bk-cari{padding:10px 18px;border-bottom:1px solid var(--garis)}
+.bk-cari input{width:100%;box-sizing:border-box;font:inherit;font-size:.92rem;padding:10px 12px;border-radius:12px;border:1px solid var(--garis);background:var(--bg);color:var(--teks)}
+.bk-kosong{padding:18px;margin:0;text-align:center;color:var(--redup)}
+.bk-tabs{gap:6px;padding:12px 10px}.bk-tabs button{font-size:.8rem;padding:10px 2px;white-space:nowrap}
 .bk-fs{display:flex;align-items:center;gap:8px;padding:10px 18px;font-size:.88rem;color:var(--redup);border-bottom:1px solid var(--garis)}
 .bk-fs span{flex:1}.bk-fs select{font:inherit;font-size:.88rem;height:34px;border-radius:10px;border:1px solid var(--garis);background:var(--kartu);color:var(--teks);padding:0 6px;max-width:132px}.bk-fs button{font:inherit;font-weight:700;width:38px;height:34px;border-radius:10px;border:1px solid var(--garis);background:var(--kartu);color:var(--teks);cursor:pointer}
 details.bk-i{border-top:1px solid var(--garis)}details.bk-i:first-of-type{border-top:0}
@@ -354,6 +358,42 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
 .alat[hidden]{display:none}
 .alat::before{content:"";flex:none;height:env(safe-area-inset-top,0px);background:var(--hj2,#0f3a23)}
 .alat iframe{flex:1;width:100%;min-height:0;border:0;background:transparent}
+</style>
+<style>
+/* statistik pernikahan */
+#statistik{margin:28px 0;--lk:#1f7a46;--pr:#c98500}
+:root[data-tema="gelap"] #statistik{--lk:#2f9e68;--pr:#b98312}
+#statistik h2{margin-bottom:4px}
+.st-ket{margin:0 0 14px;color:var(--redup);font-size:.9rem}
+.st-k{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:16px;min-width:0}
+.st-k h3{margin:0 0 10px;font-size:1rem}
+.st-angka{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st-angka .st-k{padding:12px;text-align:center}
+.st-angka b{display:block;font-size:1.8rem;line-height:1.2;color:var(--teks)}
+.st-angka span{font-size:.78rem;color:var(--redup)}
+.st-geser>.st-k:first-child{display:flex;flex-direction:column}
+.st-bln{display:flex;flex:1;gap:2px;min-height:170px;border-bottom:1px solid var(--garis)}
+.st-bln div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.75rem;font-weight:700}
+.st-bln i{display:block;width:70%;max-width:28px;background:var(--lk);border-radius:4px 4px 0 0}
+.st-nama{display:flex;gap:2px;margin-top:4px;font-size:.7rem;color:var(--redup)}.st-nama span{flex:1;text-align:center}
+.st-tab{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.st-tab button{flex:1 0 28%;border:0;border-radius:999px;padding:8px 2px;background:var(--lencana);font-weight:700;font-size:.82rem;cursor:pointer}
+.st-tab button[aria-pressed="true"]{background:#1d5c3a;color:#fff}
+.st-geser{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.st-geser::-webkit-scrollbar{display:none}
+.st-geser>.st-k,#stDetail>.st-k{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+#stDetail{display:contents}
+.st-pilih{display:block;margin:12px 0}.st-pilih select{font:inherit;color:var(--teks);background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:6px 10px}
+.st-r{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin:8px 0;font-size:.85rem}
+.st-b{display:flex;align-items:center;gap:6px;margin:2px 0;font-weight:700;font-size:.8rem}
+.st-b i{height:12px;background:var(--lk);border-radius:0 4px 4px 0}.st-b i.pr{background:var(--pr)}
+.st-leg{display:flex;gap:16px;font-size:.8rem;color:var(--redup)}
+.st-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--lk);margin-right:6px}.st-leg i.pr{background:var(--pr)}
+#admDlg label,.adm-st label{display:block;margin:10px 0}#admDlg input,.adm-st input{font:inherit;color:var(--teks);background:var(--bg);border:1px solid var(--garis);border-radius:8px;padding:8px 10px;max-width:100%;box-sizing:border-box}
+#admDlg input[type=password],.adm-st input[type=month]{width:100%}
+#admDlg .st-ket,.adm-st .st-ket{margin:0 0 12px}.adm-st{margin-top:14px;background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:14px}.adm-st h3{margin:0 0 6px;font-size:1rem}#admKirim,#admMasuk{width:100%;border:0;border-radius:12px;padding:12px;background:var(--hj);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+.panel .adm-opsi{margin-top:12px;padding-top:10px;border-top:1px solid var(--garis)}.panel .adm-opsi button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-weight:700}
+.panel .adm-opsi .i{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -384,6 +424,7 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
 <symbol id="s-berkas" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M9.500 13h6M9.500 17h6"/></symbol>
 <symbol id="s-hitung" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8v3H8zM8.500 14h.01M12 14h.01M15.500 14h.01M8.500 17.500h.01M12 17.500h.01M15.500 17.500h.01"/></symbol>
 <symbol id="s-beranda" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.500V20h14V9.500M10 20v-6h4v6"/></symbol>
+<symbol id="s-masuk" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></symbol>
 <symbol id="s-gerigi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 0 0 .300 1.800l.100.100a2 2 0 1 1-2.800 2.800l-.100-.100a1.700 1.700 0 0 0-1.800-.300 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.100a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.300l-.100.100a2 2 0 1 1-2.800-2.800l.100-.100a1.700 1.700 0 0 0 .300-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.100a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.300-1.800l-.100-.100a2 2 0 1 1 2.800-2.800l.100.100a1.700 1.700 0 0 0 1.800.300H9a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.100a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.300l.100-.100a2 2 0 1 1 2.800 2.800l-.100.100a1.700 1.700 0 0 0-.300 1.800V9a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.100a1.700 1.700 0 0 0-1.500 1z"/></symbol>
 <symbol id="s-alat" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
 <symbol id="s-luar" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
@@ -449,6 +490,25 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
       <div class="grid" id="grid"></div>
     </section>
 
+    <section id="statistik" aria-labelledby="stJudul">
+      <h2 id="stJudul">Statistik pernikahan</h2>
+      <p class="st-ket" id="stKet"></p>
+      <div class="st-angka" id="stAngka"></div>
+      <label class="st-pilih">Bulan <select id="stPilih"></select></label>
+      <div class="st-tab" id="stTab"><button type="button">Bulanan</button><button type="button">Desa</button><button type="button">Usia</button><button type="button">Pendidikan</button><button type="button">Status</button></div>
+      <div class="st-geser" id="stGeser" tabindex="0" role="region" aria-label="Grafik statistik, geser ke samping">
+        <div class="st-k"><h3 id="stTahun"></h3><div class="st-bln" id="stBln"></div><div class="st-nama" id="stNama"></div></div>
+        <div id="stDetail"></div>
+      </div>
+      <div class="adm-st" id="admStat" hidden>
+        <h3>Mode admin: unggah rekap pernikahan</h3>
+        <p class="st-ket" id="admStInfo">Pilih file Excel laporan peristiwa nikah. File dibaca di perangkat ini; yang dikirim hanya angka rekap.</p>
+        <input type="file" id="admFile" accept=".xlsx,.xls">
+        <label>Bulan <input type="month" id="admBulan"></label>
+        <button type="button" id="admKirim">Kirim rekap</button>
+      </div>
+    </section>
+
     <section id="kontak">
       <h2>Kontak dan lokasi</h2>
       <div class="kt">
@@ -494,7 +554,16 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
     <div class="brs"><button id="pasang" type="button">Pasang aplikasi</button></div>
     <div class="brs"><button id="qrBtn" type="button">Kode QR portal</button></div>
   </div>
+  <div class="adm-opsi"><button id="admBtn" type="button"><svg class="i"><use href="#s-masuk"/></svg><span id="admLbl">Admin</span></button></div>
 </div>
+<dialog id="admDlg" aria-labelledby="admJudul">
+  <div class="dh"><h3 id="admJudul">Masuk admin</h3><button id="admTutup" type="button" aria-label="Tutup"><svg class="i"><use href="#s-x"/></svg></button></div>
+  <div class="db">
+    <p class="st-ket" id="admMsg"></p>
+    <label>Kata sandi admin <input type="password" id="admPin" autocomplete="off"></label>
+    <button type="button" id="admMasuk">Masuk</button>
+  </div>
+</dialog>
 <nav class="bbar" id="bbar" aria-label="Menu bawah">
   <a href="#atas" id="bbBeranda" data-bb="beranda"><svg class="i"><use href="#s-beranda"/></svg><span>Beranda</span></a>
   <a href="#" id="bbTanya" target="_blank" rel="noopener"><svg class="i"><use href="#s-chat"/></svg><span>Tanya Petugas</span></a>
@@ -1275,9 +1344,9 @@ const CONFIG = {
   nama: "KUA Kecamatan Wuluhan",
   induk: "Kemenag Kab. Jember",
   alamat: "Jl. Pahlawan No. 85 Dukuhdempok, Wuluhan, Jember",
-  telepon: "0877-5397-1809",
+  telepon: "0895-3264-56607",
   email: "kua.wuluhan@gmail.com",
-  wa: "6287753971809",
+  wa: "62895326456607",
   /* Alamat portal untuk kode QR. Kosongkan agar otomatis memakai alamat halaman ini; isi bila ingin alamat lain, misalnya "https://kuawuluhan.example/". */
   urlPortal: "",
   maps: "https://maps.app.goo.gl/ZK6FtU3D7MZTVFm69",
@@ -1347,7 +1416,12 @@ const CONFIG = {
   /* kartu tautan di atas daftar layanan; kosongkan url untuk menyembunyikan */
   tautan: [
     {nama:"Website",   ikon:"globe", url:""},
-    {nama:"Survei",    ikon:"chart", url:""}
+    {nama:"Survei",    ikon:"chart", pilihan:[
+      {nama:"Survei Kemenag Kab. Jember", info:"Survei layanan dari Kantor Kementerian Agama Kabupaten Jember.",
+       url:"https://docs.google.com/forms/d/e/1FAIpQLSfWeiliWoI6S_Rmet-GvQXvocRWqbi_HysYZKQKXTXZLQyGkA/viewform"},
+      {nama:"Survei Kanwil Kemenag Jawa Timur", info:"Survei layanan dari Kantor Wilayah Kementerian Agama Provinsi Jawa Timur.",
+       url:"https://ee.pustrajakpba.online/x/4fu4TYAT"}
+    ]}
   ]
 };
 
@@ -1740,7 +1814,168 @@ const BUKU = [
     "id": "Ijab (wali/wakil): “Saya nikahkan dan kawinkan engkau, [nama mempelai pria] bin [nama ayah], dengan [nama mempelai wanita] binti [nama ayah], dengan mas kawin [mas kawin], dibayar tunai.”\n\nKabul (mempelai pria): “Saya terima nikah dan kawinnya [nama mempelai wanita] binti [nama ayah] dengan mas kawin tersebut, dibayar tunai.”"
    }
   ]
- }
+ },
+{
+ "tab": "Istilah",
+ "kamus": true,
+ "item": [
+  {
+   "nama": "Akad nikah",
+   "sumber": "KHI Pasal 1 huruf c",
+   "id": "Rangkaian ijab yang diucapkan wali dan kabul yang diucapkan mempelai pria atau wakilnya, disaksikan oleh dua orang saksi. Akad inilah yang menjadikan pernikahan sah menurut agama."
+  },
+  {
+   "nama": "Bimbingan perkawinan (bimwin)",
+   "sumber": "Layanan KUA",
+   "id": "Pembekalan pengetahuan dan keterampilan tentang kehidupan berumah tangga bagi calon pengantin, agar siap membangun keluarga sakinah. Peserta yang mengikutinya mendapat sertifikat."
+  },
+  {
+   "nama": "Buku nikah (kutipan akta nikah)",
+   "sumber": "PMA 20/2019",
+   "id": "Dokumen resmi sebagai bukti sah bahwa pernikahan telah dicatat negara. Dibuat rangkap dua: satu untuk suami dan satu untuk istri."
+  },
+  {
+   "nama": "Catin (calon pengantin)",
+   "sumber": "Istilah umum",
+   "id": "Calon suami dan calon istri yang akan melangsungkan pernikahan."
+  },
+  {
+   "nama": "Dispensasi nikah",
+   "sumber": "UU 16/2019 Pasal 7",
+   "id": "Izin dari Pengadilan Agama agar pernikahan dapat dilangsungkan walaupun calon mempelai belum berusia 19 tahun. Diajukan orang tua dengan alasan yang sangat mendesak disertai bukti pendukung yang cukup."
+  },
+  {
+   "nama": "Duplikat buku nikah",
+   "sumber": "Layanan KUA",
+   "id": "Buku nikah pengganti yang diterbitkan KUA apabila buku nikah asli hilang atau rusak, setelah pemohon mengajukan permohonan dan memenuhi persyaratan."
+  },
+  {
+   "nama": "Iddah (masa tunggu)",
+   "sumber": "KHI Pasal 153",
+   "id": "Masa tunggu bagi perempuan setelah bercerai atau ditinggal wafat suami sebelum boleh menikah lagi. Pada umumnya 130 hari bila ditinggal wafat, tiga kali suci (sekurang-kurangnya 90 hari) bila bercerai, dan sampai melahirkan bila sedang hamil. Tidak berlaku bila cerai terjadi sebelum suami istri pernah bercampur (qabla dukhul)."
+  },
+  {
+   "nama": "Ijab dan kabul",
+   "sumber": "KHI Pasal 27",
+   "id": "Ijab adalah ucapan wali (atau wakilnya) yang menikahkan mempelai perempuan. Kabul adalah ucapan penerimaan dari mempelai pria (atau wakilnya). Keduanya harus jelas, beruntun, dan tidak berselang waktu."
+  },
+  {
+   "nama": "Isbat nikah",
+   "sumber": "KHI Pasal 7",
+   "id": "Permohonan kepada Pengadilan Agama untuk menetapkan sahnya pernikahan yang sudah dilangsungkan menurut agama tetapi belum dicatat. Setelah ada penetapan, pernikahan dapat dicatat dan pasangan memperoleh buku nikah."
+  },
+  {
+   "nama": "Kafa'ah (kesepadanan)",
+   "sumber": "KHI Pasal 61",
+   "id": "Kesepadanan antara calon suami dan calon istri, terutama dalam hal agama dan akhlak, sebagai pertimbangan agar rumah tangga harmonis. Dalam KHI, ketidaksepadanan tidak dapat dijadikan alasan mencegah pernikahan, kecuali perbedaan agama."
+  },
+  {
+   "nama": "Khitbah (peminangan)",
+   "sumber": "KHI Pasal 1 huruf a",
+   "id": "Upaya ke arah terjadinya hubungan perjodohan antara seorang pria dan seorang wanita, baik dilakukan langsung maupun melalui perantara yang dapat dipercaya. Peminangan belum menimbulkan ikatan pernikahan."
+  },
+  {
+   "nama": "Mahar (mas kawin)",
+   "sumber": "KHI Pasal 30",
+   "id": "Pemberian wajib dari calon mempelai pria kepada calon mempelai wanita. Jumlah, bentuk, dan jenisnya disepakati kedua pihak, dan sejak diberikan menjadi hak pribadi istri."
+  },
+  {
+   "nama": "Mahram (larangan nikah)",
+   "sumber": "KHI Pasal 39",
+   "id": "Orang-orang yang haram dinikahi karena pertalian nasab (keturunan), semenda (hubungan akibat pernikahan), atau sesusuan. Contohnya ibu, anak kandung, saudara kandung, bibi, dan ibu susu."
+  },
+  {
+   "nama": "Nikah di luar kantor",
+   "sumber": "PMA 20/2019",
+   "id": "Akad nikah yang dilaksanakan di luar balai nikah KUA, misalnya di rumah, masjid, atau gedung, atas permintaan calon pengantin dan dengan jadwal yang disepakati bersama KUA. Dikenai biaya sesuai ketentuan yang berlaku."
+  },
+  {
+   "nama": "Nikah (perkawinan)",
+   "sumber": "KHI Pasal 2–3",
+   "id": "Akad yang sangat kuat (mitsaqan ghalizhan) untuk menaati perintah Allah, dan melaksanakannya merupakan ibadah. Tujuannya mewujudkan kehidupan rumah tangga yang sakinah, mawaddah, dan rahmah."
+  },
+  {
+   "nama": "Nikah siri (nikah tidak tercatat)",
+   "sumber": "Istilah umum",
+   "id": "Sebutan umum bagi pernikahan yang dilakukan tanpa dicatat oleh KUA. Pernikahan seperti ini tidak memiliki bukti resmi dari negara, sehingga dapat menyulitkan pengurusan dokumen dan hak-hak hukum pasangan maupun anak. Jalan keluarnya adalah mengajukan isbat nikah."
+  },
+  {
+   "nama": "Pegawai Pencatat Nikah (PPN)",
+   "sumber": "PMA 20/2019",
+   "id": "Pejabat yang bertugas memeriksa persyaratan dan mencatat peristiwa nikah di KUA; pada umumnya dijabat oleh Kepala KUA."
+  },
+  {
+   "nama": "Pemberitahuan kehendak nikah",
+   "sumber": "PP 9/1975 Pasal 3",
+   "id": "Pemberitahuan dari calon pengantin kepada KUA bahwa mereka akan menikah. Disampaikan paling lambat 10 hari kerja sebelum akad. Bila kurang dari waktu itu karena alasan penting, diperlukan dispensasi dari camat."
+  },
+  {
+   "nama": "Penghulu",
+   "sumber": "PMA 20/2019",
+   "id": "Pejabat fungsional yang bertugas memeriksa kelengkapan berkas nikah, menikahkan atau mendampingi pelaksanaan akad, dan memberikan bimbingan perkawinan."
+  },
+  {
+   "nama": "Perjanjian perkawinan",
+   "sumber": "UU 1/1974 Pasal 29",
+   "id": "Perjanjian tertulis antara calon suami dan istri, misalnya tentang harta. Dapat dibuat sebelum, pada waktu, atau selama pernikahan berlangsung (Putusan MK 69/2015), dan disahkan oleh pegawai pencatat nikah atau notaris."
+  },
+  {
+   "nama": "Poligami",
+   "sumber": "UU 1/1974 Pasal 3–5",
+   "id": "Pernikahan seorang suami dengan lebih dari satu istri. Hanya dapat dilakukan dengan izin Pengadilan Agama dan harus memenuhi syarat, antara lain persetujuan istri dan kemampuan menjamin keperluan hidup serta berlaku adil."
+  },
+  {
+   "nama": "Rekomendasi nikah",
+   "sumber": "Layanan KUA",
+   "id": "Surat dari KUA tempat tinggal asal calon pengantin yang diperlukan bila akad nikah dilaksanakan di KUA lain, misalnya karena salah satu calon berdomisili di luar wilayah KUA tempat akad."
+  },
+  {
+   "nama": "Rukun nikah",
+   "sumber": "KHI Pasal 14",
+   "id": "Unsur yang harus ada agar nikah sah: calon suami, calon istri, wali nikah, dua orang saksi, dan ijab kabul."
+  },
+  {
+   "nama": "Sakinah, mawaddah, wa rahmah",
+   "sumber": "QS. Ar-Rum: 21",
+   "id": "Tiga harapan dalam pernikahan: sakinah (ketenteraman), mawaddah (cinta), dan rahmah (kasih sayang). Menjadi dasar istilah “keluarga sakinah” dalam program bimbingan KUA."
+  },
+  {
+   "nama": "Saksi nikah",
+   "sumber": "KHI Pasal 24–25",
+   "id": "Dua orang yang menyaksikan akad nikah. Syaratnya laki-laki muslim, adil, baligh, berakal sehat (tidak terganggu ingatan), serta tidak tuna rungu atau tuli."
+  },
+  {
+   "nama": "Ta'liq talak",
+   "sumber": "KHI Pasal 45–46",
+   "id": "Janji suami yang dibacakan setelah akad nikah. Bila suami melanggar janji itu dan istri tidak rela, istri dapat mengadukannya ke Pengadilan Agama. Membacanya tidak wajib, dan talak tidak jatuh dengan sendirinya."
+  },
+  {
+   "nama": "Taukil wali (bil kitabah)",
+   "sumber": "Layanan KUA",
+   "id": "Penunjukan wakil oleh wali nasab untuk menikahkan mempelai perempuan karena wali berhalangan hadir. “Bil kitabah” berarti taukil dilakukan secara tertulis."
+  },
+  {
+   "nama": "Wali 'adhal",
+   "sumber": "KHI Pasal 23",
+   "id": "Wali nasab yang enggan atau menolak menikahkan calon istri tanpa alasan yang dibenarkan syariat. Perkaranya diajukan ke Pengadilan Agama; bila wali dinyatakan 'adhal, pernikahan dapat dilangsungkan dengan wali hakim."
+  },
+  {
+   "nama": "Wali hakim",
+   "sumber": "KHI Pasal 23",
+   "id": "Wali yang bertindak atas nama pemerintah (Kepala KUA atau penghulu yang ditunjuk) bila wali nasab tidak ada, tidak dapat dihadirkan, tidak diketahui tempat tinggalnya, atau menolak ('adhal). Untuk wali yang menolak, wali hakim baru bertindak setelah ada putusan Pengadilan Agama."
+  },
+  {
+   "nama": "Walimah",
+   "sumber": "Sunnah",
+   "id": "Jamuan atau perayaan setelah akad nikah sebagai bentuk syukur dan pemberitahuan pernikahan kepada masyarakat. Hukumnya sunnah."
+  },
+  {
+   "nama": "Wali nasab",
+   "sumber": "KHI Pasal 21",
+   "id": "Wali dari pihak keluarga laki-laki calon istri karena hubungan darah. Urutannya: ayah dan kakek (garis lurus ke atas), lalu saudara laki-laki kandung atau seayah, kemudian paman, dan seterusnya; yang lebih dekat didahulukan."
+  }
+ ]
+}
 ];
 
 /* ===== AKHIR DATA ===== */
@@ -1926,14 +2161,15 @@ setInterval(() => { if (!jeda && !matchMedia("(prefers-reduced-motion: reduce)")
 slide(0);
 
 /* kartu layanan */
-const tautan = CONFIG.tautan.filter(t => t.url).map(t => {
+const tautan = CONFIG.tautan.filter(t => t.url || t.pilihan).map(t => {
+  if (t.pilihan) return `<button class="kartu" data-survei style="font:inherit;color:inherit"><span class="lingkar">${ikon(t.ikon)}</span><b>${esc(t.nama)}</b><span class="lencana">${t.pilihan.length} survei</span></button>`;
   const href = t.url === "WA" ? waUrl : t.url;
   return `<a class="kartu" href="${esc(href)}" target="_blank" rel="noopener"><span class="lingkar">${ikon(t.ikon)}</span><b>${esc(t.nama)}</b></a>`;
 }).join("");
 $("#grid").innerHTML = tautan + KELOMPOK.map((k,i) =>
   `<button class="kartu" data-k="${i}" style="font:inherit;color:inherit"><span class="lingkar">${ikon(k.ikon)}</span><b>${esc(k.nama).replace("/","/<wbr>")}</b>${k.haji ? "" : `<span class="lencana">${k.item.length} ${k.tautan ? "alat" : "layanan"}</span>`}</button>`).join("")
   + `<button class="kartu" data-pegawai style="font:inherit;color:inherit"><span class="lingkar">${ikon("users")}</span><b>Data Pegawai</b><span class="lencana">${PEGAWAI.reduce((a,g)=>a+g.nama.length,0)} pegawai</span></button>`
-  + `<button class="kartu" data-buku style="font:inherit;color:inherit"><span class="lingkar">${ikon("buku")}</span><b>Buku Saku Pernikahan</b><span class="lencana">${BUKU.reduce((a,t)=>a+t.item.length,0)} bacaan</span></button>`;
+  + `<button class="kartu" data-buku style="font:inherit;color:inherit"><span class="lingkar">${ikon("buku")}</span><b>Buku Saku Pernikahan</b><span class="lencana">${BUKU.reduce((a,t)=>a+(t.kamus?0:t.item.length),0)} bacaan · ${BUKU.reduce((a,t)=>a+(t.kamus?t.item.length:0),0)} istilah</span></button>`;
 
 const dlg = $("#dlg");
 const itemHtml = l => `<div class="it"><h4>${esc(l.nama)}</h4><p>${esc(l.info)}</p>
@@ -2032,6 +2268,13 @@ function bukaGrup(gi){
   dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
 }
 $("#dlgIsi").addEventListener("click", e => { if (e.target.closest("[data-tutup]")) dlg.close(); });
+function bukaSurvei(){
+  const t = CONFIG.tautan.find(x => x.pilihan);
+  $("#dlgJudul").textContent = "Survei Layanan";
+  $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon(t.ikon)}</span><div><b>Survei Layanan</b><small>${t.pilihan.length} survei tersedia</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
+    + t.pilihan.map((l,i) => `<a class="or" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><span class="tx"><b>${esc(l.nama)}</b><span class="ds">${esc(l.info)}</span></span><span class="pj" aria-hidden="true">${ikon("luar")}</span></a>`).join("");
+  dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
+}
 function bukaPegawai(){
   $("#dlgJudul").textContent = "Data Pegawai";
   const n = PEGAWAI.reduce((a,g)=>a+g.nama.length,0);
@@ -2261,11 +2504,11 @@ const FONT_ARAB = [
 ];
 function bukaBuku(){
   $("#dlgJudul").textContent = "Buku Saku Pernikahan";
-  const n = BUKU.reduce((a,t)=>a+t.item.length,0);
-  $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("buku")}</span><div><b>Buku Saku Pernikahan</b><small>Doa, hikmah, khutbah, dan akad · ${n} bacaan</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
+  const n = BUKU.reduce((a,t)=>a+(t.kamus?0:t.item.length),0), ni = BUKU.reduce((a,t)=>a+(t.kamus?t.item.length:0),0);
+  $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("buku")}</span><div><b>Buku Saku Pernikahan</b><small>Doa, khutbah, akad, dan istilah · ${n} bacaan, ${ni} istilah</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
     + `<div class="bk" style="--arfs:${bukuFs}rem;--arff:${FONT_ARAB[bukuFf][1].replace(/"/g, "&quot;")}"><div class="bk-tabs" role="tablist">${BUKU.map((t,ti) => `<button type="button" role="tab" data-tab="${ti}" aria-selected="${ti === 0}">${esc(t.tab)}</button>`).join("")}</div>`
     + `<div class="bk-fs"><span>Huruf Arab</span><select data-ff aria-label="Jenis huruf Arab">${FONT_ARAB.map((f,i) => `<option value="${i}"${i === bukuFf ? " selected" : ""}>${f[0]}</option>`).join("")}</select><button type="button" data-fs="-1" aria-label="Perkecil">A−</button><button type="button" data-fs="1" aria-label="Perbesar">A+</button></div>`
-    + BUKU.map((t,ti) => `<div class="bk-p" data-p="${ti}"${ti ? " hidden" : ""}>${t.item.map((b,bi) => `<details class="bk-i"><summary><span>${esc(b.nama)}<small>${esc(b.sumber)}</small></span></summary><div class="bk-b">${(b.bagian || [b]).map(x => `${x.ar ? `<div class="bk-ar" lang="ar" dir="rtl">${esc(x.ar)}</div>` : ""}<p class="bk-id">${esc(x.id).replace(/\n/g, "<br>")}</p>`).join("")}<button type="button" class="bk-sl" data-salin="${ti}-${bi}">Salin</button></div></details>`).join("")}</div>`).join("")
+    + BUKU.map((t,ti) => `<div class="bk-p" data-p="${ti}"${ti ? " hidden" : ""}>${t.kamus ? `<div class="bk-cari"><input type="search" data-cari placeholder="Cari istilah…" aria-label="Cari istilah" autocomplete="off"></div><p class="bk-kosong" hidden>Istilah tidak ditemukan.</p>` : ""}${t.item.map((b,bi) => `<details class="bk-i"><summary><span>${esc(b.nama)}<small>${esc(b.sumber)}</small></span></summary><div class="bk-b">${(b.bagian || [b]).map(x => `${x.ar ? `<div class="bk-ar" lang="ar" dir="rtl">${esc(x.ar)}</div>` : ""}<p class="bk-id">${esc(x.id).replace(/\n/g, "<br>")}</p>`).join("")}<button type="button" class="bk-sl" data-salin="${ti}-${bi}">Salin</button></div></details>`).join("")}</div>`).join("")
     + `</div>`;
   dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
 }
@@ -2274,11 +2517,29 @@ $("#dlgIsi").addEventListener("change", e => {
   bukuFf = +e.target.value;
   const w = $("#dlgIsi .bk"); if (w) w.style.setProperty("--arff", FONT_ARAB[bukuFf][1]);
 });
+const normCari = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’`´ʻ\-]/g, "");
+$("#dlgIsi").addEventListener("input", e => {
+  if (!e.target.matches("[data-cari]")) return;
+  const p = e.target.closest(".bk-p"), q = normCari(e.target.value).trim().split(/\s+/).filter(Boolean);
+  let ada = 0;
+  const daftar = [...p.querySelectorAll("details.bk-i")]; daftar.forEach((d, i) => { if (d.dataset.i === undefined) d.dataset.i = i; });
+  daftar.forEach(d => {
+    const nama = normCari(d.querySelector("summary span").firstChild.textContent);
+    d._cocok = q.every(k => normCari(d.textContent).includes(k)); d._nama = q.length > 0 && q.every(k => nama.includes(k));
+  });
+  /* yang namanya cocok ditaruh paling atas, sisanya mengikuti urutan abjad */
+  daftar.sort((a, b) => (b._nama - a._nama) || (a.dataset.i - b.dataset.i)).forEach(d => {
+    p.appendChild(d); d.hidden = !d._cocok; if (d._cocok) ada++;
+    d.open = !!q.length && d._cocok && ada <= 2;
+  });
+  const k = p.querySelector(".bk-kosong"); if (k) k.hidden = ada > 0;
+});
 $("#dlgIsi").addEventListener("click", e => {
   const tb = e.target.closest("[data-tab]");
   if (tb) {
     document.querySelectorAll("#dlgIsi [data-tab]").forEach(x => x.setAttribute("aria-selected", x === tb));
     document.querySelectorAll("#dlgIsi [data-p]").forEach(x => x.hidden = x.dataset.p !== tb.dataset.tab);
+    const bf = $("#dlgIsi .bk-fs"); if (bf) bf.hidden = !!BUKU[+tb.dataset.tab].kamus;
     return;
   }
   const fb = e.target.closest("[data-fs]");
@@ -2296,7 +2557,7 @@ $("#dlgIsi").addEventListener("click", e => {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(teks).then(ok, cadangan); else cadangan();
   }
 });
-$("#grid").addEventListener("click", e => { if (e.target.closest("[data-pegawai]")) return bukaPegawai(); if (e.target.closest("[data-buku]")) return bukaBuku(); const b = e.target.closest("[data-k]"); if (!b) return; bukaGrup(+b.dataset.k); });
+$("#grid").addEventListener("click", e => { if (e.target.closest("[data-survei]")) return bukaSurvei(); if (e.target.closest("[data-pegawai]")) return bukaPegawai(); if (e.target.closest("[data-buku]")) return bukaBuku(); const b = e.target.closest("[data-k]"); if (!b) return; bukaGrup(+b.dataset.k); });
 $("#cariForm").addEventListener("submit", e => {
   e.preventDefault(); const q = $("#cari").value.trim().toLowerCase();
   const hasil = KELOMPOK.flatMap((k,gi) => k.item.map((l,ii) => ({...l, gi, ii}))).filter(l => (l.nama + " " + l.info).toLowerCase().includes(q));
@@ -2558,6 +2819,144 @@ function setKol(n){
 }
 $("#kol2").onclick = () => setKol("2"); $("#kol3").onclick = () => setKol("3");
 { let kv = "2"; try { kv = localStorage.getItem("kolLayanan") === "3" ? "3" : "2"; } catch (e) {} setKol(kv); }
+</script>
+<script>
+/* REKAP PERNIKAHAN: hanya angka, jangan isi nama/NIK/alamat.
+   Tambah bulan baru dengan menyalin blok "2026-02". Isbat nikah tidak dihitung. */
+(() => {
+const REKAP = {
+  "2026-01": {
+    kantor: 25, luar: 51,
+    desa: {"Ampel":9,"Dukuh Dempok":9,"Glundengan":16,"Kesilir":12,"Lojejer":16,"Tamansari":7,"Tanjung Rejo":7},
+    usia: {"Di bawah 19": [0, 0], "19–21": [4, 23], "22–35": [55, 43], "Di atas 35": [17, 10]},
+    status: {"Belum Kawin":[58,57],"Cerai Hidup":[12,16],"Cerai Mati":[6,3]},
+    pendidikan: {"SD ke bawah":[2,1],"SMP":[11,8],"SMA":[58,59],"D3":[1,0],"D4/S1":[4,8]}
+  },
+  "2026-02": {
+    kantor: 13, luar: 15,
+    desa: {"Ampel":2,"Dukuh Dempok":3,"Glundengan":3,"Kesilir":5,"Lojejer":7,"Tamansari":3,"Tanjung Rejo":5},
+    usia: {"Di bawah 19": [0, 1], "19–21": [3, 3], "22–35": [19, 19], "Di atas 35": [6, 5]},
+    status: {"Belum Kawin":[19,14],"Cerai Hidup":[7,12],"Cerai Mati":[2,2]},
+    pendidikan: {"SD ke bawah":[3,2],"SMP":[7,5],"SMA":[15,17],"D4/S1":[3,4]}
+  }
+};
+const REKAP_URL = ""; /* isi dengan URL aplikasi web Apps Script (berakhiran /exec) */
+/*HITUNG-AWAL*/
+const DESA_WULUHAN = [["AMPEL","Ampel"],["DUKUHDEMPOK","Dukuh Dempok"],["DUKUH DEMPOK","Dukuh Dempok"],["GLUNDENGAN","Glundengan"],["KESILIR","Kesilir"],["LOJEJER","Lojejer"],["TAMANSARI","Tamansari"],["TANJUNGREJO","Tanjung Rejo"],["TANJUNG REJO","Tanjung Rejo"],["TANJUNGRREJO","Tanjung Rejo"]];
+function desaDari(a){ a = String(a||"").toUpperCase(); if (a.indexOf("WULUHAN") < 0) return undefined;
+  let d = "", p = -1; DESA_WULUHAN.forEach(([k,v]) => { const i = a.lastIndexOf(k); if (i > p) { p = i; d = v; } }); return d; }
+function judul(s){ return String(s||"").toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).trim() || "Lainnya"; }
+function pend(s){ s = String(s||"").toUpperCase();
+  if (/SLTP/.test(s)) return "SMP"; if (/SLTA/.test(s)) return "SMA";
+  if (/DIPLOMA IV|STRATA I\b/.test(s)) return "D4/S1"; if (/DIPLOMA III|AKADEMI/.test(s)) return "D3";
+  if (/DIPLOMA I|DIPLOMA II/.test(s)) return "D1/D2"; if (/STRATA II|STRATA III/.test(s)) return "S2/S3";
+  if (/SD|SEKOLAH/.test(s)) return "SD ke bawah"; return "Lainnya"; }
+function bulanDari(rows){ const c = {}; rows.forEach(x => { const m = String(x["Tanggal Nikah"]).match(/(\d{2})[-\/](\d{2})[-\/](\d{4})/);
+  if (m && !String(x["Tanggal Isbat"]).trim()) { const k = m[3]+"-"+m[2]; c[k] = (c[k]||0)+1; } });
+  return Object.keys(c).sort((a,b) => c[b]-c[a])[0] || ""; }
+/* Aturan: isbat tidak dihitung; akad di KUA bila Tempat Nikah memuat "PAHLAWAN" (Jl. Pahlawan 85);
+   desa = desa istri bila istri dari Wuluhan, lalu desa suami, lalu lokasi akad. */
+function hitungRekap(rows){
+  const r = rows.filter(x => String(x["Nama Suami"]||"").trim() && !String(x["Tanggal Isbat"]||"").trim());
+  const o = {kantor:0, luar:0, desa:{},
+    usia:{"Di bawah 19":[0,0],"19–21":[0,0],"22–35":[0,0],"Di atas 35":[0,0]},
+    status:{"Belum Kawin":[0,0],"Cerai Hidup":[0,0],"Cerai Mati":[0,0]},
+    pendidikan:{"SD ke bawah":[0,0],"SMP":[0,0],"SMA":[0,0],"D4/S1":[0,0]}};
+  const tambah = (m,k,i) => { (m[k] = m[k] || [0,0])[i]++; };
+  r.forEach(x => {
+    if (String(x["Tempat Nikah"]||"").toUpperCase().indexOf("PAHLAWAN") >= 0) o.kantor++; else o.luar++;
+    const di = desaDari(x["Alamat Istri"]), ds = desaDari(x["Alamat Suami"]), dt = desaDari(x["Tempat Nikah"]);
+    const d = (di !== undefined ? di : ds !== undefined ? ds : dt) || "Lainnya"; o.desa[d] = (o.desa[d]||0)+1;
+    [["Suami",0],["Istri",1]].forEach(([p,i]) => { const u = Number(x["Usia "+p]);
+      tambah(o.usia, u<19 ? "Di bawah 19" : u<=21 ? "19–21" : u<=35 ? "22–35" : "Di atas 35", i);
+      tambah(o.status, judul(x["Status "+p]), i); tambah(o.pendidikan, pend(x["Pendidikan "+p]), i); });
+  });
+  return {rekap:o, jumlah:r.length};
+}
+/*HITUNG-AKHIR*/
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const BLN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const el = id => document.getElementById(id);
+function gambar(){
+const kunci = Object.keys(REKAP).sort(), akhir = kunci[kunci.length-1], thn = akhir.slice(0,4);
+const jml = d => d.kantor + d.luar;
+const nama = k => BLN[+k.slice(5)-1] + " " + k.slice(0,4);
+const data = BLN.map((_,i) => REKAP[thn + "-" + String(i+1).padStart(2,"0")]);
+const maks = Math.max(...data.map(d => d ? jml(d) : 0), 1);
+el("stTahun").textContent = "Pernikahan per bulan " + thn;
+el("stBln").innerHTML = data.map((d,i) => d ? `<div title="${BLN[i]}: ${jml(d)} pernikahan">${jml(d)}<i style="height:${jml(d)/maks*85}%"></i></div>` : `<div title="${BLN[i]}: belum ada data"></div>`).join("");
+el("stNama").innerHTML = BLN.map(b => `<span>${b.slice(0,3)}</span>`).join("");
+const baris = (label, nilai, max) => `<div class="st-r"><span>${label}</span><div>${nilai.map((v,i) => `<div class="st-b" title="${label}${nilai.length>1 ? (i ? ", istri" : ", suami") : ""}: ${v}"><i class="${i ? "pr" : ""}" style="width:${v/max*85}%"></i>${v}</div>`).join("")}</div></div>`;
+const kartu = (judul, obj, pasangan) => {
+  const isi = Object.entries(obj).map(([k,v]) => [k, [].concat(v)]);
+  if (!pasangan) isi.sort((a,b) => b[1][0]-a[1][0]);
+  const max = Math.max(...isi.flatMap(x => x[1]), 1);
+  return `<div class="st-k"><h3>${judul}</h3>${pasangan ? '<div class="st-leg"><span><i></i>Suami</span><span><i class="pr"></i>Istri</span></div>' : ""}${isi.map(([k,v]) => baris(k,v,max)).join("")}</div>`;
+};
+function tampil(k){
+  const d = REKAP[k];
+  el("stKet").textContent = "Rekap " + nama(k) + ", tidak termasuk isbat nikah.";
+  el("stAngka").innerHTML = [[jml(d),"Pernikahan"],[d.kantor,"Akad di KUA"],[d.luar,"Akad di luar KUA"]].map(([n,t]) => `<div class="st-k"><b>${n}</b><span>${t}</span></div>`).join("");
+  el("stDetail").innerHTML = kartu("Per desa", d.desa) + kartu("Usia (tahun)", d.usia, true) + kartu("Pendidikan", d.pendidikan, true) + kartu("Status perkawinan", d.status, true);
+}
+el("stPilih").innerHTML = kunci.map(k => `<option value="${k}">${nama(k)}</option>`).join("");
+el("stPilih").value = akhir;
+el("stPilih").onchange = e => tampil(e.target.value);
+tampil(akhir);
+}
+gambar();
+const geser = el("stGeser"), tab = [...el("stTab").children];
+const tandai = () => { const i = Math.round(geser.scrollLeft / (geser.clientWidth + 12)); tab.forEach((t,n) => t.setAttribute("aria-pressed", n === i)); };
+tab.forEach((t,n) => t.onclick = () => geser.scrollTo({left: n * (geser.clientWidth + 12), behavior: "smooth"}));
+geser.addEventListener("scroll", tandai, {passive:true});
+tandai();
+
+const adm = {hasil:null, token:""}, msg = t => { el("admMsg").textContent = t; }, info = t => { el("admStInfo").textContent = t; };
+const kirim = async o => (await fetch(REKAP_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(o)})).json();
+const simpanTok = t => { try { t ? localStorage.setItem("kuaAdmin", t) : localStorage.removeItem("kuaAdmin"); } catch (e) {} };
+const modeAdmin = on => { el("admStat").hidden = !on; el("admLbl").textContent = on ? "Keluar admin" : "Admin"; };
+const sah = (k, d) => /^\d{4}-(0[1-9]|1[0-2])$/.test(k) && d && Number.isFinite(d.kantor) && Number.isFinite(d.luar) && d.desa && d.usia && d.status && d.pendidikan;
+if (REKAP_URL) fetch(REKAP_URL).then(r => r.json()).then(j => { if (!j.ok) return; let ada = false;
+  Object.keys(j.rekap).forEach(k => { if (sah(k, j.rekap[k])) { REKAP[k] = j.rekap[k]; ada = true; } }); if (ada) gambar(); }).catch(() => {});
+/* masuk otomatis bila token tersimpan masih berlaku */
+try { adm.token = localStorage.getItem("kuaAdmin") || ""; } catch (e) {}
+if (adm.token && REKAP_URL) kirim({aksi:"cek", token:adm.token}).then(j => { if (j.ok) modeAdmin(true); else if (j.sesi === false) { adm.token = ""; simpanTok(""); } }).catch(() => {});
+const keluarAdmin = () => { if (adm.token) kirim({aksi:"keluar", token:adm.token}).catch(() => {}); adm.token = ""; simpanTok(""); modeAdmin(false); };
+el("admBtn").onclick = () => { const pn = document.getElementById("panel"); if (pn) pn.classList.remove("buka");
+  ["aks","bbSetelan"].forEach(i => { const b = document.getElementById(i); if (b) b.setAttribute("aria-expanded", "false"); });
+  if (!el("admStat").hidden) { if (confirm("Keluar dari mode admin?")) keluarAdmin(); return; }
+  msg(REKAP_URL ? "Masukkan kata sandi admin." : "Portal belum tersambung ke Sheets (REKAP_URL masih kosong)."); el("admPin").value = ""; el("admDlg").showModal(); };
+el("admTutup").onclick = () => el("admDlg").close();
+el("admPin").onkeydown = e => { if (e.key === "Enter") el("admMasuk").click(); };
+el("admMasuk").onclick = async () => {
+  if (!REKAP_URL) return; msg("Memeriksa…");
+  try { const j = await kirim({aksi:"masuk", pin:el("admPin").value});
+    if (!j.ok) return msg(j.pesan);
+    adm.token = j.token; simpanTok(j.token); el("admPin").value = ""; el("admDlg").close(); modeAdmin(true);
+    el("admStat").scrollIntoView({behavior:"smooth", block:"center"});
+  } catch (err) { msg("Gagal menghubungi Sheets: " + err.message); } };
+el("admFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; info("Membaca file…"); adm.hasil = null;
+  try {
+    if (!window.XLSX) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = ok; sc.onerror = () => no(new Error("Pustaka Excel gagal dimuat. Periksa internet.")); document.head.appendChild(sc); });
+    const wb = XLSX.read(await f.arrayBuffer()), rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {raw:false, defval:""});
+    if (!rows.length || !("Nama Suami" in rows[0])) throw new Error("Kolom \"Nama Suami\" tidak ditemukan. Pastikan ini file laporan peristiwa nikah.");
+    adm.hasil = hitungRekap(rows); el("admBulan").value = bulanDari(rows);
+    const r = adm.hasil.rekap, lain = (r.desa["Lainnya"] || 0) + ((r.pendidikan["Lainnya"] || [0,0]).reduce((a,b) => a+b, 0));
+    info(adm.hasil.jumlah + " pernikahan (isbat tidak dihitung): " + r.kantor + " di KUA, " + r.luar + " di luar KUA." + (lain ? " Perhatian: ada " + lain + " data yang tidak terbaca ke kategori (Lainnya)." : "") + " Periksa bulan, lalu kirim.");
+  } catch (err) { info(err.message); } };
+el("admKirim").onclick = async () => {
+  const bulan = el("admBulan").value;
+  if (!adm.hasil) return info("Pilih file Excel dulu.");
+  if (!/^\d{4}-\d{2}$/.test(bulan)) return info("Isi bulan rekap.");
+  if (REKAP[bulan] && !confirm("Rekap " + nama(bulan) + " sudah ada. Timpa dengan data baru?")) return;
+  info("Mengirim…");
+  try { const j = await kirim({aksi:"unggah", token:adm.token, bulan, rekap:adm.hasil.rekap});
+    if (!j.ok) { if (j.sesi === false) { adm.token = ""; simpanTok(""); modeAdmin(false); } return info("Gagal: " + j.pesan); }
+    REKAP[bulan] = adm.hasil.rekap; gambar(); el("stPilih").value = bulan; el("stPilih").dispatchEvent(new Event("change"));
+    info("Tersimpan: rekap " + nama(bulan) + ".");
+  } catch (err) { info("Gagal mengirim: " + err.message); } };
+})();
 </script>
 </body>
 </html>
