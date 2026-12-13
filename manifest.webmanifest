@@ -1,38 +1,20 @@
 {
-  "name": "Portal Layanan KUA Wuluhan",
-  "short_name": "KUA Wuluhan",
-  "description": "Portal layanan KUA Kecamatan Wuluhan, Kabupaten Jember",
+  "name": "PUNAKAWAN",
+  "short_name": "PUNAKAWAN",
+  "description": "Pusat Layanan KUA Wuluhan",
   "lang": "id",
-  "start_url": "./",
+  "dir": "ltr",
+  "start_url": "./index.html",
   "scope": "./",
+  "id": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f3a23",
+  "background_color": "#0a5a26",
   "theme_color": "#0f3a23",
+  "categories": ["government", "utilities"],
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
