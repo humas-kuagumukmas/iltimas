@@ -233,7 +233,7 @@ dialog::backdrop{background:rgba(52,128,84,.42);-webkit-backdrop-filter:blur(7px
 .panel .brs{display:flex;gap:6px;margin-bottom:10px}
 .panel button[aria-pressed="true"]{background:var(--hj);color:#fff;border-color:var(--hj);font-weight:700}
 .kolom-opsi .brs{margin-bottom:0}
-.pasang-opsi{margin-top:12px}.pasang-opsi .brs{margin-bottom:6px}.pasang-info{margin:0;font-size:.78rem;line-height:1.45;color:var(--redup)}.panel button[disabled]{opacity:.65;cursor:default}
+.pasang-opsi{margin-top:12px}.pasang-opsi .brs{margin-bottom:6px}.panel button[disabled]{opacity:.65;cursor:default}
 @media(min-width:760px){.kolom-opsi{display:none}}
 @media(max-width:759px){
   html[data-kol="3"] #grid{grid-template-columns:repeat(3,1fr);gap:10px}
@@ -300,6 +300,32 @@ ol.req .ur{display:block;color:var(--redup);font-size:.92rem;margin-top:4px}
 .gj{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center}
 .gj .i{width:18px;height:18px}
 .pg li{gap:14px;padding:9px 0}.gj{width:64px;height:64px}.gj .i{width:34px;height:34px}
+/* Kode QR portal */
+.qr-w{padding:6px 18px 20px;text-align:center}
+.qr-k{background:#fff;border-radius:16px;padding:10px;width:min(100%,280px);margin:6px auto 12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.qr-k svg{display:block;width:100%;height:auto}
+.qr-w label{display:block;text-align:left;font-weight:700;font-size:.88rem;margin:4px 0 6px}
+.qr-w input{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;padding:10px 12px;border-radius:12px;border:1px solid var(--garis);background:var(--bg);color:var(--teks)}
+.qr-w .kb-btn{margin-top:12px}
+.qr-s{margin:8px 0 0;font-size:.82rem;line-height:1.5;color:var(--redup);text-align:left;min-height:1.2em}
+/* Arah Kiblat */
+.kib{padding:4px 18px 20px;text-align:center}
+.kb-d{width:min(100%,300px);margin:4px auto 0;display:block;touch-action:none}
+.kb-d .ring{fill:none;stroke:var(--garis);stroke-width:3;transition:stroke .2s}
+.kb-d .tk{stroke:var(--redup);stroke-width:1.5}
+.kb-d .hr{fill:var(--teks);font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.kb-d .hr.u{fill:#d9534f}
+.kb-d .jr{fill:var(--hj)}.kb-d .pt{fill:var(--kartu);stroke:var(--hj);stroke-width:3}
+.kib.ok .ring{stroke:var(--hj);stroke-width:6}
+.kb-st{margin:8px 0 2px;font-weight:800;font-size:1.1rem;min-height:1.5em}
+.kib.ok .kb-st{color:var(--hj)}
+.kb-ang{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.kb-ang div{border:1px solid var(--garis);border-radius:12px;padding:8px 4px;font-size:.78rem;color:var(--redup)}
+.kb-ang b{display:block;font-size:1.25rem;color:var(--teks);font-variant-numeric:tabular-nums}
+.kb-btn{display:flex;gap:8px;margin:10px 0 6px}
+.kb-btn button{flex:1;font:inherit;font-weight:700;padding:11px 8px;border-radius:12px;border:1px solid var(--hj);background:transparent;color:var(--hj);cursor:pointer}
+.kb-btn button.utama{background:var(--hj);color:var(--kartu)}
+.kb-n{margin:6px 0 0;font-size:.8rem;line-height:1.5;color:var(--redup);text-align:left}
 /* Buku Saku Pernikahan */
 .bk-tabs{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--garis)}
 .bk-tabs button{flex:1;font:inherit;font-weight:700;padding:10px 8px;border-radius:12px;border:1px solid var(--garis);background:var(--kartu);color:var(--teks);cursor:pointer}
@@ -337,6 +363,8 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
 <symbol id="s-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/></symbol>
 <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></symbol>
 <symbol id="s-tangan" viewBox="0 0 24 24"><path d="M12 11c-1.2-2.4-4.5-1.8-4.5.8 0 2 4.5 4.7 4.5 4.7s4.5-2.700 4.500-4.700c0-2.600-3.300-3.200-4.500-.8zM2 16h3v5H2zM5 18l5 2h6l5-3a1.500 1.500 0 0 0-1.800-2.300L16 16"/></symbol>
+<symbol id="s-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v3M14 21h3M21 21h0"/></symbol>
+<symbol id="s-kompas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></symbol>
 <symbol id="s-buku" viewBox="0 0 24 24"><path d="M4 5.500C6.500 4.500 9.500 4.500 12 6c2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/></symbol>
 <symbol id="s-bukunikah" viewBox="0 0 24 24"><defs><g id="gBN" fill="currentColor" stroke="none"><circle cx="12" cy="7.9" r="1.1"/><path d="M10.4 9.7h3.2v4.1c0 1.2-.9 1.9-1.6 2.2-.7-.3-1.6-1-1.6-2.2zM10.4 9.8 4.9 8.6l.8 1.6-1 .6 1.2.8-.5 1.3 1.5.4-.2 1.2 3.7-1.1zM13.6 9.8l5.5-1.2-.8 1.6 1 .6-1.2.8.5 1.3-1.5.4.2 1.2-3.7-1.1zM10.9 16.2 12 18.8l1.1-2.6z"/></g>
 <mask id="mBN" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><rect x="11.6" y="3.6" width="9.8" height="16.8" rx="1.6" fill="#000" stroke="#000" style="stroke-width:1.6" transform="rotate(5 16.5 12)"/></mask></defs>
@@ -464,7 +492,7 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
   <div class="pasang-opsi">
     <b>Aplikasi</b>
     <div class="brs"><button id="pasang" type="button">Pasang aplikasi</button></div>
-    <p class="pasang-info" id="pasangInfo" aria-live="polite"></p>
+    <div class="brs"><button id="qrBtn" type="button">Kode QR portal</button></div>
   </div>
 </div>
 <nav class="bbar" id="bbar" aria-label="Menu bawah">
@@ -1247,9 +1275,11 @@ const CONFIG = {
   nama: "KUA Kecamatan Wuluhan",
   induk: "Kemenag Kab. Jember",
   alamat: "Jl. Pahlawan No. 85 Dukuhdempok, Wuluhan, Jember",
-  telepon: "0822-2818-6878",
+  telepon: "0877-5397-1809",
   email: "kua.wuluhan@gmail.com",
-  wa: "6282228186878",
+  wa: "6287753971809",
+  /* Alamat portal untuk kode QR. Kosongkan agar otomatis memakai alamat halaman ini; isi bila ingin alamat lain, misalnya "https://kuawuluhan.example/". */
+  urlPortal: "",
   maps: "https://maps.app.goo.gl/ZK6FtU3D7MZTVFm69",
   sosmed: [
     {nama:"Instagram", url:"https://www.instagram.com/kua_wuluhan_jember"},
@@ -1531,7 +1561,9 @@ const KELOMPOK = [
     {nama:"Kalkulator Waris (Faraidh)", ik:"hitung", pendek:"Kalkulator Waris", ringkas:"Hitung bagian faraidh", dalam:"#/waris", label:"Buka Kalkulator Waris",
      info:"Hitung pembagian harta waris menurut mazhab Syafi’i atau KHI: asal masalah, aul, radd, dan bagian tiap ahli waris. Alat bantu hitung; penetapan resmi oleh Pengadilan Agama."},
     {nama:"Kalkulator Zakat", ik:"uang", pendek:"Kalkulator Zakat", ringkas:"Hitung zakat dan nisab", dalam:"#/zakat", label:"Buka Kalkulator Zakat",
-     info:"Hitung zakat pertanian, perdagangan, emas dan perak, profesi, tanaman produktif, dan peternakan lengkap dengan nisabnya. Harga emas bisa disesuaikan dengan harga terbaru."}
+     info:"Hitung zakat pertanian, perdagangan, emas dan perak, profesi, tanaman produktif, dan peternakan lengkap dengan nisabnya. Harga emas bisa disesuaikan dengan harga terbaru."},
+    {nama:"Arah Kiblat", ik:"kompas", pendek:"Arah Kiblat", ringkas:"Kompas dan derajat kiblat", dalam:"#/kiblat", label:"Buka Arah Kiblat",
+     info:"Kompas arah kiblat dengan sensor HP, lengkap dengan derajat arah kiblat dari Wuluhan atau dari lokasi Anda."}
   ]}
 ];
 
@@ -2008,6 +2040,217 @@ function bukaPegawai(){
   dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
 }
 
+
+/* ===== Arah Kiblat ===== */
+const KAABAH = {lat: 21.4225, lng: 39.8262};
+const ANGIN = ["utara","utara-timur laut","timur laut","timur-timur laut","timur","timur-tenggara","tenggara","selatan-tenggara","selatan","selatan-barat daya","barat daya","barat-barat daya","barat","barat-barat laut","barat laut","utara-barat laut"];
+function hitungKiblat(lat, lng){
+  const r = Math.PI / 180, p = lat * r, k = KAABAH.lat * r, d = (KAABAH.lng - lng) * r;
+  return (Math.atan2(Math.sin(d), Math.cos(p) * Math.tan(k) - Math.sin(p) * Math.cos(d)) / r + 360) % 360;
+}
+const kb = {q: 0, h: 0, t: 0, on: false, dapat: false, ok: false, raf: 0, timer: 0, fn: []};
+const kbSel = a => $("#dlgIsi " + a);
+function kbTeks(){
+  const d = ((kb.q - kb.h + 540) % 360) - 180, ok = Math.abs(d) <= 4;
+  kbSel(".kb-h").textContent = Math.round(kb.h) + "°";
+  kbSel(".kb-s").textContent = kb.dapat ? (Math.abs(d) < 1 ? "0°" : (d > 0 ? "+" : "−") + Math.round(Math.abs(d)) + "°") : "–";
+  if (kb.dapat) kbSel(".kb-st").textContent = ok ? "Anda menghadap kiblat ✓" : (d > 0 ? "Putar HP ke kanan" : "Putar HP ke kiri");
+  if (ok !== kb.ok) { kb.ok = ok; kbSel(".kib").classList.toggle("ok", ok); if (ok && navigator.vibrate) navigator.vibrate(40); }
+}
+function kbGambar(){ kbSel(".kb-dial").setAttribute("transform", "rotate(" + (-kb.h).toFixed(1) + " 150 150)"); }
+function kbLoop(){
+  if (!kb.on) return;
+  const d = ((kb.t - kb.h + 540) % 360) - 180;
+  kb.h = (kb.h + d * 0.25 + 360) % 360;
+  kbGambar(); kbTeks();
+  kb.raf = requestAnimationFrame(kbLoop);
+}
+function stopKiblat(){
+  kb.on = false; cancelAnimationFrame(kb.raf); clearTimeout(kb.timer);
+  kb.fn.forEach(f => removeEventListener(f[0], f[1], true)); kb.fn = [];
+}
+dlg.addEventListener("close", stopKiblat);
+function kbPasang(q){
+  kb.q = q;
+  kbSel(".kb-q").textContent = q.toFixed(1).replace(".", ",") + "°";
+  kbSel(".kb-ket").textContent = ANGIN[Math.round(q / 22.5) % 16];
+  kbSel(".kb-mk").setAttribute("transform", "rotate(" + q.toFixed(1) + " 150 150)");
+  kbTeks();
+}
+async function mulaiKompas(){
+  const st = kbSel(".kb-st");
+  stopKiblat(); kb.dapat = false;
+  try {
+    if (iOS && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+      if (await DeviceOrientationEvent.requestPermission() !== "granted") { st.textContent = "Izin sensor ditolak. Izinkan akses gerakan di pengaturan browser."; return; }
+    }
+  } catch (_) { st.textContent = "Sensor tidak dapat diaktifkan."; return; }
+  const terima = h => { kb.t = (h % 360 + 360) % 360; if (!kb.dapat) { kb.dapat = true; kb.h = kb.t; } };
+  const abs = e => { if (e.alpha != null) terima(360 - e.alpha); };
+  const ios = e => { if (e.webkitCompassHeading != null) terima(e.webkitCompassHeading); else if (e.absolute && e.alpha != null) terima(360 - e.alpha); };
+  addEventListener("deviceorientationabsolute", abs, true); addEventListener("deviceorientation", ios, true);
+  kb.fn = [["deviceorientationabsolute", abs], ["deviceorientation", ios]];
+  kb.on = true; kb.raf = requestAnimationFrame(kbLoop);
+  st.textContent = "Mengaktifkan kompas…";
+  kb.timer = setTimeout(() => { if (!kb.dapat) { st.textContent = "Sensor kompas tidak tersedia di perangkat ini. Gunakan derajat arah kiblat di bawah dengan kompas lain."; kb.on = false; } }, 2500);
+}
+function kbLokasi(){
+  const st = kbSel(".kb-st"), lk = kbSel(".kb-lok");
+  if (!navigator.geolocation) { lk.textContent = "Lokasi tidak tersedia di perangkat ini."; return; }
+  lk.textContent = "Mencari lokasi…";
+  navigator.geolocation.getCurrentPosition(
+    pos => { kbPasang(hitungKiblat(pos.coords.latitude, pos.coords.longitude)); lk.textContent = "Dihitung dari lokasi Anda saat ini."; },
+    () => { lk.textContent = "Lokasi tidak diizinkan. Tetap memakai titik KUA Wuluhan."; },
+    {enableHighAccuracy: true, timeout: 12000, maximumAge: 60000});
+}
+function bukaKiblat(){
+  let tik = "";
+  for (let a = 0; a < 360; a += 10) tik += `<line class="tk" x1="150" y1="${a % 30 ? 32 : 28}" x2="150" y2="38" transform="rotate(${a} 150 150)"${a % 30 ? "" : ' style="stroke-width:2.5"'}/>`;
+  const hrf = [["U", 0, 1], ["T", 90, 0], ["S", 180, 0], ["B", 270, 0]].map(([t, a, u]) => {
+    const r = a * Math.PI / 180; return `<text class="hr${u ? " u" : ""}" x="${(150 + 90 * Math.sin(r)).toFixed(1)}" y="${(150 - 90 * Math.cos(r)).toFixed(1)}">${t}</text>`; }).join("");
+  $("#dlgJudul").textContent = "Arah Kiblat";
+  $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("kompas")}</span><div><b>Arah Kiblat</b><small>Kompas dan derajat dari Wuluhan</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
+    + `<div class="kib"><svg class="kb-d" viewBox="0 0 300 300" role="img" aria-label="Kompas arah kiblat">`
+    + `<g class="kb-dial"><circle class="ring" cx="150" cy="150" r="118"/>${tik}${hrf}`
+    + `<g class="kb-mk"><line x1="150" y1="150" x2="150" y2="46" stroke="#e0b038" stroke-width="2.5" stroke-dasharray="5 5"/><rect x="138" y="12" width="24" height="24" rx="3" fill="#1c1c1c" stroke="#e0b038" stroke-width="2"/><rect x="138" y="19" width="24" height="5" fill="#e0b038"/></g></g>`
+    + `<polygon class="jr" points="150,80 160,150 150,142 140,150"/><circle class="pt" cx="150" cy="150" r="7"/></svg>`
+    + `<div class="kb-st" aria-live="polite">Tekan “Aktifkan kompas”</div>`
+    + `<div class="kb-ang"><div>Arah kiblat<b class="kb-q">–</b><span class="kb-ket"></span></div><div>Arah HP<b class="kb-h">–</b>selisih <span class="kb-s">–</span></div></div>`
+    + `<div class="kb-btn"><button type="button" class="utama" data-kb="mulai">Aktifkan kompas</button><button type="button" data-kb="lokasi">Pakai lokasi saya</button></div>`
+    + `<p class="kb-n kb-lok">Dihitung dari titik KUA Wuluhan.</p>`
+    + `<p class="kb-n">Panah hijau menunjuk ke arah atas HP. Putar HP sampai ikon Ka'bah tepat di atas panah. Letakkan HP mendatar, jauhkan dari logam dan magnet, dan gerakkan membentuk angka 8 bila arahnya terasa melenceng. Hasil sensor berupa perkiraan, sehingga untuk penentuan resmi sebaiknya mengacu pada pengukuran arah kiblat dari Kemenag.</p></div>`;
+  kb.h = 0; kb.t = 0; kb.dapat = false; kb.ok = false;
+  kbPasang(hitungKiblat(LAT, LNG)); kbGambar();
+  dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
+}
+$("#dlgIsi").addEventListener("click", e => {
+  const b = e.target.closest("[data-kb]"); if (!b) return;
+  if (b.dataset.kb === "mulai") mulaiKompas(); else kbLokasi();
+});
+
+
+/* ===== Kode QR portal (pembuat QR sendiri, tanpa internet; mode byte, koreksi galat M, versi 1-10) ===== */
+function qrMatriks(teks){
+  const data = Array.from(new TextEncoder().encode(teks));
+  const ECC = [0,10,16,26,18,24,16,18,22,22,26], BLK = [0,1,1,1,2,2,4,4,4,5,5];
+  const mentah = v => { const na = v > 1 ? Math.floor(v / 7) + 2 : 0; return (16 * v + 128) * v + 64 - (v >= 2 ? (25 * na - 10) * na - 55 : 0) - (v >= 7 ? 36 : 0); };
+  const kapData = v => Math.floor(mentah(v) / 8) - ECC[v] * BLK[v];
+  let ver = 1;
+  for (; ver <= 10; ver++) if (4 + (ver < 10 ? 8 : 16) + data.length * 8 <= kapData(ver) * 8) break;
+  if (ver > 10) return null;
+  const size = ver * 4 + 17, bits = [];
+  const taruh = (n, len) => { for (let i = len - 1; i >= 0; i--) bits.push((n >>> i) & 1); };
+  taruh(4, 4); taruh(data.length, ver < 10 ? 8 : 16); data.forEach(b => taruh(b, 8));
+  taruh(0, Math.min(4, kapData(ver) * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let pad = 0xEC; bits.length < kapData(ver) * 8; pad ^= 0xEC ^ 0x11) taruh(pad, 8);
+  const kw = []; for (let i = 0; i < bits.length; i += 8) kw.push(parseInt(bits.slice(i, i + 8).join(""), 2));
+  /* Reed-Solomon */
+  const kali = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const n = ECC[ver], pembagi = new Array(n).fill(0); pembagi[n - 1] = 1;
+  for (let i = 0, akar = 1; i < n; i++) { for (let j = 0; j < n; j++) { pembagi[j] = kali(pembagi[j], akar); if (j + 1 < n) pembagi[j] ^= pembagi[j + 1]; } akar = kali(akar, 2); }
+  const sisa = d => { const r = new Array(n).fill(0); d.forEach(b => { const f = b ^ r.shift(); r.push(0); pembagi.forEach((c, i) => r[i] ^= kali(c, f)); }); return r; };
+  const nb = BLK[ver], raw = Math.floor(mentah(ver) / 8), pendek = nb - raw % nb, lenPendek = Math.floor(raw / nb);
+  const blok = []; for (let i = 0, k = 0; i < nb; i++) { const d = kw.slice(k, k + lenPendek - n + (i < pendek ? 0 : 1)); k += d.length; const e = sisa(d); if (i < pendek) d.push(0); blok.push(d.concat(e)); }
+  const akhir = []; for (let i = 0; i < blok[0].length; i++) blok.forEach((b, j) => { if (i !== lenPendek - n || j >= pendek) akhir.push(b[i]); });
+  /* kerangka */
+  const m = Array.from({length: size}, () => new Array(size).fill(false)), fn = Array.from({length: size}, () => new Array(size).fill(false));
+  const set = (x, y, v) => { m[y][x] = v; fn[y][x] = true; };
+  for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, Math.max(Math.abs(dx), Math.abs(dy)) !== 2 && Math.max(Math.abs(dx), Math.abs(dy)) !== 4); } };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  const na = ver > 1 ? Math.floor(ver / 7) + 2 : 0, pos = [];
+  if (na) { const step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2; pos.push(6); for (let p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p); }
+  pos.forEach((cy, i) => pos.forEach((cx, j) => { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
+  const formatBit = mask => {
+    const d = mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    const b = ((d << 10) | r) ^ 0x5412, bit = i => ((b >>> i) & 1) !== 0;
+    for (let i = 0; i <= 5; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+    for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i)); set(8, size - 8, true);
+  };
+  formatBit(0);
+  if (ver >= 7) { let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (ver << 12) | r; for (let i = 0; i < 18; i++) { const v = ((b >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, v); set(c, a, v); } }
+  /* tempatkan data */
+  for (let i = 0, kanan = size - 1; kanan >= 1; kanan -= 2) { if (kanan === 6) kanan = 5; for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) { const x = kanan - j, y = ((kanan + 1) & 2) === 0 ? size - 1 - v : v; if (!fn[y][x] && i < akhir.length * 8) { m[y][x] = ((akhir[i >>> 3] >>> (7 - (i & 7))) & 1) !== 0; i++; } } }
+  const topeng = k => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { if (fn[y][x]) continue; const t = [(x + y) % 2 === 0, y % 2 === 0, x % 3 === 0, (x + y) % 3 === 0, (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, x * y % 2 + x * y % 3 === 0, (x * y % 2 + x * y % 3) % 2 === 0, ((x + y) % 2 + x * y % 3) % 2 === 0][k]; if (t) m[y][x] = !m[y][x]; } };
+  const nilai = () => {
+    let h = 0;
+    const baris = (get) => { for (let a = 0; a < size; a++) { let run = 1; for (let b = 1; b < size; b++) { if (get(a, b) === get(a, b - 1)) { run++; if (run === 5) h += 3; else if (run > 5) h++; } else run = 1; } } };
+    baris((a, b) => m[a][b]); baris((a, b) => m[b][a]);
+    let gelap = 0; for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { if (m[y][x]) gelap++; if (x && y && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x] && m[y][x] === m[y - 1][x - 1]) h += 3; }
+    return h + (Math.ceil(Math.abs(gelap * 20 - size * size * 10) / (size * size)) - 1) * 10;
+  };
+  let terbaik = 0, skor = Infinity;
+  for (let k = 0; k < 8; k++) { topeng(k); formatBit(k); const sk = nilai(); if (sk < skor) { skor = sk; terbaik = k; } topeng(k); }
+  topeng(terbaik); formatBit(terbaik);
+  return m;
+}
+function qrSvg(m, tepi = 4){
+  const n = m.length + tepi * 2; let d = "";
+  m.forEach((r, y) => r.forEach((v, x) => { if (v) d += `M${x + tepi} ${y + tepi}h1v1h-1z`; }));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="Kode QR portal"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+function qrGambar(ctx, m, x0, y0, ukuran){
+  const sel = ukuran / m.length; ctx.fillStyle = "#000";
+  m.forEach((r, y) => r.forEach((v, x) => { if (v) ctx.fillRect(Math.round(x0 + x * sel), Math.round(y0 + y * sel), Math.ceil(sel), Math.ceil(sel)); }));
+}
+const urlPortal = () => (CONFIG.urlPortal || (location.origin + location.pathname.replace(/index\.html$/, ""))).trim();
+function unduhKanvas(kv, nama){
+  kv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nama; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, "image/png");
+}
+function qrKanvas(m, ukuran){
+  const tepi = 4, kv = document.createElement("canvas"); kv.width = kv.height = ukuran;
+  const c = kv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, ukuran, ukuran);
+  const sel = ukuran / (m.length + tepi * 2); qrGambar(c, m, sel * tepi, sel * tepi, sel * m.length); return kv;
+}
+async function posterKanvas(m, url){
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1240, H = 1754, kv = document.createElement("canvas"); kv.width = W; kv.height = H;
+  const c = kv.getContext("2d"), fam = '"Plus Jakarta Sans", system-ui, Arial, sans-serif';
+  c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#0f3a23"; c.fillRect(0, 0, W, 330);
+  const logo = document.querySelector(".merek img");
+  if (logo && logo.complete && logo.naturalWidth) { const h = 190, w = h * logo.naturalWidth / logo.naturalHeight; c.drawImage(logo, 110, 70, w, h); }
+  c.fillStyle = "#fff"; c.textAlign = "left"; c.textBaseline = "alphabetic";
+  c.font = `800 62px ${fam}`; c.fillText(CONFIG.nama, 360, 175);
+  c.fillStyle = "#e9c24d"; c.font = `600 40px ${fam}`; c.fillText(CONFIG.induk, 360, 235);
+  c.textAlign = "center"; c.fillStyle = "#0f3a23"; c.font = `800 86px ${fam}`; c.fillText("Layanan KUA", W / 2, 510);
+  c.fillText("di Genggaman Anda", W / 2, 610);
+  const q = 680, qx = (W - q) / 2, qy = 705;
+  c.fillStyle = "#fff"; c.strokeStyle = "#0f3a23"; c.lineWidth = 10; c.beginPath(); c.roundRect(qx - 40, qy - 40, q + 80, q + 80, 36); c.fill(); c.stroke();
+  const tepi = 4, sel = q / (m.length + tepi * 2); qrGambar(c, m, qx + sel * tepi, qy + sel * tepi, sel * m.length);
+  c.fillStyle = "#0f3a23"; c.font = `800 62px ${fam}`; c.fillText("Pindai untuk membuka portal", W / 2, 1525);
+  c.fillStyle = "#444"; c.font = `500 40px ${fam}`; c.fillText("Persyaratan layanan  •  Jadwal sholat  •  Kalender  •  Kiblat", W / 2, 1590);
+  c.fillStyle = "#0f3a23"; c.fillRect(0, H - 120, W, 120);
+  c.fillStyle = "#fff"; c.font = `600 36px ${fam}`; let u = url.replace(/^https?:\/\//, ""); while (c.measureText(u).width > W - 160 && u.length > 8) u = u.slice(0, -2); c.fillText(u === url.replace(/^https?:\/\//, "") ? u : u + "…", W / 2, H - 50);
+  return kv;
+}
+function bukaQR(){
+  $("#dlgJudul").textContent = "Kode QR Portal";
+  $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("qr")}</span><div><b>Kode QR Portal</b><small>Untuk poster, spanduk, atau dibagikan</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
+    + `<div class="qr-w"><div class="qr-k" id="qrBox"></div><label for="qrUrl">Alamat portal</label><input id="qrUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="${esc(urlPortal())}">`
+    + `<div class="kb-btn"><button type="button" class="utama" data-qr="png">Unduh QR</button><button type="button" data-qr="poster">Unduh poster</button></div>`
+    + `<p class="qr-s" id="qrCat"></p></div>`;
+  qrSegar();
+  dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
+}
+function qrSegar(){
+  const u = $("#qrUrl").value.trim(), m = u ? qrMatriks(u) : null, cat = $("#qrCat");
+  $("#qrBox").innerHTML = m ? qrSvg(m) : "";
+  $("#dlgIsi").querySelectorAll("[data-qr]").forEach(b => b.disabled = !m);
+  cat.textContent = !u ? "Isi alamat portal lebih dulu."
+    : !m ? "Alamat terlalu panjang untuk kode QR ini (maksimal sekitar 210 karakter)."
+    : /^file:/.test(u) ? "Alamat ini hanya berlaku di perangkat Anda. Ganti dengan alamat portal yang sebenarnya (https://…) sebelum dicetak."
+    : "Uji dulu dengan memindai memakai kamera HP sebelum dicetak.";
+}
+$("#dlgIsi").addEventListener("input", e => { if (e.target.id === "qrUrl") qrSegar(); });
+$("#dlgIsi").addEventListener("click", async e => {
+  const b = e.target.closest("[data-qr]"); if (!b) return;
+  const u = $("#qrUrl").value.trim(), m = qrMatriks(u); if (!m) return;
+  if (b.dataset.qr === "png") unduhKanvas(qrKanvas(m, 1200), "kode-qr-portal-kua-wuluhan.png");
+  else unduhKanvas(await posterKanvas(m, u), "poster-qr-portal-kua-wuluhan.png");
+});
+$("#qrBtn").onclick = () => { if (typeof bbTutupPanel === "function") bbTutupPanel(); bukaQR(); };
+
 let bukuFs = 1.7, bukuFf = 0;
 /* Pilihan font Arab: [nama tampil, daftar font]. Font yang tidak ada di perangkat otomatis diganti font berikutnya. */
 const FONT_ARAB = [
@@ -2187,6 +2430,12 @@ function route(){
     if (dlg.open) dlg.close();
     bukaKalender(); return;
   }
+  if (location.hash === "#/kiblat") {
+    history.replaceState(null, "", location.pathname + location.search);
+    $("#detail").hidden = true; $("#atas").hidden = false; $("#pbar").hidden = false;
+    if (dlg.open) dlg.close();
+    bukaKiblat(); return;
+  }
   const m = location.hash.match(/^#\/d\/(\d+)-(\d+)$/), k = m && KELOMPOK[+m[1]], l = k && k.item[+m[2]];
   if (l && l.dalam) { location.hash = l.dalam; return; }
   if (l && k.haji) {
@@ -2261,18 +2510,18 @@ let tundaPasang = null;
 const sudahPasang = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 function aturPasang(){
-  const b = $("#pasang"), info = $("#pasangInfo");
-  if (sudahPasang()) { b.textContent = "Sudah terpasang"; b.disabled = true; info.textContent = "Aplikasi sudah berjalan dari layar utama dan bisa dibuka tanpa sinyal."; return; }
-  b.disabled = false; b.textContent = "Pasang aplikasi";
-  info.textContent = tundaPasang ? "Pasang ke layar utama agar terbuka cepat, termasuk saat sinyal lemah."
-    : iOS ? "Di iPhone: ketuk tombol Bagikan di Safari, lalu pilih Tambah ke Layar Utama."
-    : "Jika tombol tidak memunculkan jendela pasang, buka menu browser lalu pilih Instal aplikasi atau Tambahkan ke layar utama.";
+  const b = $("#pasang");
+  if (sudahPasang()) { b.textContent = "Sudah terinstall"; b.disabled = true; return; }
+  b.disabled = false; b.textContent = "Install aplikasi";
 }
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); tundaPasang = e; aturPasang(); });
 addEventListener("appinstalled", () => { tundaPasang = null; aturPasang(); });
 $("#pasang").onclick = async () => {
-  if (tundaPasang) { tundaPasang.prompt(); try { await tundaPasang.userChoice; } catch (_) {} tundaPasang = null; aturPasang(); }
-  else $("#pasangInfo").style.color = "var(--hj)";
+  const b = $("#pasang");
+  if (tundaPasang) { tundaPasang.prompt(); try { await tundaPasang.userChoice; } catch (_) {} tundaPasang = null; aturPasang(); return; }
+  /* browser belum menyediakan jendela install: tampilkan petunjuk singkat sebentar di tombol */
+  b.textContent = iOS ? "Bagikan → Tambah ke Layar Utama" : "Menu browser → Install aplikasi";
+  setTimeout(aturPasang, 4500);
 };
 aturPasang();
 /* bar menu bawah (HP) */
