@@ -401,17 +401,17 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
 .st-b i{height:12px;background:var(--lk);border-radius:0 4px 4px 0}.st-b i.pr{background:var(--pr)}
 .st-leg{display:flex;gap:16px;font-size:.8rem;color:var(--redup)}
 .st-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--lk);margin-right:6px}.st-leg i.pr{background:var(--pr)}
-#admDlg label,.adm-st label{display:block;margin:10px 0}#admDlg input,.adm-st input{font:inherit;color:var(--teks);background:var(--bg);border:1px solid var(--garis);border-radius:8px;padding:8px 10px;max-width:100%;box-sizing:border-box}
+#admDlg label,#tplDlg label,.adm-st label{display:block;margin:10px 0}#admDlg input,#tplDlg input,.adm-st input{font:inherit;color:var(--teks);background:var(--bg);border:1px solid var(--garis);border-radius:8px;padding:8px 10px;max-width:100%;box-sizing:border-box}
 #admDlg input[type=password],.adm-st input[type=month]{width:100%}
 .adm-prev{margin:10px 0;padding:10px 12px;border:1px dashed var(--garis);border-radius:10px;font-size:.85rem;line-height:1.5}.adm-prev b{display:block;margin-top:6px}.adm-prev .tmp{color:#b45309;font-weight:600}
 .adm-warn{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);font-size:.85rem;line-height:1.5}
 .sembunyi{opacity:.5;outline:2px dashed #b45309;outline-offset:-2px}
 #grid [hidden],#statistik[hidden],#kontak[hidden],a[href="#kontak"][hidden]{display:none!important}
-.adm-st .tg,.adm-st h4{text-align:left}.adm-st .tg{display:flex;align-items:center;gap:8px;margin:6px 0}.adm-st .tg input{width:18px;height:18px;padding:0;flex:none}
+#tplDlg .tg,#tplDlg h4{text-align:left}#tplDlg .tg{display:flex;align-items:center;gap:8px;margin:6px 0}#tplDlg .tg input{width:18px;height:18px;padding:0;flex:none}
 .tg-g{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--garis)}.tg-g button{font:inherit;font-size:.78rem;border:0;background:none;color:var(--redup);cursor:pointer;padding:4px}
-.tg-i{padding:0 0 6px 26px}.tg-i.mati{opacity:.45}.tg-i .tg{margin:3px 0;font-size:.88rem}.adm-st h4{margin:14px 0 2px;font-size:.88rem;color:var(--redup)}
+.tg-i{padding:0 0 6px 26px}.tg-i.mati{opacity:.45}.tg-i .tg{margin:3px 0;font-size:.88rem}#tplDlg h4{margin:14px 0 2px;font-size:.88rem;color:var(--redup)}
 .adm-h{margin:16px 0 0!important}.adm-daf{list-style:none;margin:6px 0 0;padding:0}.adm-daf li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--garis);font-size:.9rem}.adm-daf small{color:var(--redup)}.adm-daf button{font:inherit;font-size:.8rem;border:1px solid var(--garis);background:var(--bg);color:var(--teks);border-radius:8px;padding:4px 10px;cursor:pointer}
-#admDlg .st-ket,.adm-st .st-ket{margin:0 0 12px}.adm-st{margin-top:14px;background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:14px}.adm-st h3{margin:0 0 6px;font-size:1rem}#admKirim,#admMasuk,#admTplSimpan{width:100%;border:0;border-radius:12px;padding:12px;background:var(--hj);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+#admDlg .st-ket,#tplDlg .st-ket,.adm-st .st-ket{margin:0 0 12px}.adm-st{margin-top:14px;background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:14px}.adm-st h3{margin:0 0 6px;font-size:1rem}#admKirim,#admMasuk,#admTplSimpan{width:100%;border:0;border-radius:12px;padding:12px;background:var(--hj);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
 .panel .adm-opsi{margin-top:12px;padding-top:10px;border-top:1px solid var(--garis)}.panel .adm-opsi button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-weight:700}
 .panel .adm-opsi .i{width:18px;height:18px}
 </style>
@@ -533,11 +533,6 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
         <div class="adm-warn" id="admWarn" hidden></div>
         <h3 class="adm-h">Rekap tersimpan</h3>
         <ul class="adm-daf" id="admDaf"></ul>
-        <h3 class="adm-h">Tampilan publik</h3>
-        <p class="st-ket">Hilangkan centang untuk menyembunyikan dari publik. Admin tetap melihat semuanya (diberi garis putus-putus).</p>
-        <div id="admTpl"></div>
-        <button type="button" id="admTplSimpan">Simpan tampilan</button>
-        <p class="st-ket" id="admTplInfo"></p>
       </div>
     </section>
 
@@ -586,6 +581,7 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
     <div class="brs"><button id="pasang" type="button">Pasang aplikasi</button></div>
     <div class="brs"><button id="qrBtn" type="button">Kode QR portal</button></div>
   </div>
+  <div class="adm-opsi" id="tplOpsi" hidden><button id="tplBtn" type="button"><svg class="i"><use href="#s-alat"/></svg><span>Tampilan publik</span></button></div>
   <div class="adm-opsi"><button id="admBtn" type="button"><svg class="i"><use href="#s-masuk"/></svg><span id="admLbl">Admin</span></button></div>
 </div>
 <dialog id="admDlg" aria-labelledby="admJudul">
@@ -594,6 +590,15 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
     <p class="st-ket" id="admMsg"></p>
     <label>Kata sandi admin <input type="password" id="admPin" autocomplete="off"></label>
     <button type="button" id="admMasuk">Masuk</button>
+  </div>
+</dialog>
+<dialog id="tplDlg" aria-labelledby="tplJudul">
+  <div class="dh"><h3 id="tplJudul">Tampilan publik</h3><button id="tplTutup" type="button" aria-label="Tutup"><svg class="i"><use href="#s-x"/></svg></button></div>
+  <div class="db">
+    <p class="st-ket">Hilangkan centang untuk menyembunyikan dari publik. Admin tetap melihat semuanya (diberi garis putus-putus).</p>
+    <div id="admTpl"></div>
+    <button type="button" id="admTplSimpan">Simpan tampilan</button>
+    <p class="st-ket" id="admTplInfo"></p>
   </div>
 </dialog>
 <nav class="bbar" id="bbar" aria-label="Menu bawah">
@@ -2976,7 +2981,7 @@ const HAPUS_AKTIF = true; /* butuh aksi "hapus" di Apps Script */
 const adm = {hasil:null, token:""}, msg = t => { el("admMsg").textContent = t; }, info = t => { el("admStInfo").textContent = t; };
 const kirim = async o => (await fetch(REKAP_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(o)})).json();
 const simpanTok = t => { try { t ? localStorage.setItem("kuaAdmin", t) : localStorage.removeItem("kuaAdmin"); } catch (e) {} };
-const modeAdmin = on => { el("admStat").hidden = !on; el("admLbl").textContent = on ? "Keluar admin" : "Admin"; TAMPIL.admin = on; terapkanTampil(); if (on) { daftar(); panelTampil(); } };
+const modeAdmin = on => { el("admStat").hidden = !on; el("admLbl").textContent = on ? "Keluar admin" : "Admin"; TAMPIL.admin = on; el("tplOpsi").hidden = !on; terapkanTampil(); if (on) daftar(); };
 /* data lama di Sheets memakai ejaan "Dukuh Dempok"/"Tanjung Rejo": disamakan saat dimuat */
 const NAMA_DESA = {"Dukuh Dempok":"Dukuhdempok","Tanjung Rejo":"Tanjungrejo"};
 const rapi = d => { const o = {}; Object.keys(d.desa).forEach(k => { const n = NAMA_DESA[k] || k; o[n] = (o[n] || 0) + d.desa[k]; }); d.desa = o; return d; };
@@ -3002,13 +3007,15 @@ function panelTampil(){
     + (k.haji ? "" : `<div class="tg-i${hid(idG(k)) ? " mati" : ""}" hidden>${k.item.map(l => cb(idI(k,l), esc(l.nama))).join("")}</div>`) + "</div>").join("");
   el("admTpl").innerHTML = `<h4>Bagian halaman</h4>${cb("s:statistik", "Statistik pernikahan")}${cb("s:kontak", "Kontak dan lokasi")}<h4>Kartu di beranda</h4>${kartu}<h4>Kelompok layanan (ketuk panah untuk memilih per layanan)</h4>${kel}`;
 }
+el("tplBtn").onclick = () => { panelTampil(); el("admTplInfo").textContent = ""; el("tplDlg").showModal(); };
+el("tplTutup").onclick = () => el("tplDlg").close();
 el("admTpl").onclick = e => { const b = e.target.closest("[data-buka]"); if (b) { const n = b.parentNode.nextElementSibling; n.hidden = !n.hidden; } };
 el("admTpl").onchange = e => { const i = e.target; if (i.dataset.id && i.dataset.id.startsWith("g:")) { const n = i.closest(".tg-g").nextElementSibling; if (n) n.classList.toggle("mati", !i.checked); } };
 el("admTplSimpan").onclick = async () => {
   const sb = [...el("admTpl").querySelectorAll("input[data-id]")].filter(i => !i.checked).map(i => i.dataset.id), ti = t => { el("admTplInfo").textContent = t; };
   ti("Menyimpan…");
   try { const j = await kirim({aksi:"simpanTampilan", token:adm.token, sembunyi:sb});
-    if (!j.ok) { if (j.sesi === false) { adm.token = ""; simpanTok(""); modeAdmin(false); } return ti("Gagal: " + j.pesan); }
+    if (!j.ok) { if (j.sesi === false) { adm.token = ""; simpanTok(""); modeAdmin(false); el("tplDlg").close(); } return ti("Gagal: " + j.pesan); }
     TAMPIL.sembunyi = new Set(sb); simpanCache(); terapkanTampil(); ti("Tersimpan: " + sb.length + " item disembunyikan dari publik.");
   } catch (err) { ti("Gagal menyimpan: " + err.message); } };
 
