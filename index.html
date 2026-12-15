@@ -3186,11 +3186,14 @@ function bacaPeserta(t){
     const [s1, ...r] = b.split("&"); return {s:s1.trim(), i:r.join("&").trim(), t:"", as:"", ai:""}; }); }
 async function imporAbsensi(f){
   if (!window.XLSX) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = ok; sc.onerror = () => no(new Error("Pustaka Excel gagal dimuat (cek koneksi).")); document.head.appendChild(sc); });
-  const wb = XLSX.read(await f.arrayBuffer(), {cellDates:true}), rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, raw:true, defval:""});
-  const h = rows.findIndex(r => r.some(c => /NAMA/i.test(String(c))) && r.some(c => /TGL.*NIKAH/i.test(String(c))));
-  if (h < 0) throw new Error("Judul kolom (TGL NIKAH, NAMA, ALAMAT) tidak ditemukan.");
-  const kol = re => rows[h].findIndex(c => re.test(String(c))), cT = kol(/TGL.*NIKAH/i), cN = kol(/NAMA/i), cA = kol(/ALAMAT/i);
-  const org = rows.slice(h + 1).filter(r => String(r[cN] || "").trim()).map(r => ({n:String(r[cN]).trim().replace(/\s+/g, " "), a:cA >= 0 ? String(r[cA] || "").trim().replace(/\s+/g, " ") : "", t:tglIso(r[cT])}));
+  const wb = XLSX.read(await f.arrayBuffer(), {cellDates:true}); let rows = [], h = -1, ada = [];
+  for (const nm of wb.SheetNames) { rows = XLSX.utils.sheet_to_json(wb.Sheets[nm], {header:1, raw:true, defval:""});
+    h = rows.slice(0, 40).findIndex(r => r.some(c => /\bNAMA\b/i.test(String(c)))); if (h >= 0) break; ada.push(...rows.slice(0, 8).flat().map(c => String(c).trim()).filter(Boolean).slice(0, 6)); }
+  if (h < 0) throw new Error("Kolom NAMA tidak ditemukan. Teks di awal file: " + ada.slice(0, 8).join(" / "));
+  const kol = re => rows[h].findIndex(c => re.test(String(c))), cN = kol(/\bNAMA\b/i), cA = kol(/ALAMAT/i);
+  let cT = kol(/NIKAH/i); if (cT < 0) cT = rows[h].findIndex(c => /TGL|TANGGAL/i.test(String(c)) && !/LAHIR/i.test(String(c)));
+  const org = rows.slice(h + 1).filter(r => String(r[cN] || "").trim() && !/^\s*(NO|NAMA)\b/i.test(String(r[cN]))).map(r => ({n:String(r[cN]).trim().replace(/\s+/g, " "), a:cA >= 0 ? String(r[cA] || "").trim().replace(/\s+/g, " ") : "", t:cT >= 0 ? tglIso(r[cT]) : ""}));
+  if (!org.length) throw new Error("Baris nama tidak ditemukan di bawah judul kolom.");
   const ps = []; for (let i = 0; i < org.length; i += 2) { const a = org[i], b = org[i+1] || {n:"", a:"", t:""}; ps.push({s:a.n, i:b.n, t:a.t || b.t, as:a.a, ai:b.a}); }
   const jd = rows.slice(0, h).map(r => r.join(" ")).join(" ").match(/(\d{1,2})\s+(JANUARI|FEBRUARI|MARET|APRIL|MEI|JUNI|JULI|AGUSTUS|SEPTEMBER|OKTOBER|NOVEMBER|DESEMBER)\s+(\d{4})/i);
   return {ps, tgl: jd ? `${jd[3]}-${p2(NAMA_BLN.findIndex(x => x.toUpperCase() === jd[2].toUpperCase()) + 1)}-${p2(+jd[1])}` : ""};
