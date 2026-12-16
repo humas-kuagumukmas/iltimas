@@ -62,7 +62,8 @@ nav#menu a{display:block;padding:14px 20px;text-decoration:none;font-weight:600}
 .dr-t b{font-size:1.05rem;font-weight:600}.dr-t small{font-size:.84rem;color:rgba(255,255,255,.62);margin-top:2px}
 .dr-s>.i:last-child{flex:none;opacity:.5;font-size:1.05rem}
 @media(prefers-reduced-motion:reduce){.drawer,.dr-bg{transition:none}}
-@media(min-width:760px){.burger,.drawer,.dr-bg{display:none}nav#menu,nav#menu.buka{display:flex}nav#menu a{border:0;padding:8px 12px;border-radius:8px}nav#menu a{color:#fff}nav#menu a:hover{background:rgba(255,255,255,.14)}}
+/* menu tiga garis dipakai di semua ukuran layar; tautan teks di header disembunyikan */
+nav#menu,nav#menu.buka{display:none!important}
 
 /* bar jadwal sholat */
 .pbar{background:#0f3a23;color:#fff}
@@ -93,6 +94,7 @@ nav#menu a{display:block;padding:14px 20px;text-decoration:none;font-weight:600}
 .gl{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;text-decoration:none;color:#fff;font-weight:600;line-height:1.25;min-height:76px;padding:12px 18px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);cursor:pointer}
 .gl svg{font-size:1.7rem;flex:none}.gl:hover{background:rgba(255,255,255,.22)}
 @media(max-width:420px){.gl{font-size:.9rem;padding:10px 12px;gap:8px}.gl svg{font-size:1.4rem}}
+@media(min-width:900px){.hero .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:56px;align-items:start}.hero .wrap>*{grid-column:1}.hero .badge{justify-self:start}.hero h1{max-width:none}.hero p{max-width:32em}.hero .car{grid-column:2;grid-row:1/span 3;align-self:center;max-width:none;padding:26px 28px}.hero .car h3{font-size:1.25rem}.hero .car p{min-height:6em;font-size:1rem}}
 .car{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);border-radius:26px;padding:20px 22px;max-width:640px}
 .car small{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75);font-size:.78rem}
 .car small svg{color:#6fd694;font-size:1.1rem}
@@ -241,7 +243,7 @@ dialog::backdrop{background:rgba(52,128,84,.42);-webkit-backdrop-filter:blur(7px
 .nh + .tb{margin-top:14px}
 #atas,#detail{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .bbar{display:none}
-@media(max-width:759px){
+@media(min-width:0px){
   #atas,#detail{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
   html .fab{display:none}
   html .panel{bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:45}
@@ -253,6 +255,7 @@ dialog::backdrop{background:rgba(52,128,84,.42);-webkit-backdrop-filter:blur(7px
   .bbar .tengah .bulat{width:60px;height:60px;margin-top:-34px;border-radius:50%;background:var(--emas);color:#0f3a23;border:4px solid #0f3a23;box-shadow:0 6px 14px rgba(0,0,0,.35);display:grid;place-items:center}
   .bbar .tengah .bulat svg{font-size:1.6rem}
 }
+@media(min-width:760px){.bbar{left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 32px));bottom:calc(14px + env(safe-area-inset-bottom,0px));border-radius:28px;padding-bottom:8px}html .panel{right:max(16px,calc(50% - 312px))}}
 .fc{margin-top:14px!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);opacity:.7!important}
 
 .fab{position:fixed;right:16px;display:grid;gap:12px;bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:25}
