@@ -480,6 +480,13 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
 #pengDlg details{border:1px solid var(--garis);border-radius:14px;margin:10px 0;background:var(--kartu)}#pengDlg summary{cursor:pointer;padding:13px 14px;font-weight:700;list-style:none}#pengDlg summary::after{content:"▾";float:right;color:var(--redup)}#pengDlg details[open] summary::after{content:"▴"}#pengDlg details>div{padding:0 14px 14px}
 #pengDlg h4{margin:16px 0 2px;font-size:.88rem;color:var(--redup)}#pengDlg .pg-r{display:grid;grid-template-columns:1fr 2fr;gap:8px}#pengDlg .pg-j{border-top:1px dashed var(--garis);padding-top:6px;margin-top:8px}
 #pengDlg .pg-h{display:flex;flex-wrap:wrap;gap:4px 10px}#pengDlg .pg-h label{display:flex;align-items:center;gap:4px;margin:4px 0}#pengDlg .pg-h input{width:auto;margin:0}#pengDlg .pg-w{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pengDlg .tg{display:flex;align-items:center;gap:8px}#pengDlg .tg input{width:18px;height:18px;margin:0}
+#pakDlg .pk-p{display:flex;gap:6px;margin:0 0 12px}#pakDlg .pk-p button{flex:1;font:inherit;font-size:.86rem;font-weight:600;border:1px solid var(--garis);background:var(--bg);color:var(--teks);border-radius:10px;padding:8px 4px;cursor:pointer}#pakDlg .pk-p button[aria-pressed=true]{background:var(--hj);color:#fff;border-color:var(--hj)}
+#pakDlg .pk-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}#pakDlg .pk-k div{border:1px solid var(--garis);border-radius:14px;padding:10px 12px;background:var(--bg)}#pakDlg .pk-k b{display:block;font-size:1.5rem;line-height:1.15}#pakDlg .pk-k span{font-size:.78rem;color:var(--redup)}
+#pakDlg h4{margin:16px 0 6px;font-size:.9rem}
+#pakDlg .pk-g{display:flex;align-items:flex-end;gap:2px;height:84px;border-bottom:1px solid var(--garis);padding-top:4px}#pakDlg .pk-g i{flex:1;min-width:1px;background:var(--hj);border-radius:3px 3px 0 0;opacity:.85;min-height:2px}#pakDlg .pk-g i.nol{background:var(--garis);opacity:1}
+#pakDlg .pk-a{display:flex;justify-content:space-between;font-size:.74rem;color:var(--redup);margin-top:3px}
+#pakDlg .pk-r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.86rem;margin:8px 0}#pakDlg .pk-r b{font-weight:600;overflow-wrap:anywhere}#pakDlg .pk-r em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--redup)}#pakDlg .pk-r u{grid-column:1/3;display:block;height:5px;border-radius:3px;background:var(--garis);overflow:hidden;text-decoration:none}#pakDlg .pk-r u s{display:block;height:100%;background:var(--hj);text-decoration:none}
+#pakDlg .pk-i{font-size:.84rem;color:var(--redup);margin:8px 0;line-height:1.5}
 #pengDlg .pg-s{width:100%;border:0;border-radius:12px;padding:11px;margin-top:10px;background:var(--hj);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}#pengDlg .pg-i{margin:8px 0 0;font-size:.85rem;color:var(--redup)}#pengDlg small{color:var(--redup)}
 .sembunyi{opacity:.5;outline:2px dashed #b45309;outline-offset:-2px}
 #grid [hidden],#statistik[hidden],#kontak[hidden],a[href="#kontak"][hidden]{display:none!important}
@@ -662,6 +669,7 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
     <div class="brs"><button id="qrBtn" type="button">Kode QR portal</button></div>
   </div>
   <div class="adm-opsi" id="pengOpsi" hidden><button id="pengBtn" type="button"><svg class="i"><use href="#s-gerigi"/></svg><span>Isi &amp; kontak</span></button></div>
+  <div class="adm-opsi" id="pakOpsi" hidden><button id="pakBtn" type="button"><svg class="i"><use href="#s-chart"/></svg><span>Pemakaian aplikasi</span></button></div>
   <div class="adm-opsi" id="tplOpsi" hidden><button id="tplBtn" type="button"><svg class="i"><use href="#s-alat"/></svg><span>Tampilan publik</span></button></div>
   <div class="adm-opsi"><button id="admBtn" type="button"><svg class="i"><use href="#s-masuk"/></svg><span id="admLbl">Admin</span></button></div>
 </div>
@@ -685,6 +693,10 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
 <dialog id="pengDlg" aria-labelledby="pengJudul">
   <div class="dh"><h3 id="pengJudul">Isi &amp; kontak</h3><button id="pengTutup" type="button" aria-label="Tutup"><svg class="i"><use href="#s-x"/></svg></button></div>
   <div class="db" id="pengIsi"></div>
+</dialog>
+<dialog id="pakDlg" aria-labelledby="pakJudul">
+  <div class="dh"><h3 id="pakJudul">Pemakaian aplikasi</h3><button id="pakTutup" type="button" aria-label="Tutup"><svg class="i"><use href="#s-x"/></svg></button></div>
+  <div class="db" id="pakIsi"></div>
 </dialog>
 <nav class="bbar" id="bbar" aria-label="Menu bawah">
   <a href="#atas" id="bbBeranda" data-bb="beranda"><svg class="i"><use href="#s-beranda"/></svg><span>Beranda</span></a>
@@ -2289,6 +2301,38 @@ $("#jd").onclick = () => { jeda = !jeda; $("#jd").innerHTML = ikon(jeda ? "main"
 setInterval(() => { if (!jeda && !matchMedia("(prefers-reduced-motion: reduce)").matches) slide(si+1); }, 5000);
 slide(0);
 
+/* statistik pemakaian anonim: hanya hitungan layanan/alat yang dibuka (tanpa identitas, tanpa isi isian); tidak dicatat saat admin masuk */
+var CQ = {}, CT = {};
+function catat(k){
+  try {
+    if (localStorage.getItem("kuaAdmin")) return;
+    k = String(k).replace(/[\u0000-\u001f<>]/g, "").slice(0, 82);
+    const n = Date.now(); if (CT[k] && n - CT[k] < 3000) return; CT[k] = n;
+    CQ[k] = (CQ[k] || 0) + 1;
+  } catch (e) {}
+}
+function kirimCatat(){
+  try {
+    const d = CQ; if (!Object.keys(d).length || !window.KUA_URL) return; CQ = {};
+    fetch(window.KUA_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({aksi:"catat", data:d}), keepalive:true})
+      .then(r => r.json()).then(j => { if (!j || !j.ok) throw 0; })
+      .catch(() => { for (const k in d) CQ[k] = (CQ[k] || 0) + d[k]; });
+  } catch (e) {}
+}
+setInterval(kirimCatat, 45000);
+addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") kirimCatat(); });
+addEventListener("pagehide", kirimCatat);
+catat("buka");
+try { const h = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10); if (localStorage.getItem("kuaUnik") !== h) { localStorage.setItem("kuaUnik", h); catat("unik"); } } catch (e) {}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  const h = a.getAttribute("href") || "";
+  if (/^https:\/\/wa\.me\//.test(h)) catat("k:WhatsApp");
+  else if (/^tel:/.test(h)) catat("k:Telepon");
+  else if (a.classList.contains("or") && a.target === "_blank") catat("t:" + ((a.querySelector("b") || {}).textContent || ""));
+  else if (a.target === "_blank" && /^https?:/.test(h)) { try { catat("t:" + new URL(h).hostname); } catch (x) {} }
+});
+
 /* tampilan publik: admin dapat menyembunyikan kartu, layanan, atau bagian halaman (disimpan di Sheets) */
 const TAMPIL = {sembunyi:new Set(), admin:false};
 try { TAMPIL.sembunyi = new Set(JSON.parse(localStorage.getItem("kuaSembunyi") || "[]")); } catch (e) {}
@@ -2391,6 +2435,7 @@ function nkHtml(){
 const dokOf = l => l.dok || (l.syarat || []).map(s => [s, true, ""]);
 function buka(judul, html){ dlg.classList.remove("opsi"); $("#dlgJudul").textContent = judul; $("#dlgIsi").innerHTML = html; dlg.showModal(); dlg.scrollTop = 0; }
 function bukaHaji(){
+  catat("a:Info Haji");
   const h = CONFIG.haji, wa = `https://wa.me/${h.wa}`;
   $("#dlgJudul").textContent = "Info Haji & Umroh";
   $("#dlgIsi").innerHTML = `<div class="oh hjh"><span class="ot">${ikon("kabah")}</span><div><b>Info Haji &amp; Umroh</b><small>Kementerian Haji dan Umrah</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>
@@ -2418,6 +2463,7 @@ function bukaGrup(gi){
 }
 $("#dlgIsi").addEventListener("click", e => { if (e.target.closest("[data-tutup]")) dlg.close(); });
 function bukaSurvei(){
+  catat("a:Survei");
   const t = CONFIG.tautan.find(x => x.pilihan);
   $("#dlgJudul").textContent = "Survei Layanan";
   $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon(t.ikon)}</span><div><b>Survei Layanan</b><small>${t.pilihan.length} survei tersedia</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
@@ -2425,6 +2471,7 @@ function bukaSurvei(){
   dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
 }
 function bukaPegawai(){
+  catat("a:Data Pegawai");
   $("#dlgJudul").textContent = "Data Pegawai";
   const n = PEGAWAI.reduce((a,g)=>a+g.nama.length,0);
   $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("users")}</span><div><b>Data Pegawai</b><small>${n} pegawai</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
@@ -2496,6 +2543,7 @@ function kbLokasi(){
     {enableHighAccuracy: true, timeout: 12000, maximumAge: 60000});
 }
 function bukaKiblat(){
+  catat("a:Arah Kiblat");
   let tik = "";
   for (let a = 0; a < 360; a += 10) tik += `<line class="tk" x1="150" y1="${a % 30 ? 32 : 28}" x2="150" y2="38" transform="rotate(${a} 150 150)"${a % 30 ? "" : ' style="stroke-width:2.5"'}/>`;
   const hrf = [["U", 0, 1], ["T", 90, 0], ["S", 180, 0], ["B", 270, 0]].map(([t, a, u]) => {
@@ -2617,6 +2665,7 @@ async function posterKanvas(m, url){
   return kv;
 }
 function bukaQR(){
+  catat("a:Kode QR");
   $("#dlgJudul").textContent = "Kode QR Portal";
   $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("qr")}</span><div><b>Kode QR Portal</b><small>Untuk poster, spanduk, atau dibagikan</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
     + `<div class="qr-w"><div class="qr-k" id="qrBox"></div><label for="qrUrl">Alamat portal</label><input id="qrUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="${esc(urlPortal())}">`
@@ -2652,6 +2701,7 @@ const FONT_ARAB = [
   ["Arial", '"Arial","Noto Sans Arabic","Noto Naskh Arabic",sans-serif']
 ];
 function bukaBuku(){
+  catat("a:Buku Saku");
   $("#dlgJudul").textContent = "Buku Saku Pernikahan";
   const n = BUKU.reduce((a,t)=>a+(t.kamus?0:t.item.length),0), ni = BUKU.reduce((a,t)=>a+(t.kamus?t.item.length:0),0);
   $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("buku")}</span><div><b>Buku Saku Pernikahan</b><small>Doa, khutbah, akad, dan istilah · ${n} bacaan, ${ni} istilah</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
@@ -2801,6 +2851,7 @@ function klHtml(){
   return h;
 }
 function bukaKalender(){
+  catat("a:Kalender");
   const n = new Date(); kl.y = n.getFullYear(); kl.m = n.getMonth(); kl.s = {y:kl.y, m:kl.m, d:n.getDate()};
   $("#dlgJudul").textContent = "Kalender";
   $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("kalender")}</span><div><b>Kalender</b><small>Masehi, Hijriyah, dan pasaran</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div><div class="kl" id="klBox">${klHtml()}</div>`;
@@ -2832,7 +2883,7 @@ $("#dlgIsi").addEventListener("change", e => {
 
 /* halaman detail layanan (gaya BERSINAR) */
 function route(){
-  if (ALAT[location.hash]) { if (dlg.open) dlg.close(); tampilAlat(location.hash); return; }
+  if (ALAT[location.hash]) { catat("a:" + (location.hash === "#/waris" ? "Kalkulator Waris" : "Kalkulator Zakat")); if (dlg.open) dlg.close(); tampilAlat(location.hash); return; }
   tampilAlat(null);
   if (location.hash === "#/kalender") {
     history.replaceState(null, "", location.pathname + location.search);
@@ -2856,6 +2907,7 @@ function route(){
     bukaHaji(); return;
   }
   if (l) {
+    catat("l:" + k.nama + " › " + l.nama);
     if (dlg.open) dlg.close();
     const dok = dokOf(l); if (l.klas) nk = {}; if (l.varian) { pv = null; curL = l; }
     $("#dIsi").innerHTML = `<button type="button" class="kembali" data-kembali>← Kembali</button><nav class="crumb" aria-label="Jejak halaman"><a href="#atas">Beranda</a><span class="sp">›</span><a href="#layanan">${esc(k.nama.replace(/^Layanan /,"Layanan ").toUpperCase())}</a><span class="sp">›</span><span>${esc(l.nama)}</span></nav>
@@ -2979,6 +3031,7 @@ $("#kol2").onclick = () => setKol("2"); $("#kol3").onclick = () => setKol("3");
 (() => {
 const REKAP = {}; /* data rekap diambil dari Google Sheets; diunggah lewat mode admin */
 const REKAP_URL = "https://script.google.com/macros/s/AKfycbzvhCFEPRfiB-QnHayF5ES_OE2IYyEj57vErfFO7hFrKVFW1U1zqTrnaCct3fESJhUz/exec"; /* isi dengan URL aplikasi web Apps Script (berakhiran /exec) */
+window.KUA_URL = REKAP_URL; /* dipakai pencatat pemakaian di skrip utama */
 /*HITUNG-AWAL*/
 const DESA_WULUHAN = [["AMPEL","Ampel"],["DUKUHDEMPOK","Dukuhdempok"],["DUKUH DEMPOK","Dukuhdempok"],["GLUNDENGAN","Glundengan"],["KESILIR","Kesilir"],["LOJEJER","Lojejer"],["TAMANSARI","Tamansari"],["TANJUNGREJO","Tanjungrejo"],["TANJUNG REJO","Tanjungrejo"],["TANJUNGRREJO","Tanjungrejo"]];
 function desaDari(a){ a = String(a||"").toUpperCase(); if (a.indexOf("WULUHAN") < 0) return undefined;
@@ -3106,7 +3159,7 @@ const HAPUS_AKTIF = true; /* butuh aksi "hapus" di Apps Script */
 const adm = {hasil:null, token:""}, msg = t => { el("admMsg").textContent = t; }, info = t => { el("admStInfo").textContent = t; };
 const kirim = async o => (await fetch(REKAP_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(o)})).json();
 const simpanTok = t => { try { t ? localStorage.setItem("kuaAdmin", t) : localStorage.removeItem("kuaAdmin"); } catch (e) {} };
-const modeAdmin = on => { el("admStat").hidden = !on; el("admLbl").textContent = on ? "Keluar admin" : "Admin"; TAMPIL.admin = on; el("tplOpsi").hidden = !on; el("pengOpsi").hidden = !on; terapkanTampil(); terapkanUmum(); if (on) daftar(); };
+const modeAdmin = on => { el("admStat").hidden = !on; el("admLbl").textContent = on ? "Keluar admin" : "Admin"; TAMPIL.admin = on; el("tplOpsi").hidden = !on; el("pengOpsi").hidden = !on; el("pakOpsi").hidden = !on; terapkanTampil(); terapkanUmum(); if (on) daftar(); };
 /* data lama di Sheets memakai ejaan "Dukuh Dempok"/"Tanjung Rejo": disamakan saat dimuat */
 const NAMA_DESA = {"Dukuh Dempok":"Dukuhdempok","Tanjung Rejo":"Tanjungrejo"};
 const rapi = d => { const o = {}; Object.keys(d.desa).forEach(k => { const n = NAMA_DESA[k] || k; o[n] = (o[n] || 0) + d.desa[k]; }); d.desa = o; return d; };
@@ -3179,6 +3232,7 @@ const rapiNama = t => String(t || "").toLowerCase().replace(/(^|[\s.\-/(])([a-z]
 const tglPendek = t => tglLengkap(t).replace(/^(\w{3})\w*/, "$1").replace(/ (\w{3})\w* (\d{4})$/, " $1 $2");
 const inisial = n => String(n || "").replace(/[^A-Za-z\s]/g, " ").split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join("");
 function bukaBimb(){
+  catat("a:Jadwal Bimbingan");
   const a = akanDatang(), ik = (n, d) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   $("#dlgJudul").textContent = "Jadwal Bimbingan Perkawinan";
   $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("kalender")}</span><div><b>Jadwal Bimbingan Perkawinan</b><small>${a.length} sesi mendatang</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
@@ -3266,6 +3320,44 @@ function kumpul(kunci){
   return o;
 }
 el("pengBtn").onclick = () => { panelPeng(); el("pengDlg").showModal(); };
+/* pemakaian aplikasi (admin): ringkasan, grafik harian, dan peringkat layanan dari hitungan anonim di Sheets */
+const pak = {hari:30, data:[], ini:""};
+const BLN3 = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const tgl3 = t => +t.slice(8) + " " + BLN3[+t.slice(5,7) - 1];
+const angka = n => Number(n).toLocaleString("id-ID");
+async function muatPak(){
+  const isi = el("pakIsi"); isi.innerHTML = '<p class="pk-i">Memuat…</p>';
+  try {
+    const j = await kirim({aksi:"statistik", token:adm.token, hari:pak.hari});
+    if (!j.ok) { if (j.sesi === false) { adm.token = ""; simpanTok(""); modeAdmin(false); el("pakDlg").close(); return; } isi.innerHTML = `<p class="pk-i">Gagal: ${esc(j.pesan || "")}</p>`; return; }
+    pak.data = Array.isArray(j.data) ? j.data : []; pak.ini = j.hariIni || new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10); gambarPak();
+  } catch (e) { isi.innerHTML = '<p class="pk-i">Tidak dapat terhubung ke Sheets.</p>'; }
+}
+function gambarPak(){
+  const N = pak.hari, o = {}; pak.data.forEach(x => { if (x && x.t) o[x.t] = x.d || {}; });
+  const tgls = [], u0 = Date.UTC(+pak.ini.slice(0,4), +pak.ini.slice(5,7) - 1, +pak.ini.slice(8,10));
+  for (let i = N - 1; i >= 0; i--) tgls.push(new Date(u0 - i * 864e5).toISOString().slice(0, 10));
+  const jum = {}; let buka = 0, unik = 0, ada = 0, puncak = {t:"", n:0};
+  tgls.forEach(t => { const d = o[t]; if (!d) return; ada++; buka += d.buka || 0; unik += d.unik || 0; if ((d.unik || 0) > puncak.n) puncak = {t, n:d.unik};
+    for (const k in d) if (k !== "buka" && k !== "unik") jum[k] = (jum[k] || 0) + d[k]; });
+  const pilih = (pre, maks) => Object.keys(jum).filter(k => k.startsWith(pre)).map(k => [k.slice(2), jum[k]]).sort((a,b) => b[1] - a[1]).slice(0, maks);
+  const baris = (arr, ganti) => arr.length ? arr.map(([n,c]) => `<div class="pk-r"><b>${esc(ganti ? ganti(n) : n)}</b><em>${angka(c)}</em><u><s style="width:${Math.max(3, Math.round(c / arr[0][1] * 100))}%"></s></u></div>`).join("") : '<p class="pk-i">Belum ada data.</p>';
+  const mx = Math.max(1, ...tgls.map(t => (o[t] || {}).unik || 0));
+  const grafik = tgls.map(t => { const n = (o[t] || {}).unik || 0; return `<i class="${n ? "" : "nol"}" style="height:${n ? Math.max(4, Math.round(n / mx * 100)) : 2}%" title="${tgl3(t)}: ${n} perangkat"></i>`; }).join("");
+  const tombol = [7, 30, 90].map(h => `<button type="button" data-ph="${h}" aria-pressed="${h === N}">${h} hari</button>`).join("");
+  el("pakIsi").innerHTML = `<div class="pk-p" role="group" aria-label="Rentang waktu">${tombol}</div>`
+    + (ada ? "" : '<p class="pk-i">Belum ada data pada rentang ini. Pencatatan baru berjalan setelah aplikasi versi terbaru dan Code.gs terbaru dipakai.</p>')
+    + `<div class="pk-k"><div><b>${angka(unik)}</b><span>Perangkat unik (jumlah harian)</span></div><div><b>${angka(buka)}</b><span>Kali aplikasi dibuka</span></div><div><b>${ada ? angka(Math.round(unik / ada)) : 0}</b><span>Rata-rata perangkat per hari</span></div><div><b>${puncak.n ? tgl3(puncak.t) : "–"}</b><span>Hari tersibuk${puncak.n ? " (" + angka(puncak.n) + ")" : ""}</span></div></div>`
+    + `<h4>Perangkat per hari</h4><div class="pk-g" role="img" aria-label="Grafik perangkat unik per hari">${grafik}</div><div class="pk-a"><span>${tgl3(tgls[0])}</span><span>${tgl3(tgls[tgls.length-1])}</span></div>`
+    + `<h4>Layanan yang paling sering dibuka</h4>${baris(pilih("l:", 10), n => n)}`
+    + `<h4>Alat dan fitur</h4>${baris(pilih("a:", 10))}`
+    + `<h4>Kontak dan tautan keluar</h4>${baris([...pilih("k:", 6), ...pilih("t:", 8)].sort((a,b) => b[1] - a[1]).slice(0, 8))}`
+    + '<p class="pk-i">Yang dicatat hanya hitungan, tanpa nama, nomor, atau isian pengunjung. “Perangkat unik” dihitung sekali per perangkat per hari, jadi orang yang membuka dari dua perangkat terhitung dua. Kunjungan admin tidak dicatat.</p>';
+}
+el("pakBtn").onclick = () => { el("pakDlg").showModal(); muatPak(); };
+el("pakTutup").onclick = () => el("pakDlg").close();
+el("pakIsi").addEventListener("click", e => { const b = e.target.closest("[data-ph]"); if (b) { pak.hari = +b.dataset.ph; muatPak(); } });
+
 el("pengTutup").onclick = () => el("pengDlg").close();
 el("pengIsi").onchange = async e => { const i = e.target;
   if (i.matches && i.matches("[data-fc]")) { const b = i.closest("[data-bs]"), f = b.querySelector("[data-bf]"), semua = NAMA_FASIL(); let sisa = f.value; semua.forEach(n => { sisa = sisa.split(n).join(""); });
