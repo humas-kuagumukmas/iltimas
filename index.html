@@ -206,7 +206,7 @@ dialog::backdrop{background:rgba(52,128,84,.42);-webkit-backdrop-filter:blur(7px
 .kic-s{width:40px;height:40px;border-radius:50%;font-size:1.15rem}
 .kc p{margin:0}
 .kc .alm{font-size:1rem;line-height:1.55;font-weight:500}
-.pm{display:block;height:170px;border-radius:16px;overflow:hidden;border:1px solid var(--garis);transition:box-shadow .2s}.pm:hover{box-shadow:0 4px 14px rgba(15,58,35,.15)}.pm svg{display:block;width:100%;height:100%}
+.pm{position:relative;display:block;height:170px;border-radius:16px;overflow:hidden;border:1px solid var(--garis);transition:box-shadow .2s}.pm:hover{box-shadow:0 4px 14px rgba(15,58,35,.15)}.pm svg{display:block;width:100%;height:100%}.pm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:#e6efe6}:root[data-tema="gelap"] .pm iframe{filter:brightness(.82) saturate(.9)}
 .pm-bg{fill:#e6efe6}.pm-jl{stroke:#fff}.pm-jk{stroke:#f6f3e4}.pm-b1{fill:#cfe3cf}.pm-b2{fill:#d9e8d0}.pm-h{fill:#14543a;opacity:.12}.pm-p{fill:#14543a}.pm-t{fill:#fff}
 :root[data-tema="gelap"] .pm-bg{fill:#1c2e25}:root[data-tema="gelap"] .pm-jl{stroke:#2f4a3d}:root[data-tema="gelap"] .pm-jk{stroke:#2a4034}:root[data-tema="gelap"] .pm-b1{fill:#26402f}:root[data-tema="gelap"] .pm-b2{fill:#223a2b}:root[data-tema="gelap"] .pm-h{fill:#f1d36b;opacity:.16}:root[data-tema="gelap"] .pm-p{fill:#f1d36b}:root[data-tema="gelap"] .pm-t{fill:#14543a}
 @media(max-width:759px){.pm{height:140px}}
@@ -1518,6 +1518,7 @@ const CONFIG = {
   /* Alamat portal untuk kode QR. Kosongkan agar otomatis memakai alamat halaman ini; isi bila ingin alamat lain, misalnya "https://kuawuluhan.example/". */
   urlPortal: "",
   maps: "https://maps.app.goo.gl/ZK6FtU3D7MZTVFm69",
+  petaQ: "KUA Kecamatan Wuluhan, Jember", /* kata kunci peta tersemat; bila titiknya meleset, ganti dengan koordinat, mis. "-8.3xxxx,113.5xxxx" */
   sosmed: [
     {nama:"Instagram", url:"https://www.instagram.com/kua_wuluhan_jember"},
     {nama:"Facebook",  url:"https://www.facebook.com/kua.kecamatan.wuluhan"},
@@ -2892,6 +2893,15 @@ function klInfo(y, m, d){
   }
   return o;
 }
+/* peta Google Maps tersemat di kartu Alamat; hanya dipasang saat daring, gambar hiasan jadi cadangan saat offline. Mengetuk peta membuka aplikasi Maps. */
+function pasangPeta(){
+  const a = $("#petaGbr"); if (!a || a.querySelector("iframe") || !navigator.onLine) return;
+  const f = document.createElement("iframe");
+  f.src = "https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.petaQ || CONFIG.alamat) + "&z=17&hl=id&output=embed";
+  f.loading = "lazy"; f.title = "Peta lokasi KUA Wuluhan"; f.tabIndex = -1; f.referrerPolicy = "no-referrer-when-downgrade"; f.setAttribute("aria-hidden", "true");
+  a.append(f);
+}
+addEventListener("load", pasangPeta); addEventListener("online", pasangPeta);
 function angkaAr(n){ return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]); }
 function klHtml(){
   const y = kl.y, m = kl.m, jml = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), awal = new Date(Date.UTC(y, m, 1)).getUTCDay();
