@@ -536,6 +536,22 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
 #pakDlg .pk-i{font-size:.84rem;color:var(--redup);margin:8px 0;line-height:1.5}
 #pengDlg .pg-s{width:100%;border:0;border-radius:12px;padding:11px;margin-top:10px;background:var(--hj);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}#pengDlg .pg-i{margin:8px 0 0;font-size:.85rem;color:var(--redup)}#pengDlg small{color:var(--redup)}
 .sembunyi{opacity:.5;outline:2px dashed #b45309;outline-offset:-2px}
+/* gaya kartu layanan (dipilih admin): html[data-kartu] = "o" atau "w"; tanpa atribut = asli */
+html[data-kartu="o"] .kolom-opsi,html[data-kartu="w"] .kolom-opsi{display:none}
+html[data-kartu="o"][data-kartu] #grid{grid-template-columns:repeat(2,1fr);gap:12px}
+html[data-kartu="o"][data-kartu] #grid .kartu{position:relative;overflow:hidden;align-items:flex-start;text-align:left;min-height:158px;padding:16px;border-radius:22px;justify-content:flex-start;gap:6px}
+html[data-kartu="o"][data-kartu] #grid .lingkar{position:absolute;right:-18px;top:-14px;width:112px;height:112px;border:0;background:none;box-shadow:none;color:var(--hj);opacity:.09;font-size:6rem}
+html[data-kartu="o"][data-kartu] #grid .kartu b{text-transform:none;font-size:1.02rem;letter-spacing:0;text-align:left;margin-top:34px;max-width:88%}
+html[data-kartu="o"][data-kartu] #grid .lencana{background:none;padding:0;color:var(--redup);font-weight:500;font-size:.78rem}
+html[data-kartu="o"][data-kartu] #grid .kartu::after{content:"→";position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--hj);color:#fff;display:grid;place-items:center;font-size:1.05rem}
+html[data-kartu="o"][data-kartu] #grid .kartu::before{content:"";position:absolute;left:16px;top:16px;width:34px;height:4px;border-radius:2px;background:#f1c232}
+:root[data-tema="gelap"][data-kartu="o"] #grid .kartu::after{color:#0b1710}
+html[data-kartu="w"][data-kartu] #grid{grid-template-columns:repeat(2,1fr);gap:34px 12px;padding-top:30px}
+html[data-kartu="w"][data-kartu] #grid .kartu{position:relative;overflow:visible;min-height:0;padding:44px 10px 16px;border-radius:22px;gap:8px;border-bottom:3px solid #f1c232}
+html[data-kartu="w"][data-kartu] #grid .lingkar{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:64px;height:64px;background:linear-gradient(145deg,#1f7a46,#0f3a23);border:4px solid var(--bg);color:#f1d36b;box-shadow:0 6px 14px rgba(15,58,35,.3);font-size:1.6rem}
+html[data-kartu="w"][data-kartu] #grid .kartu b{text-transform:none;font-size:1rem;letter-spacing:0}
+html[data-kartu="w"][data-kartu] #grid .lencana{font-size:.76rem;padding:2px 12px}
+@media(min-width:760px){html[data-kartu="o"][data-kartu] #grid,html[data-kartu="w"][data-kartu] #grid{grid-template-columns:repeat(4,1fr)}}
 #grid [hidden],#statistik[hidden],#kontak[hidden],a[href="#kontak"][hidden]{display:none!important}
 #tplDlg .tg,#tplDlg h4{text-align:left}#tplDlg .tg{display:flex;align-items:center;gap:8px;margin:6px 0}#tplDlg .tg input{width:18px;height:18px;padding:0;flex:none}
 .tg-g{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--garis)}.tg-g button{font:inherit;font-size:.78rem;border:0;background:none;color:var(--redup);cursor:pointer;padding:4px}
@@ -3454,7 +3470,8 @@ function terapkanPeriode(){
   if (Array.isArray(a)) a.forEach(p => { if (p && p.mulai && p.selesai && Array.isArray(p.jam) && p.jam.length) PERIODE.push(p); });
   renderJam(); slide(si);
 }
-const terapkanPeng = () => { terapkanZakat(); terapkanBimb(); terapkanUmum(); terapkanKontak(); terapkanPeriode(); terapkanPegawai(); terapkanHijriyah(); renderPita(); };
+const terapkanKartu = g => { if (g === undefined) g = ((PENG.kartu || {}).nilai || {}).gaya; if (g === "o" || g === "w") document.documentElement.dataset.kartu = g; else delete document.documentElement.dataset.kartu; };
+const terapkanPeng = () => { terapkanKartu(); terapkanZakat(); terapkanBimb(); terapkanUmum(); terapkanKontak(); terapkanPeriode(); terapkanPegawai(); terapkanHijriyah(); renderPita(); };
 window.simpanHijriyah = async nilai => {
   const j = await kirim({aksi:"simpanPengaturan", token:adm.token, kunci:"hijriyah", nilai});
   if (!j.ok) { if (j.sesi === false) { adm.token = ""; simpanTok(""); modeAdmin(false); } throw new Error(j.pesan || "Gagal menyimpan."); }
@@ -3617,18 +3634,26 @@ function panelTampil(){
   const kel = KELOMPOK.map(k => `<div><div class="tg-g">${cb(idG(k), "<b>" + esc(k.nama) + "</b>")}${k.haji ? "" : `<button type="button" data-buka>${k.item.length} ${k.tautan ? "alat" : "layanan"} ▾</button>`}</div>`
     + (k.haji ? "" : `<div class="tg-i${hid(idG(k)) ? " mati" : ""}" hidden>${k.item.map(l => cb(idI(k,l), esc(l.nama))).join("")}</div>`) + "</div>").join("");
   const gy = (v, nm, ket) => `<label class="tg"><input type="radio" name="gaya" value="${v}"${GAYA_SIMPAN === v ? " checked" : ""}> <span><b>${nm}</b><br><small>${ket}</small></span></label>`;
-  el("admTpl").innerHTML = `<h4>Gaya tampilan statistik</h4>${gy("a", "A · Zamrud Terang", "Kartu rapi, tahun dan bulan lewat menu, geser antar grafik.")}${gy("d", "D · Dasbor Bento", "Tombol tahun dan bulan, kartu utama, tren, peringkat desa, piramida usia.")}<h4>Bagian halaman</h4>${cb("s:statistik", "Statistik pernikahan")}${cb("s:kontak", "Kontak dan lokasi")}<h4>Kartu di beranda</h4>${kartu}<h4>Kelompok layanan (ketuk panah untuk memilih per layanan)</h4>${kel}`;
+  const kg0 = ((PENG.kartu || {}).nilai || {}).gaya || "asli", gk = (v, nm, ket) => `<label class="tg"><input type="radio" name="kartu" value="${v}"${kg0 === v ? " checked" : ""}> <span><b>${nm}</b><br><small>${ket}</small></span></label>`;
+  el("admTpl").innerHTML = `<h4>Gaya tampilan statistik</h4>${gy("a", "A · Zamrud Terang", "Kartu rapi, tahun dan bulan lewat menu, geser antar grafik.")}${gy("d", "D · Dasbor Bento", "Tombol tahun dan bulan, kartu utama, tren, peringkat desa, piramida usia.")}<h4>Gaya kartu layanan</h4>${gk("asli", "Asli", "Kartu bulat dengan ikon di tengah.")}${gk("o", "O · Kartu panah", "Nama di kiri, ikon besar samar, tombol panah hijau di kanan bawah.")}${gk("w", "W · Ikon menonjol", "Ikon hijau-emas menempel di tepi atas kartu, nama dan jumlah layanan di tengah.")}<h4>Bagian halaman</h4>${cb("s:statistik", "Statistik pernikahan")}${cb("s:kontak", "Kontak dan lokasi")}<h4>Kartu di beranda</h4>${kartu}<h4>Kelompok layanan (ketuk panah untuk memilih per layanan)</h4>${kel}`;
 }
 el("tplBtn").onclick = () => { panelTampil(); el("admTplInfo").textContent = ""; el("tplDlg").showModal(); };
-el("tplTutup").onclick = () => el("tplDlg").close();
+el("tplTutup").onclick = () => { terapkanKartu(); el("tplDlg").close(); };
 el("admTpl").onclick = e => { const b = e.target.closest("[data-buka]"); if (b) { const n = b.parentNode.nextElementSibling; n.hidden = !n.hidden; } };
-el("admTpl").onchange = e => { const i = e.target; if (i.dataset.id && i.dataset.id.startsWith("g:")) { const n = i.closest(".tg-g").nextElementSibling; if (n) n.classList.toggle("mati", !i.checked); } };
+el("admTpl").onchange = e => { const i = e.target; if (i.name === "kartu") terapkanKartu(i.value); if (i.dataset.id && i.dataset.id.startsWith("g:")) { const n = i.closest(".tg-g").nextElementSibling; if (n) n.classList.toggle("mati", !i.checked); } };
 el("admTplSimpan").onclick = async () => {
   const sb = [...el("admTpl").querySelectorAll("input[data-id]")].filter(i => !i.checked).map(i => i.dataset.id), ti = t => { el("admTplInfo").textContent = t; };
   ti("Menyimpan…");
   try { const gaya = (el("admTpl").querySelector('input[name="gaya"]:checked') || {}).value || GAYA_SIMPAN, j = await kirim({aksi:"simpanTampilan", token:adm.token, sembunyi:sb, gaya});
     if (!j.ok) { if (j.sesi === false) { adm.token = ""; simpanTok(""); modeAdmin(false); el("tplDlg").close(); } return ti("Gagal: " + j.pesan); }
     TAMPIL.sembunyi = new Set(sb); simpanCache(); terapkanTampil(); GAYA_SIMPAN = gaya; terapkanGaya(gaya); try { localStorage.setItem("kuaGaya", gaya); } catch (e) {} ti("Tersimpan: gaya statistik " + gaya.toUpperCase() + ", " + sb.length + " item disembunyikan dari publik.");
+    const kg = (el("admTpl").querySelector('input[name="kartu"]:checked') || {}).value || "asli";
+    if (kg !== (((PENG.kartu || {}).nilai || {}).gaya || "asli")) {
+      const r = await kirim({aksi:"simpanPengaturan", token:adm.token, kunci:"kartu", nilai:{gaya:kg}});
+      if (!r.ok) { terapkanKartu(); return ti("Pengaturan lain tersimpan, tetapi gaya kartu belum: " + (r.pesan || "gagal") + ". Pastikan Apps Script sudah diperbarui dan diterbitkan ulang."); }
+      PENG.kartu = {nilai:{gaya:kg}, cap:r.cap || Date.now()}; simpanPengCache(); terapkanKartu();
+      ti("Tersimpan: gaya statistik " + gaya.toUpperCase() + ", gaya kartu layanan " + kg.toUpperCase() + ", " + sb.length + " item disembunyikan dari publik.");
+    }
   } catch (err) { ti("Gagal menyimpan: " + err.message); } };
 
 /* pratinjau hasil hitungan sebelum dikirim */
