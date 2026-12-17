@@ -206,6 +206,10 @@ dialog::backdrop{background:rgba(52,128,84,.42);-webkit-backdrop-filter:blur(7px
 .kic-s{width:40px;height:40px;border-radius:50%;font-size:1.15rem}
 .kc p{margin:0}
 .kc .alm{font-size:1rem;line-height:1.55;font-weight:500}
+.pm{display:block;height:170px;border-radius:16px;overflow:hidden;border:1px solid var(--garis);transition:box-shadow .2s}.pm:hover{box-shadow:0 4px 14px rgba(15,58,35,.15)}.pm svg{display:block;width:100%;height:100%}
+.pm-bg{fill:#e6efe6}.pm-jl{stroke:#fff}.pm-jk{stroke:#f6f3e4}.pm-b1{fill:#cfe3cf}.pm-b2{fill:#d9e8d0}.pm-h{fill:#14543a;opacity:.12}.pm-p{fill:#14543a}.pm-t{fill:#fff}
+:root[data-tema="gelap"] .pm-bg{fill:#1c2e25}:root[data-tema="gelap"] .pm-jl{stroke:#2f4a3d}:root[data-tema="gelap"] .pm-jk{stroke:#2a4034}:root[data-tema="gelap"] .pm-b1{fill:#26402f}:root[data-tema="gelap"] .pm-b2{fill:#223a2b}:root[data-tema="gelap"] .pm-h{fill:#f1d36b;opacity:.16}:root[data-tema="gelap"] .pm-p{fill:#f1d36b}:root[data-tema="gelap"] .pm-t{fill:#14543a}
+@media(max-width:759px){.pm{height:140px}}
 .kc .tb-peta{margin:auto 0 0;width:100%;background:var(--hj3);color:#fff;font-size:.95rem;padding:11px 18px}
 .kc .tb-peta:hover{filter:brightness(1.1)}
 .krow{display:flex;align-items:center;gap:12px;padding:9px 12px 9px 9px;border:1px solid var(--garis);border-radius:18px;text-decoration:none;color:var(--teks);transition:background .15s,border-color .15s,transform .15s}
@@ -656,6 +660,7 @@ img.gj{object-fit:cover;object-position:50% 20%;background:var(--garis);border:2
       <div class="kt">
         <article class="kc">
           <div class="kh"><span class="kic"><svg class="i"><use href="#s-pin"/></svg></span><h3>Alamat kantor</h3></div>
+          <a class="pm" id="petaGbr" href="#" target="_blank" rel="noopener" aria-label="Lihat lokasi kantor di Google Maps"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="pm-bg" width="400" height="170"/><path class="pm-jl" d="M-10 120 C80 90 140 140 230 100 S360 70 420 95" stroke-width="14" fill="none"/><path class="pm-jl" d="M60 -10 L110 180" stroke-width="9" fill="none"/><path class="pm-jl" d="M250 -10 L215 180" stroke-width="9" fill="none"/><path class="pm-jk" d="M-10 40 L420 55" stroke-width="7" fill="none"/><rect class="pm-b1" x="262" y="82" width="58" height="34" rx="6"/><rect class="pm-b2" x="120" y="14" width="64" height="30" rx="6"/><rect class="pm-b2" x="300" y="120" width="70" height="36" rx="6"/><circle class="pm-h" cx="200" cy="82" r="26"/><g transform="translate(200 82)"><path class="pm-p" d="M0 22 C-14 4 -17 -2 -17 -9 a17 17 0 1 1 34 0 c0 7 -3 13 -17 31z"/><circle class="pm-t" cy="-9" r="6.5"/></g></svg></a>
           <p class="alm" id="alamat"></p>
           <a class="tb tb-peta" id="peta" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#s-peta"/></svg>Buka di Google Maps</a>
         </article>
@@ -2162,7 +2167,7 @@ const ikon = n => n === "halal" ? '<span class="i i-halal" aria-hidden="true"></
 document.title = "Pusat Layanan " + CONFIG.nama;
 $("#alamat").textContent = CONFIG.alamat;
 const baris = (href, ic, label, nilai, luar) => `<a class="krow" href="${esc(href)}"${luar ? ' target="_blank" rel="noopener"' : ""}><span class="kic kic-s">${ikon(ic)}</span><span class="kt2"><small>${esc(label)}</small><b>${esc(nilai)}</b></span><span class="kp">${ikon("panah")}</span></a>`;
-$("#peta").href = CONFIG.maps;
+$("#peta").href = $("#petaGbr").href = CONFIG.maps;
 const handle = u => { try { const h = new URL(u).pathname.split("/").filter(Boolean).pop() || ""; return h ? (h[0] === "@" ? h : "@" + h) : ""; } catch (e) { return ""; } };
 $("#sosmed").innerHTML = CONFIG.sosmed.map(x => baris(x.url, x.nama.toLowerCase(), x.nama, handle(x.url) || x.nama, true)).join("");
 
@@ -3289,7 +3294,7 @@ function terapkanKontak(){
   CONFIG.istirahat = k.istirahat ? Object.assign({label:"Istirahat siang"}, k.istirahat) : null;
   ["haji","wakaf","bimbingan","halal"].forEach(n => { const x = k[n]; if (x && x.wa) Object.assign(CONFIG[n], {petugas:x.petugas || CONFIG[n].petugas, tampil:x.tampil || CONFIG[n].tampil, wa:x.wa}); });
   waUrl = `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(CONFIG.pesanWA)}`;
-  $("#alamat").textContent = CONFIG.alamat; $("#peta").href = CONFIG.maps; $("#bbTanya").href = waUrl;
+  $("#alamat").textContent = CONFIG.alamat; $("#peta").href = $("#petaGbr").href = CONFIG.maps; $("#bbTanya").href = waUrl;
   $("#sosmed").innerHTML = CONFIG.sosmed.map(x => baris(x.url, x.nama.toLowerCase(), x.nama, handle(x.url) || x.nama, true)).join("");
   renderJam(); slide(si); terapkanTampil();
 }
