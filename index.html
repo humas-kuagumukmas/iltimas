@@ -184,6 +184,26 @@ dialog::backdrop{background:rgba(52,128,84,.42);-webkit-backdrop-filter:blur(7px
 .oh div{flex:1;min-width:0}.oh b{display:block;font-size:1.15rem;text-transform:uppercase;line-height:1.2}
 .oh small{color:var(--redup);font-size:.95rem}
 .oh button{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:var(--teks);display:grid;place-items:center;cursor:pointer}
+/* animasi halus (mati otomatis bila pengguna memilih "kurangi gerakan") */
+@media(prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease var(--d,0s),transform .5s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.kartu:active,.ab-c:active,.or:active,.tb:active,.kc a:active,.gl:active,.pbar button:active,.bbar button:active{transform:scale(.97);transition:transform .1s}
+.ab-c,.or,.tb{transition:transform .15s ease,border-color .15s,background .15s}
+dialog[open]{animation:dlgNaik .3s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop{animation:dlgLatar .3s ease}
+@keyframes dlgNaik{from{opacity:0;transform:translateY(32px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes dlgLatar{from{opacity:0}to{opacity:1}}
+dialog[open] .ab-c,dialog[open] .or{animation:itemMasuk .38s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n,0)*45ms + 110ms)}
+@keyframes itemMasuk{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pita::after,.sd-hero::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-130%) skewX(-16deg);animation:kilau 7s ease-in-out 1.5s infinite}
+.sd-hero{position:relative;overflow:hidden}
+@keyframes kilau{0%,62%{transform:translateX(-130%) skewX(-16deg)}100%{transform:translateX(330%) skewX(-16deg)}}
+#detail.masuk{animation:halMasuk .32s cubic-bezier(.2,.8,.2,1)}
+#atas.balik{animation:halBalik .28s ease}
+@keyframes halMasuk{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes halBalik{from{opacity:0}to{opacity:1}}
+}
 /* Alat Bantu: daftar kartu ringkas (hanya kelompok tautan) */
 .abx{background:var(--bg);border-radius:24px}
 .abx .oh{background:linear-gradient(135deg,#14543a,#1d7a4c);color:#fff;position:relative;overflow:hidden;padding:14px 16px}
@@ -3116,6 +3136,7 @@ $("#dlgIsi").addEventListener("click", e => {
 });
 
 /* halaman detail layanan (gaya BERSINAR) */
+function animHal(id, kls){ const e = document.getElementById(id); if (!e) return; e.classList.remove(kls); void e.offsetWidth; e.classList.add(kls); setTimeout(() => e.classList.remove(kls), 500); }
 function route(){
   if (ALAT[location.hash]) { catat("a:" + (location.hash === "#/waris" ? "Kalkulator Waris" : "Kalkulator Zakat")); if (dlg.open) dlg.close(); tampilAlat(location.hash); return; }
   tampilAlat(null);
@@ -3155,16 +3176,61 @@ function route(){
       ${l.tes ? `<div class="sim"><b>${esc(l.tes.teks)}</b><a class="tb" style="margin-top:10px" href="${esc(l.tes.url)}" target="_blank" rel="noopener">${esc(l.tes.label)}</a></div>` : ""}
       ${l.simkah ? `<div class="sim"><b>Pendaftaran dilayani melalui SIMKAH</b><p>Untuk mendaftar nikah, gunakan portal resmi SIMKAH Kemenag RI yang terintegrasi secara nasional.</p><ul>${l.simkah.map(s => `<li>${ikon("cek")}${esc(s)}</li>`).join("")}</ul></div>` : ""}
       <a class="tb" href="${esc(l.url || (k.kontak ? `https://wa.me/${k.kontak.wa}?text=${encodeURIComponent(k.kontak.pesan)}` : waUrl))}" target="_blank" rel="noopener">${l.url ? "" : ikon("wa")}${esc(l.label)}</a></div></article>`;
-    $("#detail").hidden = false; $("#atas").hidden = true; $("#pbar").hidden = true;
+    $("#detail").hidden = false; $("#atas").hidden = true; $("#pbar").hidden = true; animHal("detail", "masuk");
     document.title = l.nama + " | " + CONFIG.nama; window.scrollTo({top:0,behavior:"instant"});
   } else {
-    $("#detail").hidden = true; $("#atas").hidden = false; $("#pbar").hidden = false;
+    const dariDetail = !$("#detail").hidden;
+    $("#detail").hidden = true; $("#atas").hidden = false; $("#pbar").hidden = false; if (dariDetail) animHal("atas", "balik");
     document.title = "Pusat Layanan " + CONFIG.nama;
     const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (el) el.scrollIntoView(); else if (!location.hash) window.scrollTo(0,0);
   }
 }
 addEventListener("hashchange", route); route();
+/* animasi halus: kemunculan bertahap, hitung naik, urutan item dialog */
+(function(){
+  let kurang = false; try { kurang = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (kurang) return;
+  const t0 = Date.now(), tinggi = () => innerHeight || 800;
+  let io = null;
+  try { io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); bersih(en.target); } }), {threshold:.08, rootMargin:"0px 0px -4% 0px"}); } catch (e) {}
+  function bersih(el){ setTimeout(() => el.classList.remove("rv", "in"), 1500); el.style.removeProperty("--d"); }
+  function pasang(el, i){
+    if (!io || el.dataset.rv) return; el.dataset.rv = "1";
+    const r = el.getBoundingClientRect();
+    if (r.top < tinggi() && Date.now() - t0 > 2500) return; /* tampil ulang setelah render ulang: tanpa animasi */
+    el.style.setProperty("--d", (Math.min(i, 8) * 0.06 + (document.getElementById("splash") ? 1 : 0)) + "s");
+    el.classList.add("rv");
+    if (r.top < tinggi()) requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("in"); setTimeout(() => el.classList.remove("rv", "in"), 3200); }));
+    else io.observe(el);
+  }
+  function semua(){
+    document.querySelectorAll("#grid > .kartu, #grid > a, #grid > button").forEach((e, i) => pasang(e, i));
+    document.querySelectorAll("#statistik, #kontak .kc, #layanan, .cari").forEach((e, i) => { if (e.id !== "layanan" && !e.classList.contains("cari")) pasang(e, i); });
+  }
+  try { new MutationObserver(() => requestAnimationFrame(semua)).observe(document.querySelector("#atas"), {childList:true, subtree:true}); } catch (e) {}
+  semua();
+
+  /* urutan item di dialog */
+  try { new MutationObserver(() => document.querySelectorAll("#dlgIsi .or, #dlgIsi .ab-c").forEach((e, i) => e.style.setProperty("--n", Math.min(i, 9)))).observe(document.querySelector("#dlgIsi"), {childList:true}); } catch (e) {}
+
+  /* angka statistik menghitung naik saat terlihat */
+  function naik(node){
+    const v = parseInt(node.nodeValue, 10); if (!(v > 0)) return;
+    const dur = 900, mulai = performance.now(), akhir = node.nodeValue;
+    node.nodeValue = "0";
+    (function langkah(t){
+      const p = Math.min((t - mulai) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      node.nodeValue = p < 1 ? String(Math.round(v * e)) : akhir;
+      if (p < 1) requestAnimationFrame(langkah);
+    })(mulai);
+  }
+  let cu = null; try { cu = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { cu.unobserve(en.target); const n = [...en.target.childNodes].find(x => x.nodeType === 3 && /^\s*\d+\s*$/.test(x.nodeValue)); if (n) naik(n); } }), {threshold:.4}); } catch (e) {}
+  let tunda = false;
+  function cariAngka(){ tunda = false; if (!cu) return; document.querySelectorAll("#stAngka .st-k b, #stD .sd-hero strong").forEach(e => { if (!e.dataset.cu) { e.dataset.cu = "1"; cu.observe(e); } }); }
+  try { new MutationObserver(() => { if (!tunda) { tunda = true; requestAnimationFrame(cariAngka); } }).observe(document.querySelector("#statistik"), {childList:true, subtree:true}); } catch (e) {}
+  cariAngka();
+})();
 $("#dIsi").addEventListener("click", e => {
   const q = e.target.closest("[data-pv]");
   if (q) { pv = +q.dataset.pv; $("#pvBox").innerHTML = pvHtml(curL); return; }
