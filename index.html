@@ -184,6 +184,21 @@ dialog::backdrop{background:rgba(52,128,84,.42);-webkit-backdrop-filter:blur(7px
 .oh div{flex:1;min-width:0}.oh b{display:block;font-size:1.15rem;text-transform:uppercase;line-height:1.2}
 .oh small{color:var(--redup);font-size:.95rem}
 .oh button{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:var(--teks);display:grid;place-items:center;cursor:pointer}
+/* Alat Bantu: daftar kartu ringkas (hanya kelompok tautan) */
+.abx{background:var(--bg);border-radius:24px}
+.abx .oh{background:linear-gradient(135deg,#14543a,#1d7a4c);color:#fff;position:relative;overflow:hidden;padding:14px 16px}
+.abx .oh::after{content:"";position:absolute;right:-18px;top:-26px;width:110px;height:110px;border-radius:50%;background:rgba(240,194,60,.16)}
+.abx .oh .ot{background:rgba(255,255,255,.16);color:#f1d36b}
+.abx .oh small{display:block;color:#cfe9da;font-size:.8rem}
+.abx .oh button{background:rgba(255,255,255,.18);color:#fff;position:relative;z-index:1}
+.ab-w{padding:10px;display:grid;gap:7px}
+.ab-c{display:flex;gap:11px;align-items:center;background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:9px 10px 9px 9px;box-shadow:0 1px 5px rgba(20,60,40,.06);text-decoration:none;color:var(--teks)}
+.ab-c:hover,.ab-c:focus-visible{border-color:var(--hj)}
+.ab-i{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#1d5c3a,#2c8a57);color:#f1d36b;display:grid;place-items:center}
+.ab-i .i{width:21px;height:21px}
+.ab-t{flex:1;min-width:0}.ab-t b{display:block;font-size:.93rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-t p{margin:2px 0 0;font-size:.78rem;color:var(--redup);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-g{flex:none;font-size:.74rem;font-weight:800;color:var(--hj);background:var(--lencana);border-radius:99px;padding:6px 12px}
 .or{display:flex;align-items:center;gap:14px;padding:16px 18px;border-top:1px solid var(--garis);text-decoration:none;color:var(--teks)}
 .or:hover,.or:focus-visible{background:var(--bg)}
 .or .no{width:36px;height:36px;flex:none;border-radius:50%;background:var(--lencana);color:var(--hj);font-weight:700;display:grid;place-items:center}
@@ -2637,8 +2652,9 @@ function bukaGrup(gi){
   if (k.haji) return bukaHaji();
   if (k.tautan) {
     $("#dlgJudul").textContent = k.nama;
-    $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon(k.ikon)}</span><div><b>${esc(k.nama)}</b><small>${k.item.filter(l => lihatI(k,l)).length} alat tersedia</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
-      + k.item.filter(l => lihatI(k,l)).map((l,ii) => `<a class="or${tdkI(k,l)}" href="${esc(l.dalam || l.url)}"${l.dalam ? "" : ' target="_blank" rel="noopener"'}><span class="no">${ii+1}</span><span class="tx"><b>${esc(l.nama)}</b><span class="ds">${esc(l.info)}</span></span><span class="pj" aria-hidden="true">${l.dalam ? "›" : ikon("luar")}</span></a>`).join("");
+    const vis = k.item.filter(l => lihatI(k,l));
+    $("#dlgIsi").innerHTML = `<div class="abx"><div class="oh"><span class="ot">${ikon(k.ikon)}</span><div><b>${esc(k.nama)}</b><small>${vis.length} alat tersedia</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div><div class="ab-w">`
+      + vis.map(l => `<a class="ab-c${tdkI(k,l)}" href="${esc(l.dalam || l.url)}"${l.dalam ? "" : ' target="_blank" rel="noopener"'}><span class="ab-i">${ikon(l.ik || "info")}</span><span class="ab-t"><b>${esc(l.pendek || l.nama)}</b><p>${esc(l.ringkas || l.info)}</p></span><span class="ab-g">Buka ›</span></a>`).join("") + `</div></div>`;
     dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0; return;
   }
   const vis = k.item.map((l,ii) => ({l,ii})).filter(x => lihatI(k,x.l));
@@ -3647,7 +3663,7 @@ function panelTampil(){
     + (k.haji ? "" : `<div class="tg-i${hid(idG(k)) ? " mati" : ""}" hidden>${k.item.map(l => cb(idI(k,l), esc(l.nama))).join("")}</div>`) + "</div>").join("");
   const gy = (v, nm, ket) => `<label class="tg"><input type="radio" name="gaya" value="${v}"${GAYA_SIMPAN === v ? " checked" : ""}> <span><b>${nm}</b><br><small>${ket}</small></span></label>`;
   const kg0 = ((PENG.kartu || {}).nilai || {}).gaya || "asli", gk = (v, nm, ket) => `<label class="tg"><input type="radio" name="kartu" value="${v}"${kg0 === v ? " checked" : ""}> <span><b>${nm}</b><br><small>${ket}</small></span></label>`;
-  el("admTpl").innerHTML = `<h4>Gaya tampilan statistik</h4>${gy("a", "A · Zamrud Terang", "Kartu rapi, tahun dan bulan lewat menu, geser antar grafik.")}${gy("d", "D · Dasbor Bento", "Tombol tahun dan bulan, kartu utama, tren, peringkat desa, piramida usia.")}<h4>Gaya kartu layanan</h4>${gk("asli", "Asli", "Kartu bulat dengan ikon di tengah.")}${gk("o", "O · Kartu panah", "Nama di kiri, ikon besar samar, tombol panah hijau di kanan bawah.")}${gk("w", "W · Ikon menonjol", "Ikon hijau-emas menempel di tepi atas kartu, nama dan jumlah layanan di tengah.")}<h4>Bagian halaman</h4>${cb("s:statistik", "Statistik pernikahan")}${cb("s:kontak", "Kontak dan lokasi")}<h4>Kartu di beranda</h4>${kartu}<h4>Kelompok layanan (ketuk panah untuk memilih per layanan)</h4>${kel}`;
+  el("admTpl").innerHTML = `<h4>Gaya tampilan statistik</h4>${gy("a", "A · Zamrud Terang", "Kartu rapi, tahun dan bulan lewat menu, geser antar grafik.")}${gy("d", "D · Dasbor Bento", "Tombol tahun dan bulan, kartu utama, tren, peringkat desa, piramida usia.")}<h4>Gaya kartu layanan</h4>${gk("asli", "Klasik", "Kartu bulat dengan ikon di tengah.")}${gk("o", "Pesona", "Nama di kiri, ikon besar samar, tombol panah hijau di kanan bawah.")}${gk("w", "Medali", "Ikon hijau-emas menempel di tepi atas kartu, nama dan jumlah layanan di tengah.")}<h4>Bagian halaman</h4>${cb("s:statistik", "Statistik pernikahan")}${cb("s:kontak", "Kontak dan lokasi")}<h4>Kartu di beranda</h4>${kartu}<h4>Kelompok layanan (ketuk panah untuk memilih per layanan)</h4>${kel}`;
 }
 el("tplBtn").onclick = () => { panelTampil(); el("admTplInfo").textContent = ""; el("tplDlg").showModal(); };
 el("tplTutup").onclick = () => { terapkanKartu(); el("tplDlg").close(); };
@@ -3664,7 +3680,7 @@ el("admTplSimpan").onclick = async () => {
       const r = await kirim({aksi:"simpanPengaturan", token:adm.token, kunci:"kartu", nilai:{gaya:kg}});
       if (!r.ok) { terapkanKartu(); return ti("Pengaturan lain tersimpan, tetapi gaya kartu belum: " + (r.pesan || "gagal") + ". Pastikan Apps Script sudah diperbarui dan diterbitkan ulang."); }
       PENG.kartu = {nilai:{gaya:kg}, cap:r.cap || Date.now()}; simpanPengCache(); terapkanKartu();
-      ti("Tersimpan: gaya statistik " + gaya.toUpperCase() + ", gaya kartu layanan " + kg.toUpperCase() + ", " + sb.length + " item disembunyikan dari publik.");
+      ti("Tersimpan: gaya statistik " + gaya.toUpperCase() + ", gaya kartu layanan " + ({asli:"Klasik",o:"Pesona",w:"Medali"}[kg] || kg) + ", " + sb.length + " item disembunyikan dari publik.");
     }
   } catch (err) { ti("Gagal menyimpan: " + err.message); } };
 
