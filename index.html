@@ -204,6 +204,50 @@ dialog[open] .ab-c,dialog[open] .or{animation:itemMasuk .38s cubic-bezier(.2,.7,
 @keyframes halMasuk{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 @keyframes halBalik{from{opacity:0}to{opacity:1}}
 }
+@media(prefers-reduced-motion:no-preference){
+#statistik.vis :is(.st-bln i,.sd-tr i){transform-origin:50% 100%;animation:tumbuhY .85s cubic-bezier(.2,.7,.2,1) both}
+#statistik.vis :is(.st-b i,.st-k em i,.sd-d em i,.sd-split div,.sd-h.r i){transform-origin:0 50%;animation:tumbuhX .85s cubic-bezier(.2,.7,.2,1) both}
+#statistik.vis .sd-h.l i{transform-origin:100% 50%;animation:tumbuhX .85s cubic-bezier(.2,.7,.2,1) both}
+#statistik.vis :is(.st-bln div:nth-child(2) i,.sd-tr div:nth-child(2) i,.sd-dr .sd-d:nth-child(2) em i,.st-r:nth-child(2) .st-b i){animation-delay:0.08s}
+#statistik.vis :is(.st-bln div:nth-child(3) i,.sd-tr div:nth-child(3) i,.sd-dr .sd-d:nth-child(3) em i,.st-r:nth-child(3) .st-b i){animation-delay:0.12s}
+#statistik.vis :is(.st-bln div:nth-child(4) i,.sd-tr div:nth-child(4) i,.sd-dr .sd-d:nth-child(4) em i,.st-r:nth-child(4) .st-b i){animation-delay:0.16s}
+#statistik.vis :is(.st-bln div:nth-child(5) i,.sd-tr div:nth-child(5) i,.sd-dr .sd-d:nth-child(5) em i,.st-r:nth-child(5) .st-b i){animation-delay:0.20s}
+#statistik.vis :is(.st-bln div:nth-child(6) i,.sd-tr div:nth-child(6) i,.sd-dr .sd-d:nth-child(6) em i,.st-r:nth-child(6) .st-b i){animation-delay:0.24s}
+#statistik.vis :is(.st-bln div:nth-child(7) i,.sd-tr div:nth-child(7) i,.sd-dr .sd-d:nth-child(7) em i,.st-r:nth-child(7) .st-b i){animation-delay:0.28s}
+#statistik.vis :is(.st-bln div:nth-child(8) i,.sd-tr div:nth-child(8) i,.sd-dr .sd-d:nth-child(8) em i,.st-r:nth-child(8) .st-b i){animation-delay:0.32s}
+#statistik.vis :is(.st-bln div:nth-child(9) i,.sd-tr div:nth-child(9) i,.sd-dr .sd-d:nth-child(9) em i,.st-r:nth-child(9) .st-b i){animation-delay:0.36s}
+#statistik.vis :is(.st-bln div:nth-child(10) i,.sd-tr div:nth-child(10) i,.sd-dr .sd-d:nth-child(10) em i,.st-r:nth-child(10) .st-b i){animation-delay:0.40s}
+#statistik.vis :is(.st-bln div:nth-child(11) i,.sd-tr div:nth-child(11) i,.sd-dr .sd-d:nth-child(11) em i,.st-r:nth-child(11) .st-b i){animation-delay:0.44s}
+#statistik.vis :is(.st-bln div:nth-child(12) i,.sd-tr div:nth-child(12) i,.sd-dr .sd-d:nth-child(12) em i,.st-r:nth-child(12) .st-b i){animation-delay:0.48s}
+@keyframes tumbuhY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes tumbuhX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bbar::before{content:"";position:absolute;bottom:calc(3px + env(safe-area-inset-bottom,0px));left:calc(4px + (100% - 8px) / 5 * (var(--p,0) + .5) - 14px);width:28px;height:3px;border-radius:3px;background:var(--emas);opacity:0;transition:left .38s cubic-bezier(.3,.8,.3,1),opacity .25s}
+.bbar[data-on]::before{opacity:1}
+.bbar a.on:not(.tengah) svg{animation:bbMemantul .5s cubic-bezier(.3,1.6,.5,1)}
+.bbar .tengah.on .bulat{animation:bbMemantul .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bbMemantul{0%{transform:scale(.8) translateY(2px)}60%{transform:scale(1.18) translateY(-3px)}100%{transform:none}}
+html.tema-ganti,html.tema-ganti *,html.tema-ganti *::before,html.tema-ganti *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease,fill .35s ease,stroke .35s ease!important}
+#car.ganti small,#car.ganti h3,#car.ganti p{animation:teksGanti .55s cubic-bezier(.2,.7,.2,1) both}
+#car.ganti h3{animation-delay:.06s}#car.ganti p{animation-delay:.12s}
+@keyframes teksGanti{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.dots button{position:relative;overflow:hidden}
+.dots button[aria-current="true"]{background:rgba(255,255,255,.4)}
+.dots button[aria-current="true"]::after{content:"";position:absolute;inset:0;background:var(--emas);border-radius:99px;transform-origin:0 50%;animation:dotIsi 5s linear both}
+.car.jeda .dots button::after{animation-play-state:paused}
+@keyframes dotIsi{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+dialog[open] .it{animation:itemMasuk .38s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n,0)*45ms + 110ms)}
+details[open]>summary~*{animation:lipatBuka .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes lipatBuka{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#statistik.memuat #stAngka:empty::before,#statistik.memuat #stD:empty::before{content:"";display:block;grid-column:1/-1;height:96px;border-radius:18px;background:linear-gradient(90deg,var(--lencana) 25%,rgba(255,255,255,.6) 50%,var(--lencana) 75%);background-size:220% 100%;animation:muatKilau 1.4s linear infinite}
+:root[data-tema="gelap"] #statistik.memuat :is(#stAngka,#stD):empty::before{background:linear-gradient(90deg,var(--lencana) 25%,rgba(255,255,255,.1) 50%,var(--lencana) 75%);background-size:220% 100%}
+@keyframes muatKilau{from{background-position:120% 0}to{background-position:-120% 0}}
+#klBox.kl-n :is(.kl-g,.kl-det,.kl-list){animation:klN .36s cubic-bezier(.2,.7,.2,1)}
+#klBox.kl-p :is(.kl-g,.kl-det,.kl-list){animation:klP .36s cubic-bezier(.2,.7,.2,1)}
+@keyframes klN{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes klP{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.kl-c.pil{animation:tglPop .32s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tglPop{from{transform:scale(.82)}to{transform:none}}
+}
 /* Alat Bantu: daftar kartu ringkas (hanya kelompok tautan) */
 .abx{background:var(--bg);border-radius:24px}
 .abx .oh{background:linear-gradient(135deg,#14543a,#1d7a4c);color:#fff;position:relative;overflow:hidden;padding:14px 16px}
@@ -706,7 +750,7 @@ html[data-kartu="w"][data-kartu] #grid .lencana{font-size:.76rem;padding:2px 12p
       <div class="grid" id="grid"></div>
     </section>
 
-    <section id="statistik" aria-labelledby="stJudul" data-gaya="a">
+    <section id="statistik" class="memuat" aria-labelledby="stJudul" data-gaya="a">
       <h2 id="stJudul">Statistik pernikahan</h2>
       <p class="st-ket" id="stKet"></p>
       <div class="st-angka" id="stAngka"></div>
@@ -2517,9 +2561,10 @@ function slide(n){
   $("#cJudul").textContent = s[2] || statusKantor();
   $("#cIsi").textContent = s[3] === "JAM" ? (() => { const js = jamSet(wibNow()); return (js.periode ? js.periode.nama + ": " : "") + js.jam.map(j => `${j.label} ${j.buka}–${j.tutup}`).join(", ") + " WIB." + (js.istirahat ? " Istirahat siang " + js.istirahat.mulai + "–" + js.istirahat.selesai + " WIB." : ""); })() : s[3];
   $("#dots").innerHTML = SLIDE.map((_,k) => `<button aria-label="Slide ${k+1}" ${k===si?'aria-current="true"':''} data-s="${k}"></button>`).join("");
+  const cr = $("#car"); cr.classList.remove("ganti"); void cr.offsetWidth; cr.classList.add("ganti");
 }
 $("#dots").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) slide(+b.dataset.s); });
-$("#jd").onclick = () => { jeda = !jeda; $("#jd").innerHTML = ikon(jeda ? "main" : "jeda"); $("#jd").setAttribute("aria-label", jeda ? "Putar slide" : "Jeda slide"); };
+$("#jd").onclick = () => { jeda = !jeda; $("#car").classList.toggle("jeda", jeda); $("#jd").innerHTML = ikon(jeda ? "main" : "jeda"); $("#jd").setAttribute("aria-label", jeda ? "Putar slide" : "Jeda slide"); };
 setInterval(() => { if (!jeda && !matchMedia("(prefers-reduced-motion: reduce)").matches) slide(si+1); }, 5000);
 slide(0);
 
@@ -3131,6 +3176,7 @@ $("#dlgIsi").addEventListener("click", e => {
     kl.s = {y:kl.y, m:kl.m, d:(kl.y === n.getFullYear() && kl.m === n.getMonth()) ? n.getDate() : 1};
   }
   $("#klBox").innerHTML = klHtml();
+  if (b && (b.dataset.kl === "next" || b.dataset.kl === "prev")) { const kb = $("#klBox"); kb.classList.remove("kl-n", "kl-p"); void kb.offsetWidth; kb.classList.add(b.dataset.kl === "next" ? "kl-n" : "kl-p"); setTimeout(() => kb.classList.remove("kl-n", "kl-p"), 500); }
   const f = $(c ? `#klBox [data-kd="${c.dataset.kd}"]` : `#klBox [data-kl="${b.dataset.kl}"]`);
   if (f) f.focus({preventScroll:true});
 });
@@ -3212,7 +3258,7 @@ addEventListener("hashchange", route); route();
   semua();
 
   /* urutan item di dialog */
-  try { new MutationObserver(() => document.querySelectorAll("#dlgIsi .or, #dlgIsi .ab-c").forEach((e, i) => e.style.setProperty("--n", Math.min(i, 9)))).observe(document.querySelector("#dlgIsi"), {childList:true}); } catch (e) {}
+  try { new MutationObserver(() => document.querySelectorAll("#dlgIsi .or, #dlgIsi .ab-c, #dlgIsi .it").forEach((e, i) => e.style.setProperty("--n", Math.min(i, 9)))).observe(document.querySelector("#dlgIsi"), {childList:true}); } catch (e) {}
 
   /* angka statistik menghitung naik saat terlihat */
   function naik(node){
@@ -3230,6 +3276,14 @@ addEventListener("hashchange", route); route();
   function cariAngka(){ tunda = false; if (!cu) return; document.querySelectorAll("#stAngka .st-k b, #stD .sd-hero strong").forEach(e => { if (!e.dataset.cu) { e.dataset.cu = "1"; cu.observe(e); } }); }
   try { new MutationObserver(() => { if (!tunda) { tunda = true; requestAnimationFrame(cariAngka); } }).observe(document.querySelector("#statistik"), {childList:true, subtree:true}); } catch (e) {}
   cariAngka();
+  /* grafik statistik tumbuh saat bagian statistik terlihat; kerangka pemuatan dibatasi waktunya */
+  try {
+    const st = document.getElementById("statistik");
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { st.classList.add("vis"); o.disconnect(); } }, {threshold:.12}).observe(st);
+    setTimeout(() => st.classList.remove("memuat"), 15000);
+  } catch (e) {}
+  /* ganti tema: warna berubah halus */
+  ["terang", "gelap"].forEach(i => { const b = document.getElementById(i); if (b) b.addEventListener("click", () => { const h = document.documentElement; h.classList.add("tema-ganti"); setTimeout(() => h.classList.remove("tema-ganti"), 500); }, true); });
 })();
 $("#dIsi").addEventListener("click", e => {
   const q = e.target.closest("[data-pv]");
@@ -3319,6 +3373,8 @@ function bbAktif(){
   let on = null;
   if ($("#detail").hidden) on = window.scrollY < 220 ? "beranda" : (dari("layanan") <= 180 && dari("kontak") > 180 ? "layanan" : null);
   document.querySelectorAll("#bbar [data-bb]").forEach(a => a.classList.toggle("on", a.dataset.bb === on));
+  const bb = $("#bbar"), idx = on ? [...bb.children].findIndex(a => a.dataset && a.dataset.bb === on) : -1;
+  if (idx >= 0) { bb.style.setProperty("--p", idx); bb.setAttribute("data-on", ""); } else bb.removeAttribute("data-on");
 }
 addEventListener("scroll", bbAktif, {passive:true}); addEventListener("hashchange", () => setTimeout(bbAktif, 60)); bbAktif();
 
@@ -3471,7 +3527,7 @@ const NAMA_DESA = {"Dukuh Dempok":"Dukuhdempok","Tanjung Rejo":"Tanjungrejo"};
 const rapi = d => { const o = {}; Object.keys(d.desa).forEach(k => { const n = NAMA_DESA[k] || k; o[n] = (o[n] || 0) + d.desa[k]; }); d.desa = o; return d; };
 const sah = (k, d) => /^\d{4}-(0[1-9]|1[0-2])$/.test(k) && d && Number.isFinite(d.kantor) && Number.isFinite(d.luar) && d.desa && d.usia && d.status && d.pendidikan;
 if (REKAP_URL) fetch(REKAP_URL).then(r => r.json()).then(j => { if (!j.ok) return; let ada = false;
-  Object.keys(j.rekap).forEach(k => { if (sah(k, j.rekap[k])) { REKAP[k] = rapi(j.rekap[k]); ada = true; } }); if (ada) gambar(); }).catch(() => {});
+  Object.keys(j.rekap).forEach(k => { if (sah(k, j.rekap[k])) { REKAP[k] = rapi(j.rekap[k]); ada = true; } }); if (ada) gambar(); }).catch(() => {}).finally(() => document.getElementById("statistik").classList.remove("memuat"));
 /* masuk otomatis bila token tersimpan masih berlaku */
 try { adm.token = localStorage.getItem("kuaAdmin") || ""; } catch (e) {}
 if (adm.token && REKAP_URL) kirim({aksi:"cek", token:adm.token}).then(j => { if (j.ok) modeAdmin(true); else if (j.sesi === false) { adm.token = ""; simpanTok(""); } }).catch(() => {});
