@@ -2750,7 +2750,7 @@ function bukaPegawai(){
   $("#dlgJudul").textContent = "Data Pegawai";
   const n = PEGAWAI.reduce((a,g)=>a+g.nama.length,0);
   $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("users")}</span><div><b>Data Pegawai</b><small>${n} pegawai</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
-    + PEGAWAI.map(g => `<section class="pg"><h4>${esc(g.jabatan)}</h4><ul>${g.nama.map(x => { const pr = (g.p || []).includes(x), foto = fotoPegawaiUrl(x); return `<li class="${pr ? "pr" : "lk"}">${foto ? `<img class="gj" src="${esc(foto)}" alt="Foto ${esc(x)}" loading="lazy">` : `<span class="gj" role="img" aria-label="${pr ? "Perempuan" : "Laki-laki"}" title="${pr ? "Perempuan" : "Laki-laki"}">${ikon(pr ? "pr" : "lk")}</span>`}<span class="nm">${esc(x)}${NIP[x] ? `<small class="nip">NIP ${NIP[x]}</small>` : ""}${PANGKAT[x] ? `<small class="nip">${PANGKAT[x]}</small>` : ""}</span></li>`; }).join("")}</ul></section>`).join("");
+    + PEGAWAI.map(g => `<section class="pg"><h4>${esc(g.jabatan)}</h4><ul>${g.nama.map(x => { const pr = (g.p || []).includes(x), foto = window.fotoPegawaiUrl ? window.fotoPegawaiUrl(x) : FOTO[x] || ""; return `<li class="${pr ? "pr" : "lk"}">${foto ? `<img class="gj" src="${esc(foto)}" alt="Foto ${esc(x)}" loading="lazy">` : `<span class="gj" role="img" aria-label="${pr ? "Perempuan" : "Laki-laki"}" title="${pr ? "Perempuan" : "Laki-laki"}">${ikon(pr ? "pr" : "lk")}</span>`}<span class="nm">${esc(x)}${NIP[x] ? `<small class="nip">NIP ${NIP[x]}</small>` : ""}${PANGKAT[x] ? `<small class="nip">${PANGKAT[x]}</small>` : ""}</span></li>`; }).join("")}</ul></section>`).join("");
   dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
 }
 
@@ -3606,7 +3606,7 @@ const rapiNama = t => String(t || "").toLowerCase().replace(/(^|[\s.\-/(])([a-z]
 const tglPendek = t => tglLengkap(t).replace(/^(\w{3})\w*/, "$1").replace(/ (\w{3})\w* (\d{4})$/, " $1 $2");
 /* foto fasilitator diambil dari foto data pegawai (nama harus sama; huruf besar/kecil dan tanda baca diabaikan) */
 const kunciNama = n => String(n || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const fotoPegawaiUrl = n => {
+window.fotoPegawaiUrl = n => {
   const uploaded = ((PENG.fotoPegawai || {}).nilai || {})[n];
   if (uploaded && typeof uploaded.url === "string" && /^https:\/\/drive\.google\.com\/uc\?export=view&id=[\w-]+$/.test(uploaded.url)) return uploaded.url;
   return FOTO[n] || "";
