@@ -2750,7 +2750,7 @@ function bukaPegawai(){
   $("#dlgJudul").textContent = "Data Pegawai";
   const n = PEGAWAI.reduce((a,g)=>a+g.nama.length,0);
   $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("users")}</span><div><b>Data Pegawai</b><small>${n} pegawai</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
-    + PEGAWAI.map(g => `<section class="pg"><h4>${esc(g.jabatan)}</h4><ul>${g.nama.map(x => { const pr = (g.p || []).includes(x); return `<li class="${pr ? "pr" : "lk"}">${FOTO[x] ? `<img class="gj" src="${FOTO[x]}" alt="Foto ${esc(x)}" loading="lazy">` : `<span class="gj" role="img" aria-label="${pr ? "Perempuan" : "Laki-laki"}" title="${pr ? "Perempuan" : "Laki-laki"}">${ikon(pr ? "pr" : "lk")}</span>`}<span class="nm">${esc(x)}${NIP[x] ? `<small class="nip">NIP ${NIP[x]}</small>` : ""}${PANGKAT[x] ? `<small class="nip">${PANGKAT[x]}</small>` : ""}</span></li>`; }).join("")}</ul></section>`).join("");
+    + PEGAWAI.map(g => `<section class="pg"><h4>${esc(g.jabatan)}</h4><ul>${g.nama.map(x => { const pr = (g.p || []).includes(x), foto = fotoPegawaiUrl(x); return `<li class="${pr ? "pr" : "lk"}">${foto ? `<img class="gj" src="${esc(foto)}" alt="Foto ${esc(x)}" loading="lazy">` : `<span class="gj" role="img" aria-label="${pr ? "Perempuan" : "Laki-laki"}" title="${pr ? "Perempuan" : "Laki-laki"}">${ikon(pr ? "pr" : "lk")}</span>`}<span class="nm">${esc(x)}${NIP[x] ? `<small class="nip">NIP ${NIP[x]}</small>` : ""}${PANGKAT[x] ? `<small class="nip">${PANGKAT[x]}</small>` : ""}</span></li>`; }).join("")}</ul></section>`).join("");
   dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
 }
 
@@ -3606,7 +3606,12 @@ const rapiNama = t => String(t || "").toLowerCase().replace(/(^|[\s.\-/(])([a-z]
 const tglPendek = t => tglLengkap(t).replace(/^(\w{3})\w*/, "$1").replace(/ (\w{3})\w* (\d{4})$/, " $1 $2");
 /* foto fasilitator diambil dari foto data pegawai (nama harus sama; huruf besar/kecil dan tanda baca diabaikan) */
 const kunciNama = n => String(n || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const fotoFas = n => { if (FOTO[n]) return FOTO[n]; const k = kunciNama(n); for (const m in FOTO) if (kunciNama(m) === k) return FOTO[m]; return ""; };
+const fotoPegawaiUrl = n => {
+  const uploaded = ((PENG.fotoPegawai || {}).nilai || {})[n];
+  if (uploaded && typeof uploaded.url === "string" && /^https:\/\/drive\.google\.com\/uc\?export=view&id=[\w-]+$/.test(uploaded.url)) return uploaded.url;
+  return FOTO[n] || "";
+};
+const fotoFas = n => { const k = kunciNama(n); for (const m of PEGAWAI.flatMap(g => g.nama)) if (kunciNama(m) === k) return fotoPegawaiUrl(m); return FOTO[n] || ""; };
 const inisial = n => String(n || "").replace(/[^A-Za-z\s]/g, " ").split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join("");
 function bukaBimb(){
   catat("a:Jadwal Bimbingan");
@@ -3700,7 +3705,7 @@ function panelPeng(){
   + `<details><summary>Jam layanan khusus (Ramadan, dll.)</summary><div><small>Pada rentang tanggal ini, jam layanan di bawah dipakai menggantikan jam biasa (hari Sabtu, Minggu, dan tanggal merah tetap mengikuti aturan biasa). Publik melihat spanduk periode di kartu Jam layanan, dan pemberitahuan sejak 30 hari sebelum mulai.</small><div id="prList">${((PENG.periode || {}).nilai || []).map(blokPer).join("")}</div><button type="button" class="pg-t" id="prTambah">+ Tambah periode</button><button type="button" class="pg-s" data-simpan="periode">Simpan jam layanan khusus</button><p class="pg-i"></p></div></details>`
   + `<details><summary>Harga emas &amp; perak (Kalkulator Zakat)</summary><div><small>Harga murni per gram, dalam rupiah. Pengunjung otomatis memakai harga terbaru ini sekali; mereka tetap bisa mengubahnya sendiri.</small>${gl("pzEmas", "Harga emas per gram (Rp)", Z.emas || "", "number")}${gl("pzPerak", "Harga perak per gram (Rp)", Z.perak || "", "number")}<button type="button" class="pg-s" data-simpan="zakat">Simpan harga</button><p class="pg-i"></p></div></details>`
   + `<details><summary>Jadwal bimbingan perkawinan</summary><div><div id="pbList">${sesiBimb().map(blokBimb).join("")}</div><button type="button" class="pg-t" id="pbTambah">+ Tambah sesi</button><small>Satu baris satu calon pengantin (misalnya “Ahmad &amp; Siti”). Sesi yang tanggalnya sudah lewat otomatis hilang dari publik; boleh dihapus di sini.</small><button type="button" class="pg-s" data-simpan="bimbingan">Simpan jadwal bimbingan</button><p class="pg-i"></p></div></details>`
-  + `<details><summary>Data pegawai</summary><div><small>Satu baris satu pegawai: <b>Nama | NIP | Pangkat/golongan | L atau P</b>. Baris <b># Jabatan</b> memulai kelompok baru. Foto tetap dipakai bila nama persis sama dengan yang lama; nama baru tampil dengan ikon.</small><textarea id="ppTeks" style="min-height:260px;font-size:.85rem">${esc(teksPegawai())}</textarea><button type="button" class="pg-s" data-simpan="pegawai">Simpan data pegawai</button><p class="pg-i"></p></div></details>`;
+  + `<details><summary>Data pegawai</summary><div><small>Satu baris satu pegawai: <b>Nama | NIP | Pangkat/golongan | L atau P</b>. Baris <b># Jabatan</b> memulai kelompok baru. Foto tetap dipakai bila nama persis sama dengan yang lama; nama baru tampil dengan ikon.</small><textarea id="ppTeks" style="min-height:260px;font-size:.85rem">${esc(teksPegawai())}</textarea><button type="button" class="pg-s" data-simpan="pegawai">Simpan data pegawai</button><p class="pg-i"></p><h4>Unggah foto pegawai</h4><small>Foto dikompres menjadi JPG maksimal 120 KB, disimpan di Google Drive, dan dapat dilihat publik. Unggah hanya foto yang disetujui untuk ditampilkan.</small><label>Pegawai<select id="fotoPegawaiNama">${[...new Set(PEGAWAI.flatMap(g => g.nama))].map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select></label><label>Foto<input id="fotoPegawaiFile" type="file" accept="image/jpeg,image/png,image/webp"></label><button type="button" class="pg-s" id="fotoPegawaiKirim">Unggah foto</button><p class="pg-i" id="fotoPegawaiInfo" aria-live="polite"></p></div></details>`;
 }
 function kumpul(kunci){
   const q = (s, r) => (r || el("pengIsi")).querySelector(s), v = s => q(s).value.trim();
@@ -3773,12 +3778,61 @@ el("pakTutup").onclick = () => el("pakDlg").close();
 el("pakIsi").addEventListener("click", e => { const b = e.target.closest("[data-ph]"); if (b) { pak.hari = +b.dataset.ph; muatPak(); } });
 
 el("pengTutup").onclick = () => el("pengDlg").close();
+async function fotoPegawaiJpeg(file){
+  if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Pilih foto JPG, PNG, atau WebP.");
+  if (file.size > 12000000) throw new Error("Ukuran file foto maksimal 12 MB sebelum dikompres.");
+  const objectUrl = URL.createObjectURL(file), image = new Image();
+  try { image.src = objectUrl; await image.decode(); } finally { URL.revokeObjectURL(objectUrl); }
+  const scale0 = Math.min(1, 640 / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = document.createElement("canvas"), context = canvas.getContext("2d");
+  if (!context) throw new Error("Peramban tidak mendukung pemrosesan foto.");
+  let scale = scale0, blob = null;
+  for (let i = 0; i < 10; i++) {
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    context.fillStyle = "#fff"; context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", Math.max(.45, .82 - (i % 4) * .12)));
+    if (!blob) throw new Error("Foto gagal dikompres.");
+    if (blob.size <= 120000) break;
+    if (i % 3 === 2) scale *= .8;
+  }
+  if (!blob || blob.size > 120000) throw new Error("Foto tidak dapat dikompres hingga 120 KB. Pilih foto yang lebih kecil.");
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Foto gagal dibaca."));
+    reader.readAsDataURL(blob);
+  });
+  return String(dataUrl).split(",")[1];
+}
+async function unggahFotoPegawai(button){
+  const status = el("fotoPegawaiInfo"), fileInput = el("fotoPegawaiFile"), file = fileInput.files[0], nama = el("fotoPegawaiNama").value;
+  if (!file) { status.textContent = "Pilih file foto terlebih dahulu."; return; }
+  button.disabled = true; status.textContent = "Mengompres dan mengunggah foto…";
+  try {
+    const data = await fotoPegawaiJpeg(file);
+    const result = await kirim({aksi:"unggahFotoPegawai", token:adm.token, nama, data});
+    if (!result.ok) {
+      if (result.sesi === false) { adm.token = ""; simpanTok(""); modeAdmin(false); el("pengDlg").close(); }
+      throw new Error(result.pesan || "Foto gagal disimpan.");
+    }
+    const photos = Object.assign({}, ((PENG.fotoPegawai || {}).nilai || {}), {[nama]:result.foto});
+    PENG.fotoPegawai = {nilai:photos, cap:Date.now()}; simpanPengCache();
+    status.textContent = result.pesan || "Foto berhasil disimpan dan tampil pada Data Pegawai.";
+    fileInput.value = "";
+  } catch (error) {
+    status.textContent = "Gagal mengunggah foto: " + error.message;
+  } finally { button.disabled = false; }
+}
 el("pengIsi").onchange = async e => { const i = e.target;
   if (i.matches && i.matches("[data-fc]")) { const b = i.closest("[data-bs]"), f = b.querySelector("[data-bf]"), semua = NAMA_FASIL(); let sisa = f.value; semua.forEach(n => { sisa = sisa.split(n).join(""); });
     sisa = sisa.split(";").map(x => x.trim()).filter(Boolean).join("; "); const pilih = [...b.querySelectorAll("[data-fc]:checked")].map(c => c.value); f.value = [...pilih, sisa].filter(Boolean).join("; "); return; } if (!i.matches || !i.matches("[data-bx]") || !i.files[0]) return; const b = i.closest("[data-bs]");
   try { const r = await imporAbsensi(i.files[0]); b.querySelector("[data-bd]").value = teksPeserta(r.ps); const ti = b.querySelector("[data-bt]"); if (!ti.value && r.tgl) ti.value = r.tgl;
     i.parentNode.insertAdjacentHTML("beforeend", `<small> ✓ ${r.ps.length} pasangan dibaca. Periksa lalu tekan Simpan.</small>`); } catch (err) { alert("Gagal membaca Excel: " + err.message); } i.value = ""; };
 el("pengIsi").onclick = async e => {
+  const fotoButton = e.target.closest("#fotoPegawaiKirim");
+  if (fotoButton) { await unggahFotoPegawai(fotoButton); return; }
   if (e.target.closest("#prTambah")) { el("prList").insertAdjacentHTML("beforeend", blokPer()); return; }
   const hp = e.target.closest("[data-hpr]"); if (hp) { if (confirm("Hapus periode ini? (baru berlaku setelah menekan Simpan)")) hp.closest("[data-pr]").remove(); return; }
   if (e.target.closest("#pbTambah")) { el("pbList").insertAdjacentHTML("beforeend", blokBimb()); return; }

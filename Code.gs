@@ -1,12 +1,14 @@
 const ILTIMAS = {
   SESSION_TTL_SECONDS: 21600,
-  MAX_BODY_CHARS: 50000,
+  MAX_BODY_CHARS: 180000,
+  MAX_PHOTO_BYTES: 120000,
   MAX_CELL_CHARS: 45000,
   MAX_USAGE_KEYS: 100,
   REKAP_SHEET: "Rekap",
   SETTINGS_SHEET: "Pengaturan",
   DISPLAY_SHEET: "Tampilan",
   USAGE_SHEET: "Pemakaian",
+  PHOTO_FOLDER_PROPERTY: "PHOTO_FOLDER_ID",
   SETTINGS_KEYS: ["pengumuman", "kontak", "periode", "zakat", "bimbingan", "pegawai", "hijriyah", "kartu"]
 };
 
@@ -49,6 +51,20 @@ function setAdminPassword() {
   console.log("Kata sandi Admin ILTIMAS berhasil disimpan sebagai hash di Script Properties.");
 }
 
+function setupFotoPegawai() {
+  const props = PropertiesService.getScriptProperties();
+  const existingId = props.getProperty(ILTIMAS.PHOTO_FOLDER_PROPERTY);
+  if (existingId) {
+    DriveApp.getFolderById(existingId);
+    console.log("Folder foto pegawai ILTIMAS sudah disiapkan.");
+    return;
+  }
+  const folder = DriveApp.createFolder("Foto Pegawai ILTIMAS Gumukmas");
+  folder.setSharing(DriveApp.Access.ANYONE, DriveApp.Permission.VIEW);
+  props.setProperty(ILTIMAS.PHOTO_FOLDER_PROPERTY, folder.getId());
+  console.log("Folder foto pegawai ILTIMAS siap.");
+}
+
 function doGet() {
   try {
     return jsonOutput_({ok: true, rekap: readRekap_()});
@@ -89,6 +105,9 @@ function dispatch_(request) {
     case "unggah":
       if (!validSession_(request.token)) return noSession_();
       return saveRekap_(request.bulan, request.rekap);
+    case "unggahFotoPegawai":
+      if (!validSession_(request.token)) return noSession_();
+      return saveEmployeePhoto_(request.nama, request.data);
     case "hapus":
       if (!validSession_(request.token)) return noSession_();
       return deleteRekap_(request.bulan);
@@ -211,13 +230,67 @@ function saveSetting_(key, value) {
   return {ok: true, cap: cap};
 }
 
+function saveEmployeePhoto_(name, base64) {
+  if (typeof name !== "string" || !name.trim() || name.length > 160 ||
+      typeof base64 !== "string" || base64.length > Math.ceil(ILTIMAS.MAX_PHOTO_BYTES * 4 / 3) + 4 ||
+      !/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
+    return {ok: false, pesan: "Nama pegawai atau data foto tidak valid."};
+  }
+  const folderId = PropertiesService.getScriptProperties().getProperty(ILTIMAS.PHOTO_FOLDER_PROPERTY);
+  if (!folderId) return {ok: false, pesan: "Penyimpanan foto belum disiapkan. Jalankan setupFotoPegawai di Apps Script."};
+  const bytes = Utilities.base64Decode(base64);
+  if (!bytes.length || bytes.length > ILTIMAS.MAX_PHOTO_BYTES) {
+    return {ok: false, pesan: "Ukuran foto setelah kompresi harus maksimal 120 KB."};
+  }
+
+  return withLock_(function() {
+    const sheet = getSheet_(ILTIMAS.SETTINGS_SHEET, ["kunci", "data", "cap"]);
+    const rows = sheet.getDataRange().getValues();
+    let oldPhotos = {};
+    for (let i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]) === "fotoPegawai" && rows[i][1]) {
+        oldPhotos = parseObject_(rows[i][1]);
+        break;
+      }
+    }
+
+    const folder = DriveApp.getFolderById(folderId);
+    const file = folder.createFile(Utilities.newBlob(bytes, "image/jpeg", "foto-pegawai.jpg"));
+    try {
+      file.setSharing(DriveApp.Access.ANYONE, DriveApp.Permission.VIEW);
+      const photos = Object.assign({}, oldPhotos);
+      const oldId = photos[name] && photos[name].id;
+      photos[name] = {id: file.getId(), url: "https://drive.google.com/uc?export=view&id=" + file.getId()};
+      const encoded = encode_(photos);
+      if (encoded.length > ILTIMAS.MAX_CELL_CHARS) throw new Error("Daftar foto pegawai melebihi batas ukuran.");
+      upsertRow_(sheet, 1, "fotoPegawai", ["fotoPegawai", encoded, Date.now()]);
+      if (oldId && oldId !== file.getId()) {
+        try {
+          const previous = DriveApp.getFileById(oldId);
+          const parents = previous.getParents();
+          let belongsToFolder = false;
+          while (parents.hasNext()) if (parents.next().getId() === folderId) belongsToFolder = true;
+          if (belongsToFolder) previous.setTrashed(true);
+        } catch (error) {
+          console.log("Foto lama pegawai tidak dapat dihapus: " + error.message);
+          return {ok: true, foto: photos[name], pesan: "Foto baru tersimpan, tetapi foto lama tidak dapat dibersihkan dari Drive."};
+        }
+      }
+      return {ok: true, foto: photos[name]};
+    } catch (error) {
+      file.setTrashed(true);
+      throw error;
+    }
+  });
+}
+
 function readSettings_() {
   const sheet = getSheet_(ILTIMAS.SETTINGS_SHEET, ["kunci", "data", "cap"]);
   const rows = sheet.getDataRange().getValues();
   const settings = {};
   for (let i = 1; i < rows.length; i++) {
     const key = String(rows[i][0] || "");
-    if (ILTIMAS.SETTINGS_KEYS.indexOf(key) < 0 || !rows[i][1]) continue;
+    if ((ILTIMAS.SETTINGS_KEYS.indexOf(key) < 0 && key !== "fotoPegawai") || !rows[i][1]) continue;
     try {
       settings[key] = {nilai: JSON.parse(rows[i][1]), cap: Number(rows[i][2]) || 0};
     } catch (error) {
