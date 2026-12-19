@@ -13,12 +13,17 @@ const ILTIMAS = {
 function setupIltimas() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) throw new Error("Buka Apps Script dari Spreadsheet ILTIMAS Gumukmas, lalu jalankan setupIltimas.");
+  console.log("Menautkan Spreadsheet ILTIMAS.");
   PropertiesService.getScriptProperties().setProperty("SPREADSHEET_ID", ss.getId());
-  ensureSheet_(ss, ILTIMAS.REKAP_SHEET, ["bulan", "data"]);
-  ensureSheet_(ss, ILTIMAS.SETTINGS_SHEET, ["kunci", "data", "cap"]);
-  ensureSheet_(ss, ILTIMAS.DISPLAY_SHEET, ["data", "cap"]);
-  ensureSheet_(ss, ILTIMAS.USAGE_SHEET, ["tanggal", "data"]);
-  ss.setSpreadsheetTimeZone("Asia/Jakarta");
+  [
+    [ILTIMAS.REKAP_SHEET, ["bulan", "data"]],
+    [ILTIMAS.SETTINGS_SHEET, ["kunci", "data", "cap"]],
+    [ILTIMAS.DISPLAY_SHEET, ["data", "cap"]],
+    [ILTIMAS.USAGE_SHEET, ["tanggal", "data"]]
+  ].forEach(function(sheet) {
+    ensureSheet_(ss, sheet[0], sheet[1]);
+    console.log("Tab siap: " + sheet[0]);
+  });
   console.log("Struktur ILTIMAS siap. Selanjutnya jalankan setAdminPassword untuk menetapkan kata sandi admin.");
 }
 
