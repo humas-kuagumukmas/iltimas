@@ -2280,7 +2280,9 @@ const SLIDE = [
 
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let waUrl = `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(CONFIG.pesanWA)}`;
+const WA_TANYA_PETUGAS = "6287840081134";
+const urlTanyaPetugas = pesan => `https://wa.me/${WA_TANYA_PETUGAS}?text=${encodeURIComponent(pesan)}`;
+let waUrl = urlTanyaPetugas(CONFIG.pesanWA);
 const ikon = n => n === "halal" ? '<span class="i i-halal" aria-hidden="true"></span>' : `<svg class="i"><use href="#s-${n}"/></svg>`;
 
 document.title = "ILTIMAS - " + CONFIG.nama;
@@ -3221,7 +3223,7 @@ function route(){
       ${l.lanjut ? `<div class="sim"><b>${esc(l.lanjut.judul)}</b><ol>${l.lanjut.langkah.map(t => `<li>${esc(t)}</li>`).join("")}</ol></div>${l.lanjut.output ? `<div class="out">${ikon("berkas")}<span>Output: <b>${esc(l.lanjut.output)}</b></span></div>` : ""}` : ""}
       ${l.tes ? `<div class="sim"><b>${esc(l.tes.teks)}</b><a class="tb" style="margin-top:10px" href="${esc(l.tes.url)}" target="_blank" rel="noopener">${esc(l.tes.label)}</a></div>` : ""}
       ${l.simkah ? `<div class="sim"><b>Pendaftaran dilayani melalui SIMKAH</b><p>Untuk mendaftar nikah, gunakan portal resmi SIMKAH Kemenag RI yang terintegrasi secara nasional.</p><ul>${l.simkah.map(s => `<li>${ikon("cek")}${esc(s)}</li>`).join("")}</ul></div>` : ""}
-      <a class="tb" href="${esc(l.url || (k.kontak ? `https://wa.me/${k.kontak.wa}?text=${encodeURIComponent(k.kontak.pesan)}` : waUrl))}" target="_blank" rel="noopener">${l.url ? "" : ikon("wa")}${esc(l.label)}</a></div></article>`;
+      <a class="tb" href="${esc(l.url || urlTanyaPetugas(k.kontak ? k.kontak.pesan : CONFIG.pesanWA))}" target="_blank" rel="noopener">${l.url ? "" : ikon("wa")}${esc(l.label)}</a></div></article>`;
     $("#detail").hidden = false; $("#atas").hidden = true; $("#pbar").hidden = true; animHal("detail", "masuk");
     document.title = l.nama + " | " + CONFIG.nama; window.scrollTo({top:0,behavior:"instant"});
   } else {
@@ -3566,7 +3568,7 @@ function terapkanKontak(){
   if (Array.isArray(k.jam) && k.jam.length) CONFIG.jam = k.jam;
   CONFIG.istirahat = k.istirahat ? Object.assign({label:"Istirahat siang"}, k.istirahat) : null;
   ["haji","wakaf","bimbingan","halal"].forEach(n => { const x = k[n]; if (x && x.wa) Object.assign(CONFIG[n], {petugas:x.petugas || CONFIG[n].petugas, tampil:x.tampil || CONFIG[n].tampil, wa:x.wa}); });
-  waUrl = `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(CONFIG.pesanWA)}`;
+  waUrl = urlTanyaPetugas(CONFIG.pesanWA);
   document.title = "ILTIMAS - " + CONFIG.nama;
   const merek = document.getElementById("nmKantor");
   if (merek) { const b = merek.querySelector("b"), s = merek.querySelector("small"); if (b) b.textContent = "ILTIMAS"; if (s) s.textContent = CONFIG.nama; }
