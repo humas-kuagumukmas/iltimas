@@ -2750,7 +2750,11 @@ function bukaPegawai(){
   $("#dlgJudul").textContent = "Data Pegawai";
   const n = PEGAWAI.reduce((a,g)=>a+g.nama.length,0);
   $("#dlgIsi").innerHTML = `<div class="oh"><span class="ot">${ikon("users")}</span><div><b>Data Pegawai</b><small>${n} pegawai</small></div><button type="button" data-tutup aria-label="Tutup">${ikon("x")}</button></div>`
-    + PEGAWAI.map(g => `<section class="pg"><h4>${esc(g.jabatan)}</h4><ul>${g.nama.map(x => { const pr = (g.p || []).includes(x), foto = window.fotoPegawaiUrl ? window.fotoPegawaiUrl(x) : FOTO[x] || ""; return `<li class="${pr ? "pr" : "lk"}">${foto ? `<img class="gj" src="${esc(foto)}" alt="Foto ${esc(x)}" loading="lazy">` : `<span class="gj" role="img" aria-label="${pr ? "Perempuan" : "Laki-laki"}" title="${pr ? "Perempuan" : "Laki-laki"}">${ikon(pr ? "pr" : "lk")}</span>`}<span class="nm">${esc(x)}${NIP[x] ? `<small class="nip">NIP ${NIP[x]}</small>` : ""}${PANGKAT[x] ? `<small class="nip">${PANGKAT[x]}</small>` : ""}</span></li>`; }).join("")}</ul></section>`).join("");
+    + PEGAWAI.map(g => `<section class="pg"><h4>${esc(g.jabatan)}</h4><ul>${g.nama.map(x => { const pr = (g.p || []).includes(x), foto = window.fotoPegawaiUrl ? window.fotoPegawaiUrl(x) : FOTO[x] || ""; return `<li class="${pr ? "pr" : "lk"}">${foto ? `<img class="gj" src="${esc(foto)}" alt="" loading="lazy">` : ""}<span class="gj" role="img" aria-label="${pr ? "Perempuan" : "Laki-laki"}" title="${pr ? "Perempuan" : "Laki-laki"}"${foto ? ' style="display:none"' : ""}>${ikon(pr ? "pr" : "lk")}</span><span class="nm">${esc(x)}${NIP[x] ? `<small class="nip">NIP ${NIP[x]}</small>` : ""}${PANGKAT[x] ? `<small class="nip">${PANGKAT[x]}</small>` : ""}</span></li>`; }).join("")}</ul></section>`).join("");
+  $("#dlgIsi").querySelectorAll("img.gj").forEach(img => img.addEventListener("error", () => {
+    img.nextElementSibling.style.display = "grid";
+    img.remove();
+  }, {once:true}));
   dlg.classList.add("opsi"); dlg.showModal(); dlg.scrollTop = 0;
 }
 
@@ -3608,7 +3612,11 @@ const tglPendek = t => tglLengkap(t).replace(/^(\w{3})\w*/, "$1").replace(/ (\w{
 const kunciNama = n => String(n || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 window.fotoPegawaiUrl = n => {
   const uploaded = ((PENG.fotoPegawai || {}).nilai || {})[n];
-  if (uploaded && typeof uploaded.url === "string" && /^https:\/\/drive\.google\.com\/uc\?export=view&id=[\w-]+$/.test(uploaded.url)) return uploaded.url;
+  if (uploaded && typeof uploaded.id === "string" && /^[\w-]+$/.test(uploaded.id)) return "https://drive.google.com/thumbnail?id=" + encodeURIComponent(uploaded.id) + "&sz=w256";
+  if (uploaded && typeof uploaded.url === "string") {
+    const match = uploaded.url.match(/^https:\/\/drive\.google\.com\/uc\?export=view&id=([\w-]+)$/);
+    if (match) return "https://drive.google.com/thumbnail?id=" + encodeURIComponent(match[1]) + "&sz=w256";
+  }
   return FOTO[n] || "";
 };
 const fotoFas = n => { const k = kunciNama(n); for (const m of PEGAWAI.flatMap(g => g.nama)) if (kunciNama(m) === k) return fotoPegawaiUrl(m); return FOTO[n] || ""; };
