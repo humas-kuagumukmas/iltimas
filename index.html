@@ -3406,9 +3406,30 @@ const REKAP = {}; /* data rekap diambil dari Google Sheets; diunggah lewat mode 
 const REKAP_URL = "https://script.google.com/macros/s/AKfycbxlY2Jd20aaVYdjPhtBlTvi88NO0c8ALUTH61rAU-2H7vfArZOJtl68P478S9iMiKmyJw/exec";
 window.KUA_URL = REKAP_URL; /* dipakai pencatat pemakaian di skrip utama */
 /*HITUNG-AWAL*/
-const DESA_WULUHAN = [["AMPEL","Ampel"],["DUKUHDEMPOK","Dukuhdempok"],["DUKUH DEMPOK","Dukuhdempok"],["GLUNDENGAN","Glundengan"],["KESILIR","Kesilir"],["LOJEJER","Lojejer"],["TAMANSARI","Tamansari"],["TANJUNGREJO","Tanjungrejo"],["TANJUNG REJO","Tanjungrejo"],["TANJUNGRREJO","Tanjungrejo"]];
-function desaDari(a){ a = String(a||"").toUpperCase(); if (a.indexOf("WULUHAN") < 0) return undefined;
-  let d = "", p = -1; DESA_WULUHAN.forEach(([k,v]) => { const i = a.lastIndexOf(k); if (i > p) { p = i; d = v; } }); return d; }
+const DESA_GUMUKMAS = [
+  ["BAGOREJO", "Bagorejo"],
+  ["GUMUKMAS", "Gumukmas"],
+  ["KARANG\\s*REJO", "Karangrejo"],
+  ["KEPANJEN", "Kepanjen"],
+  ["MAYANGAN", "Mayangan"],
+  ["MENAMPU", "Menampu"],
+  ["PURWO\\s*ASRI", "Purwoasri"],
+  ["TEMBOK\\s*REJO", "Tembokrejo"]
+];
+function desaDari(a){
+  a = String(a || "").toUpperCase().replace(/\s+/g, " ");
+  let desa, posisi = -1;
+  DESA_GUMUKMAS.forEach(([pola, nama]) => {
+    const cocok = new RegExp("(^|[^A-Z])(" + pola + ")(?=$|[^A-Z])", "g");
+    let m;
+    while ((m = cocok.exec(a))) {
+      const i = m.index + m[1].length;
+      if (nama === "Gumukmas" && /(?:^|[^A-Z])KEC(?:AMATAN)?\.?\s*$/.test(a.slice(Math.max(0, i - 24), i))) continue;
+      if (i > posisi) { posisi = i; desa = nama; }
+    }
+  });
+  return desa;
+}
 function judul(s){ return String(s||"").toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).trim() || "Lainnya"; }
 function pend(s){ s = String(s||"").toUpperCase();
   if (/SLTP/.test(s)) return "SMP"; if (/SLTA/.test(s)) return "SMA";
