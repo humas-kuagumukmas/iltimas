@@ -3397,7 +3397,7 @@ $("#kol2").onclick = () => setKol("2"); $("#kol3").onclick = () => setKol("3");
    Data bulanan diunggah admin lewat mode admin (disimpan di Google Sheets). Isbat nikah tidak dihitung. */
 (() => {
 const REKAP = {}; /* data rekap diambil dari Google Sheets; diunggah lewat mode admin */
-const REKAP_URL = "https://script.google.com/macros/s/AKfycbzvhCFEPRfiB-QnHayF5ES_OE2IYyEj57vErfFO7hFrKVFW1U1zqTrnaCct3fESJhUz/exec"; /* isi dengan URL aplikasi web Apps Script (berakhiran /exec) */
+const REKAP_URL = ""; /* isi dengan URL Apps Script Gumukmas setelah deployment (berakhiran /exec) */
 window.KUA_URL = REKAP_URL; /* dipakai pencatat pemakaian di skrip utama */
 /*HITUNG-AWAL*/
 const DESA_WULUHAN = [["AMPEL","Ampel"],["DUKUHDEMPOK","Dukuhdempok"],["DUKUH DEMPOK","Dukuhdempok"],["GLUNDENGAN","Glundengan"],["KESILIR","Kesilir"],["LOJEJER","Lojejer"],["TAMANSARI","Tamansari"],["TANJUNGREJO","Tanjungrejo"],["TANJUNG REJO","Tanjungrejo"],["TANJUNGRREJO","Tanjungrejo"]];
