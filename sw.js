@@ -1,6 +1,6 @@
-/* Service worker PUNAKAWAN: mode offline untuk halaman utama.
+/* Service worker ILTIMAS: mode offline untuk halaman utama.
    Naikkan angka VERSI setiap kali index.html diperbarui agar HP mengambil versi baru. */
-const VERSI = "punakawan-v47";
+const VERSI = "iltimas-v48";
 const INTI = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", e => {

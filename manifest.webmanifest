@@ -1,7 +1,7 @@
 {
-  "name": "PUNAKAWAN",
-  "short_name": "PUNAKAWAN",
-  "description": "Pusat Layanan KUA Wuluhan",
+  "name": "ILTIMAS",
+  "short_name": "ILTIMAS",
+  "description": "Informasi Layanan Terpadu Instansi KUA Gumukmas",
   "lang": "id",
   "dir": "ltr",
   "start_url": "./index.html",
