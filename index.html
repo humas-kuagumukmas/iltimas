@@ -3574,7 +3574,7 @@ function terapkanKontak(){
   waUrl = urlTanyaPetugas(CONFIG.pesanWA);
   document.title = "ILTIMAS – Informasi Layanan Terpadu Instansi KUA Gumukmas";
   const merek = document.getElementById("nmKantor");
-  if (merek) { const b = merek.querySelector("b"), s = merek.querySelector("small"); if (b) b.textContent = "ILTIMAS"; if (s) s.textContent = CONFIG.nama; }
+  if (merek) { const b = merek.querySelector("b"), s = merek.querySelector("small"); if (b) b.textContent = "ILTIMAS"; if (s) s.textContent = "Informasi Layanan Terpadu Instansi KUA Gumukmas"; }
   $("#alamat").textContent = CONFIG.alamat; $("#peta").href = $("#petaGbr").href = CONFIG.maps; $("#bbTanya").href = waUrl;
   $("#sosmed").innerHTML = CONFIG.sosmed.map(x => baris(x.url, x.nama.toLowerCase(), x.nama, handle(x.url) || x.nama, true)).join("");
   renderJam(); slide(si); terapkanTampil();
