@@ -6,8 +6,8 @@
 
 1. Masuk ke Google sebagai akun pengelola KUA Gumukmas, lalu buat Spreadsheet khusus ILTIMAS.
 2. Dari Spreadsheet itu pilih **Extensions → Apps Script**, ganti isi `Code.gs` dengan file [`Code.gs`](Code.gs), lalu simpan.
-3. Pilih fungsi `setupIltimas` di editor Apps Script dan tekan **Run**. Berikan izin yang diminta. Fungsi ini membuat tab penyimpanan dan menautkan Spreadsheet ke project.
-4. Pilih fungsi `setAdminPassword`, tekan **Run**, lalu masukkan kata sandi unik minimal 16 karakter melalui dialog. Jangan memakai kata sandi akun Google.
+3. Pilih fungsi `setupIltimas` di editor Apps Script dan tekan **Run**. Berikan izin yang diminta. Fungsi ini membuat tab penyimpanan dan menautkan Spreadsheet ke project; hasilnya tercatat di execution log tanpa menunggu dialog konfirmasi.
+4. Pilih fungsi `setAdminPassword`, tekan **Run**, lalu masukkan kata sandi unik minimal 16 karakter melalui dialog. Pastikan dialog pada Spreadsheet dijawab sebelum batas waktu eksekusi. Jangan memakai kata sandi akun Google.
 5. Pilih **Deploy → New deployment → Web app**. Atur **Execute as: Me** dan **Who has access: Anyone**, lalu tekan **Deploy** dan salin URL yang berakhiran `/exec`.
 6. Ganti nilai `REKAP_URL` pada `index.html` dengan URL `/exec` tersebut. URL lama Wuluhan tidak boleh digunakan. Commit dan push perubahan ILTIMAS agar situs memakai backend Gumukmas.
 

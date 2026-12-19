@@ -19,7 +19,7 @@ function setupIltimas() {
   ensureSheet_(ss, ILTIMAS.DISPLAY_SHEET, ["data", "cap"]);
   ensureSheet_(ss, ILTIMAS.USAGE_SHEET, ["tanggal", "data"]);
   ss.setSpreadsheetTimeZone("Asia/Jakarta");
-  SpreadsheetApp.getUi().alert("Struktur ILTIMAS siap. Selanjutnya jalankan setAdminPassword untuk menetapkan kata sandi admin.");
+  console.log("Struktur ILTIMAS siap. Selanjutnya jalankan setAdminPassword untuk menetapkan kata sandi admin.");
 }
 
 function setAdminPassword() {
@@ -41,7 +41,7 @@ function setAdminPassword() {
     ADMIN_PASSWORD_SALT: salt,
     ADMIN_PASSWORD_HASH: passwordHash_(password, salt)
   });
-  ui.alert("Kata sandi Admin ILTIMAS berhasil disimpan sebagai hash di Script Properties.");
+  console.log("Kata sandi Admin ILTIMAS berhasil disimpan sebagai hash di Script Properties.");
 }
 
 function doGet() {
