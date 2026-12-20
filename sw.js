@@ -1,6 +1,6 @@
 /* Service worker ILTIMAS: mode offline untuk halaman utama.
    Naikkan angka VERSI setiap kali index.html diperbarui agar HP mengambil versi baru. */
-const VERSI = "iltimas-v62";
+const VERSI = "iltimas-v63";
 const INTI = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
